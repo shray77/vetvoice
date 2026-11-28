@@ -69,6 +69,12 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   // Отслеживаем отложенные Future для отмены в dispose()
   Timer? _wakeWordRestartTimer;
+
+  // Task 264, ревью п.10: отзываемые отложенные колбэки. Раньше голые
+  // Future.delayed(300мс) жили без отмены: после dispose экрана
+  // continuation дёргал setState/анимации на мёртвом State.
+  Timer? _autoSpeakTimer;   // автоозвучка результата после голосового ввода
+  Timer? _scrollToResultTimer; // автоскролл к карточке результата
   
   // Анимация для hands-free индикатора
   late AnimationController _handsFreeController;
@@ -170,6 +176,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   
   /// Обработка wake word - когда пользователь сказал "ВетВойс"
   void _handleWakeWord(_) {
+    // Task 264, ревью п.17: события singleton-сервиса могут прилететь,
+    // когда экран уже разобран (async-gap) — setState только живому State.
+    if (!mounted) return;
     debugPrint('🎯 Wake word detected!');
     
     // КРИТИЧЕСКИ ВАЖНО: сначала останавливаем Vosk чтобы освободить микрофон!
@@ -199,6 +208,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   
   /// Ошибка wake word detection
   void _handleWakeWordError(String error) {
+    if (!mounted) return; // Task 264, ревью п.17
     setState(() {
       _voiceStatusText = 'Ошибка wake word: $error';
     });
@@ -207,6 +217,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   
   /// Частичный результат wake word - показывает что услышал
   void _handleWakeWordPartial(String text) {
+    if (!mounted) return; // Task 264, ревью п.17
     setState(() {
       _wakeWordHeard = text;
     });
@@ -230,6 +241,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         // КРИТИЧЕСКИ: останавливаем STT перед Vosk — микрофон — shared resource
         if (_speechService.isListening) {
           await _speechService.stopListening();
+          // Task 264, ревью п.10/п.17: async-gap — экран могли разобрать,
+          // пока STT останавливался.
+          if (!mounted) return;
         }
         // Останавливаем hands-free если был включён (конфликт микрофона)
         if (_handsFreeMode) {
@@ -239,6 +253,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         }
         
         await _wakeWordService.startListening();
+        // Task 264, ревью п.10/п.17: async-gap — setState после dispose.
+        if (!mounted) return;
         
         if (_wakeWordService.isInitialized) {
           _speechService.speak('Скажите ВетВойс для активации');
@@ -255,6 +271,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         _wakeWordAnimationController.stop();
         _wakeWordAnimationController.reset();
         await _wakeWordService.stopListening();
+        // Task 264, ревью п.10/п.17: async-gap — setState после dispose.
+        if (!mounted) return;
         setState(() {
           _wakeWordHeard = '';
         });
@@ -267,6 +285,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   }
 
   void _handleVoiceError(String error) {
+    if (!mounted) return; // Task 264, ревью п.17
     setState(() {
       _voiceStatusText = 'Ошибка: $error';
       _voiceHint = 'Нажмите микрофон для повторной попытки';
@@ -274,6 +293,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   }
 
   void _handleVoiceCommand(VoiceCommand command) {
+    if (!mounted) return; // Task 264, ревью п.17: событие после dispose
     switch (command.type) {
       case VoiceCommandType.stop:
         _speechService.stopSpeaking();
@@ -347,6 +367,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           _wakeWordAnimationController.stop();
           _wakeWordAnimationController.reset();
           await _wakeWordService.stopListening();
+          // Task 264, ревью п.10/п.17: async-gap — setState после dispose.
+          if (!mounted) return;
         }
         // Ждём завершения TTS перед стартом STT,
         // чтобы STT не слышал собственное TTS.
@@ -383,6 +405,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   }
 
   void _handleVoiceInput(String text) {
+    if (!mounted) return; // Task 264, ревью п.17: async-gap события стрима
     setState(() {
       _voiceStatusText = '"$text"';
     });
@@ -476,7 +499,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
     // Если что-то изменилось и есть результат - озвучиваем
     if (somethingChanged && _vetProvider.result.hasResult && _autoSpeakResult) {
-      Future.delayed(const Duration(milliseconds: 300), () {
+      // Task 264, ревью п.10: отменяемый Timer вместо голого
+      // Future.delayed — колбэк не выстрелит после dispose экрана.
+      _autoSpeakTimer?.cancel();
+      _autoSpeakTimer = Timer(const Duration(milliseconds: 300), () {
+        if (!mounted) return;
         if (_vetProvider.result.hasResult) {
           _speakResult();
         }
@@ -662,6 +689,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
     // Отменяем отложенные таймеры
     _wakeWordRestartTimer?.cancel();
+    // Task 264, ревью п.10: отложенные колбэки озвучки/автоскролла
+    // умирают вместе с экраном
+    _autoSpeakTimer?.cancel();
+    _scrollToResultTimer?.cancel();
 
     _weightController.dispose();
     _herdCountController.dispose();
@@ -1147,80 +1178,97 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     
     // Кнопка ошибки
     if (_wakeWordService.errorMessage != null) {
-      return GestureDetector(
-        onTap: _toggleWakeWord,
-        child: Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppTheme.errorRed.withOpacity(0.1),
-            border: Border.all(color: AppTheme.errorRed.withOpacity(0.5), width: 1),
+      // Task 264, ревью п.26: тап-цель 44 → 48dp (минимум DS/доступность)
+      // + Semantics(button): GestureDetector не даёт скринридеру ни роли,
+      // ни подписи.
+      return Semantics(
+        button: true,
+        label: 'Wake word: ошибка инициализации, нажмите для повтора',
+        child: GestureDetector(
+          onTap: _toggleWakeWord,
+          child: Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppTheme.errorRed.withOpacity(0.1),
+              border: Border.all(color: AppTheme.errorRed.withOpacity(0.5), width: 1),
+            ),
+            child: const Icon(Icons.spatial_audio_off_outlined, size: 22, color: AppTheme.errorRed),
           ),
-          child: const Icon(Icons.spatial_audio_off_outlined, size: 22, color: AppTheme.errorRed),
         ),
       );
     }
     
-    return GestureDetector(
-      onTap: _toggleWakeWord,
-      child: AnimatedBuilder(
-        animation: _wakeWordAnimationController,
-        builder: (context, child) {
-          return Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: _wakeWordEnabled 
-                  ? AppTheme.safeGreen.withOpacity(0.1 + _wakeWordAnimationController.value * 0.15)
-                  : AppTheme.backgroundGray,
-              border: Border.all(
-                color: _wakeWordEnabled 
-                    ? AppTheme.safeGreen.withOpacity(0.5 + _wakeWordAnimationController.value * 0.5)
-                    : (isReady ? AppTheme.dividerGray : AppTheme.warningOrange),
-                width: _wakeWordEnabled ? 2 : 1,
-              ),
-              boxShadow: _wakeWordEnabled
-                  ? [
-                      BoxShadow(
-                        color: AppTheme.safeGreen.withOpacity(0.2 + _wakeWordAnimationController.value * 0.3),
-                        blurRadius: 8 + _wakeWordAnimationController.value * 8,
-                        spreadRadius: 2 + _wakeWordAnimationController.value * 4,
-                      ),
-                    ]
-                  : null,
-            ),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                // Иконка
-                Icon(
-                  _wakeWordEnabled ? Icons.spatial_audio_off : Icons.spatial_audio_off_outlined,
-                  size: 22,
-                  color: _wakeWordEnabled 
-                      ? AppTheme.safeGreen 
-                      : (isReady ? AppTheme.textTertiary : AppTheme.warningOrange),
+    return Semantics(
+      button: true,
+      // Task 264, ревью п.26: подпись текущего действия для скринридера.
+      label: _wakeWordEnabled
+          ? 'Выключить wake word «ВетВойс»'
+          : 'Включить wake word «ВетВойс»',
+      child: GestureDetector(
+        onTap: _toggleWakeWord,
+        child: AnimatedBuilder(
+          animation: _wakeWordAnimationController,
+          builder: (context, child) {
+            return Container(
+              // Task 264, ревью п.26: 44 → 48dp (минимальная тап-цель).
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: _wakeWordEnabled
+                    ? AppTheme.safeGreen.withOpacity(0.1 + _wakeWordAnimationController.value * 0.15)
+                    : AppTheme.backgroundGray,
+                border: Border.all(
+                  color: _wakeWordEnabled
+                      ? AppTheme.safeGreen.withOpacity(0.5 + _wakeWordAnimationController.value * 0.5)
+                      : (isReady ? AppTheme.dividerGray : AppTheme.warningOrange),
+                  width: _wakeWordEnabled ? 2 : 1,
                 ),
-                // Индикатор "слушает"
-                if (isActive)
-                  Positioned(
-                    right: 6,
-                    bottom: 6,
-                    child: Container(
-                      width: 10,
-                      height: 10,
-                      decoration: BoxDecoration(
-                        color: AppTheme.safeGreen,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white, width: 2),
+                boxShadow: _wakeWordEnabled
+                    ? [
+                        BoxShadow(
+                          color: AppTheme.safeGreen.withOpacity(0.2 + _wakeWordAnimationController.value * 0.3),
+                          blurRadius: 8 + _wakeWordAnimationController.value * 8,
+                          spreadRadius: 2 + _wakeWordAnimationController.value * 4,
+                        ),
+                      ]
+                    : null,
+              ),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  // Иконка
+                  // Task 264, ревью п.25: обе ветки были spatial_audio_off —
+                  // включённое состояние рисовалось «выключенной» иконкой.
+                  Icon(
+                    _wakeWordEnabled ? Icons.spatial_audio : Icons.spatial_audio_off_outlined,
+                    size: 22,
+                    color: _wakeWordEnabled
+                        ? AppTheme.safeGreen
+                        : (isReady ? AppTheme.textTertiary : AppTheme.warningOrange),
+                  ),
+                  // Индикатор "слушает"
+                  if (isActive)
+                    Positioned(
+                      right: 6,
+                      bottom: 6,
+                      child: Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: AppTheme.safeGreen,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Colors.white, width: 2),
+                        ),
                       ),
                     ),
-                  ),
-              ],
-            ),
-          );
-        },
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -1609,11 +1657,15 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   child: Icon(
                     Icons.mic,
                     size: 48,
-                    // Белый на зелёном — в обеих темах; в тёмной в покое —
-                    // зелёный по тёмной поверхности (не белое на белом).
-                    color: (_handsFreeMode || _isListening || !isDark)
-                        ? Colors.white
-                        : AppTheme.safeGreen,
+                    // Белый на зелёном — только в светлой теме; в тёмной
+                    // в покое — зелёный по тёмной поверхности (не белое
+                    // на белом).
+                    // Task 264, ревью п.22: в dark активные состояния
+                    // (hands-free/прослушивание) красят иконку белым по
+                    // #3DDC7B ≈ 1.8:1 — теперь тёмный ink DS (~10:1).
+                    color: (_handsFreeMode || _isListening)
+                        ? (isDark ? DsDark.accentInk : Colors.white)
+                        : (isDark ? AppTheme.safeGreen : Colors.white),
                   ),
                 ),
               ),
@@ -1897,7 +1949,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   /// Автоскролл к карточке результата
   void _scrollToResult() {
-    Future.delayed(const Duration(milliseconds: 300), () {
+    // Task 264, ревью п.10: отменяемый Timer вместо Future.delayed —
+    // после dispose экрана continuation не трогает мёртвый ScrollController.
+    _scrollToResultTimer?.cancel();
+    _scrollToResultTimer = Timer(const Duration(milliseconds: 300), () {
+      if (!mounted) return;
       if (_scrollController.hasClients) {
         // Скроллим вниз к результату
         _scrollController.animateTo(

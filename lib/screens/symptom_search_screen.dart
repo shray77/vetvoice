@@ -14,6 +14,8 @@
 //   - AppTheme (lib/utils/app_theme.dart)
 //   - CalcDrug (lib/models/calc_drug.dart)
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../models/calc_drug.dart';
 import '../services/symptom_search_service.dart';
@@ -45,6 +47,11 @@ class _SymptomSearchScreenState extends State<SymptomSearchScreen> {
   /// оставалось недоступным. Теперь — error-state с «Повторить».
   bool _initFailed = false;
 
+  /// Task 264, ревью п.10: отменяемый debounce-таймер. Раньше тут был
+  /// голый Future.delayed(300мс): без отмены он стрелял _performSearch
+  /// уже после dispose экрана (setState на мёртвом State).
+  Timer? _debounceTimer;
+
   @override
   void initState() {
     super.initState();
@@ -57,20 +64,29 @@ class _SymptomSearchScreenState extends State<SymptomSearchScreen> {
     if (mounted && !_isLoading) setState(() => _isLoading = true);
     try {
       await _searchService.init();
-      _initFailed = false;
     } catch (e) {
+      // init() сервиса ошибок не бросает, но на всякий случай ловим —
+      // error-state ниже по isLoaded закрывает и этот путь.
       debugPrint('SymptomSearch init error: $e');
-      _initFailed = true;
     } finally {
       // B2: _isLoading сбрасывается ВСЕГДА — и при ошибке тоже
       // (плюс mounted-гвард: setState после dispose).
+      // Task 264, ревью п.16: раньше пустой getRawJson (null) молча
+      // считался «успехом» — экран рисовал «Ничего не найдено», хотя
+      // база даже не открылась. Теперь честный error-state: сервис
+      // выставляет lastError, экран смотрит isLoaded.
       if (!mounted) return;
-      setState(() => _isLoading = false);
+      setState(() {
+        _isLoading = false;
+        _initFailed = !_searchService.isLoaded;
+      });
     }
   }
 
   @override
   void dispose() {
+    // Task 264, ревью п.10: отложенный поиск отменяется вместе с экраном
+    _debounceTimer?.cancel();
     _controller.dispose();
     _focusNode.dispose();
     super.dispose();
@@ -151,8 +167,14 @@ class _SymptomSearchScreenState extends State<SymptomSearchScreen> {
                         onChanged: (value) {
                           // Триггерим rebuild для suffixIcon
                           setState(() {});
-                          // Дебаунс 300мс
-                          Future.delayed(const Duration(milliseconds: 300), () {
+                          // Дебаунс 300мс.
+                          // Task 264, ревью п.10: отменяемый Timer
+                          // (был Future.delayed без отмены — колбэк мог
+                          // выстрелить после dispose экрана).
+                          _debounceTimer?.cancel();
+                          _debounceTimer =
+                              Timer(const Duration(milliseconds: 300), () {
+                            if (!mounted) return;
                             if (_controller.text == value) {
                               _performSearch(value);
                             }
@@ -211,6 +233,13 @@ class _SymptomSearchScreenState extends State<SymptomSearchScreen> {
   /// Популярные запросы как подсказки
   Widget _buildSuggestions() {
     final popular = _searchService.popularQueries;
+    // Task 264, ревью п.23: safeGreenDark — константа СВЕТЛОЙ темы,
+    // на графите ≈2.7:1. Текст чипов — theme-aware акцент.
+    // Task 264, ревью п.24: Colors.blue в инфобоксе — colorScheme.primary.
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final accentTextColor =
+        isDark ? AppTheme.safeGreenLight : AppTheme.safeGreenDark;
+    final infoColor = Theme.of(context).colorScheme.primary;
     return ListView(
       padding: const EdgeInsets.all(AppTheme.paddingMedium),
       children: [
@@ -236,7 +265,7 @@ class _SymptomSearchScreenState extends State<SymptomSearchScreen> {
               backgroundColor: AppTheme.safeGreen.withOpacity(0.1),
               side: BorderSide(
                   color: AppTheme.safeGreen.withOpacity(0.3), width: 1),
-              labelStyle: const TextStyle(color: AppTheme.safeGreenDark),
+              labelStyle: TextStyle(color: accentTextColor),
             );
           }).toList(),
         ),
@@ -244,17 +273,17 @@ class _SymptomSearchScreenState extends State<SymptomSearchScreen> {
         Container(
           padding: const EdgeInsets.all(AppTheme.paddingMedium),
           decoration: BoxDecoration(
-            color: Colors.blue.withOpacity(0.05),
+            color: infoColor.withOpacity(0.05),
             borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
             border: Border.all(
-                color: Colors.blue.withOpacity(0.2), width: 1),
+                color: infoColor.withOpacity(0.2), width: 1),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Icon(Icons.lightbulb_outline, color: Colors.blue, size: 20),
+                  Icon(Icons.lightbulb_outline, color: infoColor, size: 20),
                   SizedBox(width: 8),
                   Text(
                     'Как это работает?',
@@ -340,6 +369,13 @@ class _SearchResultCard extends StatelessWidget {
     final drug = result.drug;
     final catColor = AppTheme.getCategoryColor(drug.category);
     final catIcon = AppTheme.getCategoryIcon(drug.category);
+    // Task 264, ревью п.23: константа safeGreenDark светлой темы (≈2.7:1
+    // на графите) — theme-aware акцент. Task 264, ревью п.24: чипы
+    // совпавших терминов — Colors.blue в 11px (≈3.6:1) — primary-тема.
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final scoreColor =
+        isDark ? AppTheme.safeGreenLight : AppTheme.safeGreenDark;
+    final termColor = Theme.of(context).colorScheme.primary;
 
     return Card(
       margin: const EdgeInsets.only(bottom: AppTheme.paddingSmall),
@@ -416,10 +452,10 @@ class _SearchResultCard extends StatelessWidget {
                           ),
                           child: Text(
                             '★ ${result.score}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w600,
-                              color: AppTheme.safeGreenDark,
+                              color: scoreColor,
                             ),
                           ),
                         ),
@@ -468,17 +504,17 @@ class _SearchResultCard extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 6, vertical: 1),
                               decoration: BoxDecoration(
-                                color: Colors.blue.withOpacity(0.1),
+                                color: termColor.withOpacity(0.1),
                                 borderRadius: BorderRadius.circular(3),
                                 border: Border.all(
-                                    color: Colors.blue.withOpacity(0.3),
+                                    color: termColor.withOpacity(0.3),
                                     width: 0.5),
                               ),
                               child: Text(
                                 t,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 11,
-                                  color: Colors.blue,
+                                  color: termColor,
                                   fontStyle: FontStyle.italic,
                                 ),
                               ),

@@ -127,6 +127,14 @@ class HistoryService extends ChangeNotifier {
   Future<SharedPreferences>? _prefsFuture;
   Future<void>? _initFuture;
 
+  // ⚠ Task 264, ревью п.3 (дожатие VV-018): _dirty-флаг — гонка
+  // «init() без await (result_card) + мгновенный расчёт» продолжала
+  // жить: continuation _init() выполняется раньше continuation _save()
+  // и затирает свежую запись истории старыми данными с диска. Мутация
+  // ставит _dirty — поздний _loadHistory память не трогает; после
+  // успешной записи диск снова совпадает с памятью.
+  bool _dirty = false;
+
   /// Единая точка доступа к SharedPreferences: один Future на сессию —
   /// его ждут и init(), и _save().
   Future<SharedPreferences> _getPrefs() {
@@ -168,6 +176,9 @@ class HistoryService extends ChangeNotifier {
   }
 
   void _loadHistory(SharedPreferences prefs) {
+    // Task 264, ревью п.3: есть несохранённые локальные мутации — данные
+    // с диска устарели и не затирают память (гонка VV-018).
+    if (_dirty) return;
     final json = prefs.getString(_key);
     if (json == null) return;
     try {
@@ -188,6 +199,9 @@ class HistoryService extends ChangeNotifier {
     final prefs = await _getPrefs();
     final json = jsonEncode(_entries.map((e) => e.toJson()).toList());
     await prefs.setString(_key, json);
+    // Task 264, ревью п.3: диск снова совпадает с памятью — поздний
+    // init-лоад (ретрай после сбоя) уже ничего не затрёт.
+    _dirty = false;
   }
 
   /// Добавить расчёт в историю.
@@ -218,6 +232,7 @@ class HistoryService extends ChangeNotifier {
     if (_entries.length > _maxEntries) {
       _entries = _entries.sublist(0, _maxEntries);
     }
+    _dirty = true; // Task 264, ревью п.3: мутация в полёте — init-лоад не затирает
     await _save();
     notifyListeners();
   }
@@ -225,6 +240,7 @@ class HistoryService extends ChangeNotifier {
   /// Очистить всю историю.
   Future<void> clear() async {
     _entries.clear();
+    _dirty = true; // Task 264, ревью п.3
     await _save();
     notifyListeners();
   }
@@ -233,6 +249,7 @@ class HistoryService extends ChangeNotifier {
   Future<void> removeAt(int index) async {
     if (index < 0 || index >= _entries.length) return;
     _entries.removeAt(index);
+    _dirty = true; // Task 264, ревью п.3
     await _save();
     notifyListeners();
   }

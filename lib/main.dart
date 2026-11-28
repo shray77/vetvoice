@@ -57,6 +57,13 @@ class VetVoiceApp extends StatefulWidget {
 }
 
 class _VetVoiceAppState extends State<VetVoiceApp> with WidgetsBindingObserver {
+  // Task 264, ревью п.27: последний выставленный стиль оверлея. Раньше
+  // SystemChrome.setSystemUIOverlayStyle вызывался ПРЯМО в build — на
+  // каждой перестройке MaterialApp (каждая смена темы, каждое уведомление
+  // themeService) дёргался платформенный канал. Теперь — один раз на
+  // фактическую смену яркости.
+  bool? _lastOverlayDark;
+
   @override
   void initState() {
     super.initState();
@@ -64,6 +71,8 @@ class _VetVoiceAppState extends State<VetVoiceApp> with WidgetsBindingObserver {
     // тёмного режима в системе должна перестроить дерево (иначе
     // AppTheme-геттеры продолжат возвращать старую палитру).
     WidgetsBinding.instance.addObserver(this);
+    // Task 264, ревью п.27: начальный стиль статус-бара — до первого кадра.
+    _updateStatusOverlay(_isDarkNow);
   }
 
   @override
@@ -77,35 +86,49 @@ class _VetVoiceAppState extends State<VetVoiceApp> with WidgetsBindingObserver {
     widget.themeService.notifyPlatformBrightness();
   }
 
+  /// Действующая яркость (учитывает ThemeMode.system).
+  bool get _isDarkNow {
+    final mode = widget.themeService.themeMode;
+    return mode == ThemeMode.dark ||
+        (mode == ThemeMode.system &&
+            WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+                Brightness.dark);
+  }
+
+  /// Task 264, ревью п.27: стиль оверлея — только при РЕАЛЬНОЙ смене
+  /// яркости, не в каждом build.
+  void _updateStatusOverlay(bool dark) {
+    if (_lastOverlayDark == dark) return;
+    _lastOverlayDark = dark;
+    SystemChrome.setSystemUIOverlayStyle(
+      dark
+          ? const SystemUiOverlayStyle(
+              statusBarColor: Colors.transparent,
+              statusBarIconBrightness: Brightness.light,
+              statusBarBrightness: Brightness.dark,
+            )
+          : const SystemUiOverlayStyle(
+              statusBarColor: Colors.transparent,
+              statusBarIconBrightness: Brightness.dark,
+              statusBarBrightness: Brightness.light,
+            ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: widget.themeService,
       builder: (context, _) {
         // Статус-бар под текущую тему (иконки читаемы и в dark).
-        final mode = widget.themeService.themeMode;
-        final darkNow = mode == ThemeMode.dark ||
-            (mode == ThemeMode.system &&
-                WidgetsBinding
-                    .instance.platformDispatcher.platformBrightness ==
-                    Brightness.dark);
+        final darkNow = _isDarkNow;
         // v1.16.2: глобальный флаг для theme-aware геттеров AppTheme —
         // ДО построения MaterialApp, чтобы всё дерево этого кадра
         // рисовалось уже новой палитрой.
         AppTheme.applyBrightness(darkNow);
-        SystemChrome.setSystemUIOverlayStyle(
-          darkNow
-              ? const SystemUiOverlayStyle(
-                  statusBarColor: Colors.transparent,
-                  statusBarIconBrightness: Brightness.light,
-                  statusBarBrightness: Brightness.dark,
-                )
-              : const SystemUiOverlayStyle(
-                  statusBarColor: Colors.transparent,
-                  statusBarIconBrightness: Brightness.dark,
-                  statusBarBrightness: Brightness.light,
-                ),
-        );
+        // Task 264, ревью п.27: вызов платформенного канала вынесен из
+        // build (срабатывает только при смене яркости).
+        _updateStatusOverlay(darkNow);
         return MaterialApp(
           title: 'VetVoice AI',
           debugShowCheckedModeBanner: false,

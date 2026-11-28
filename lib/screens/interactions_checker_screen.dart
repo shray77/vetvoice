@@ -418,33 +418,45 @@ class _InteractionsCheckerScreenState extends State<InteractionsCheckerScreen> {
             style: TextStyle(color: AppTheme.textTertiary),
           ),
           const SizedBox(height: 24),
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 32),
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.blue.withOpacity(0.05),
-              borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
-              border: Border.all(color: Colors.blue.withOpacity(0.2)),
-            ),
-            child: Column(
-              children: [
-                Row(
+          // Task 264, ревью п.24: Colors.blue в 12px ≈3.6:1 —
+          // colorScheme.primary вместо сырого Material-синего.
+          Builder(
+            builder: (context) {
+              final infoColor = Theme.of(context).colorScheme.primary;
+              return Container(
+                margin: const EdgeInsets.symmetric(horizontal: 32),
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: infoColor.withOpacity(0.05),
+                  borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
+                  border: Border.all(color: infoColor.withOpacity(0.2)),
+                ),
+                child: Column(
                   children: [
-                    Icon(Icons.info_outline, color: Colors.blue, size: 18),
-                    SizedBox(width: 8),
-                    Text('Внимание',
-                        style: TextStyle(fontWeight: FontWeight.w600)),
+                    Row(
+                      children: [
+                        Icon(Icons.info_outline, color: infoColor, size: 18),
+                        const SizedBox(width: 8),
+                        const Text(
+                          'Внимание',
+                          style: TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Отсутствие найденных взаимодействий не означает полную '
+                      'безопасность комбинации. Всегда консультируйтесь с '
+                      'инструкцией производителя.',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppTheme.textSecondary,
+                      ),
+                    ),
                   ],
                 ),
-                SizedBox(height: 8),
-                Text(
-                  'Отсутствие найденных взаимодействий не означает полную '
-                  'безопасность комбинации. Всегда консультируйтесь с '
-                  'инструкцией производителя.',
-                  style: TextStyle(fontSize: 12, color: AppTheme.textSecondary),
-                ),
-              ],
-            ),
+              );
+            },
           ),
           const SizedBox(height: 16),
           // Идея №4: stewardship-напоминание и при «чистом» результате —

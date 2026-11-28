@@ -244,8 +244,13 @@ class _GigaAmStatusBarState extends State<GigaAmStatusBar> {
             value: _service.isEnabled,
             onChanged: (v) {
               AppHaptics.select();
-              _service.setEnabled(v);
-              _safeSetState();
+              // Task 264, ревью п.11: setEnabled асинхронный (ждёт prefs и
+              // только потом ставит _enabled), а setState рисовал тумблер
+              // по СТАРОМУ значению — он «залипал» до следующего события.
+              // Перерисовка после фактического завершения (с mounted-guard).
+              _service.setEnabled(v).then((_) {
+                if (mounted) setState(() {});
+              });
             },
           ),
         ],

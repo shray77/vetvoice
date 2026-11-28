@@ -391,20 +391,30 @@ class AppTheme {
   }
 
   /// Светлая тема.
-  static ThemeData get lightTheme {
+  ///
+  /// v1.16.3-обещание (тёмная мемоизирована, светлая — нет): ThemeData
+  /// строится один раз. Task 264, ревью п.27: внутри билдера ТОЛЬКО сырые
+  /// светлые константы (safeGreenDark и т.п.) — theme-aware геттер safeGreen
+  /// при мемоизации мог бы закешировать тёмный акцент, если тема впервые
+  /// строилась при активной тёмной.
+  static ThemeData? _lightThemeCache;
+
+  static ThemeData get lightTheme => _lightThemeCache ??= _buildLightTheme();
+
+  static ThemeData _buildLightTheme() {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
       fontFamily: fontBody,
-      primaryColor: safeGreen,
+      primaryColor: safeGreenDark,
       scaffoldBackgroundColor: _backgroundLight,
       highlightColor: Colors.transparent,
-      splashColor: safeGreen.withOpacity(0.08),
+      splashColor: safeGreenDark.withOpacity(0.08),
       visualDensity: VisualDensity.comfortable,
       materialTapTargetSize: MaterialTapTargetSize.padded,
       dialogBackgroundColor: _whiteLight,
-      colorScheme:   ColorScheme.light(
-        primary: safeGreen,
+      colorScheme:   const ColorScheme.light(
+        primary: safeGreenDark,
         onPrimary: _whiteLight,
         primaryContainer: primaryContainer,
         onPrimaryContainer: onPrimaryContainer,
@@ -415,7 +425,7 @@ class AppTheme {
         tertiary: info,
         onTertiary: _whiteLight,
         tertiaryContainer: infoContainer,
-        onTertiaryContainer: Color(0xFF0D3D63),
+        onTertiaryContainer: const Color(0xFF0D3D63),
         error: errorRed,
         onError: _whiteLight,
         errorContainer: errorContainer,
@@ -425,7 +435,7 @@ class AppTheme {
         surfaceContainerLowest: _whiteLight,
         surfaceContainerLow: DsLight.surface2,
         surfaceContainer: _fieldFillLight,
-        surfaceContainerHigh: Color(0xFFE9E6DC),
+        surfaceContainerHigh: const Color(0xFFE9E6DC),
         surfaceContainerHighest: _fieldFillLight,
         onSurfaceVariant: _textSecondaryLight,
         outline: _dividerGrayLight,
@@ -485,16 +495,16 @@ class AppTheme {
         ),
       ),
       dividerTheme: const DividerThemeData(color: _dividerGrayLight, thickness: 1),
-      inputDecorationTheme:   InputDecorationTheme(
+      inputDecorationTheme:   const InputDecorationTheme(
         filled: true,
         fillColor: _fieldFillLight,
-        hintStyle: TextStyle(
+        hintStyle: const TextStyle(
           fontFamily: fontBody,
           fontSize: 15,
           fontWeight: FontWeight.w400,
           color: _textTertiaryLight,
         ),
-        labelStyle: TextStyle(
+        labelStyle: const TextStyle(
           fontFamily: fontBody,
           fontSize: 15,
           fontWeight: FontWeight.w500,
@@ -502,45 +512,45 @@ class AppTheme {
         ),
         prefixIconColor: _textSecondaryLight,
         suffixIconColor: _textSecondaryLight,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(radiusSmall)),
+        border: const OutlineInputBorder(
+          borderRadius: const BorderRadius.all(const Radius.circular(radiusSmall)),
           borderSide: BorderSide.none,
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(radiusSmall)),
+        enabledBorder: const OutlineInputBorder(
+          borderRadius: const BorderRadius.all(const Radius.circular(radiusSmall)),
           borderSide: BorderSide.none,
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(radiusSmall)),
-          borderSide: BorderSide(color: safeGreen, width: 2),
+        focusedBorder: const OutlineInputBorder(
+          borderRadius: const BorderRadius.all(const Radius.circular(radiusSmall)),
+          borderSide: const BorderSide(color: safeGreenDark, width: 2),
         ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(radiusSmall)),
-          borderSide: BorderSide(color: errorRed, width: 1),
+        errorBorder: const OutlineInputBorder(
+          borderRadius: const BorderRadius.all(const Radius.circular(radiusSmall)),
+          borderSide: const BorderSide(color: errorRed, width: 1),
         ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(radiusSmall)),
-          borderSide: BorderSide(color: errorRed, width: 2),
+        focusedErrorBorder: const OutlineInputBorder(
+          borderRadius: const BorderRadius.all(const Radius.circular(radiusSmall)),
+          borderSide: const BorderSide(color: errorRed, width: 2),
         ),
-        contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       ),
-      elevatedButtonTheme:   ElevatedButtonThemeData(
-        style: ButtonStyle(
-          backgroundColor: WidgetStatePropertyAll(safeGreen),
-          foregroundColor: WidgetStatePropertyAll(_whiteLight),
-          overlayColor: WidgetStatePropertyAll(Color(0x14FFFFFF)),
-          elevation: WidgetStatePropertyAll(0),
-          minimumSize: WidgetStatePropertyAll(Size(0, 52)),
-          padding: WidgetStatePropertyAll(
-            EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+      elevatedButtonTheme:   const ElevatedButtonThemeData(
+        style: const ButtonStyle(
+          backgroundColor: const WidgetStatePropertyAll(safeGreenDark),
+          foregroundColor: const WidgetStatePropertyAll(_whiteLight),
+          overlayColor: const WidgetStatePropertyAll(const Color(0x14FFFFFF)),
+          elevation: const WidgetStatePropertyAll(0),
+          minimumSize: const WidgetStatePropertyAll(const Size(0, 52)),
+          padding: const WidgetStatePropertyAll(
+            const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           ),
-          shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(Radius.circular(radiusSmall)),
+          shape: const WidgetStatePropertyAll(
+            const RoundedRectangleBorder(
+              borderRadius: const BorderRadius.all(const Radius.circular(radiusSmall)),
             ),
           ),
-          textStyle: WidgetStatePropertyAll(
-            TextStyle(
+          textStyle: const WidgetStatePropertyAll(
+            const TextStyle(
               fontFamily: fontBody,
               fontSize: 15,
               fontWeight: FontWeight.w600,
@@ -642,18 +652,18 @@ class AppTheme {
         ),
         trackColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? safeGreen
+              ? safeGreenDark
               : _dividerGrayLight,
         ),
         trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
       ),
-      sliderTheme:   SliderThemeData(
-        activeTrackColor: safeGreen,
-        inactiveTrackColor: Color(0xFFE9E6DC),
-        thumbColor: safeGreen,
-        overlayColor: Color(0x14097A38),
+      sliderTheme:   const SliderThemeData(
+        activeTrackColor: safeGreenDark,
+        inactiveTrackColor: const Color(0xFFE9E6DC),
+        thumbColor: safeGreenDark,
+        overlayColor: const Color(0x14097A38),
         valueIndicatorColor: _textPrimaryLight,
-        valueIndicatorTextStyle: TextStyle(
+        valueIndicatorTextStyle: const TextStyle(
           fontFamily: fontBody,
           fontSize: 12,
           fontWeight: FontWeight.w600,
@@ -664,14 +674,14 @@ class AppTheme {
       radioTheme: RadioThemeData(
         fillColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? safeGreen
+              ? safeGreenDark
               : _textTertiaryLight,
         ),
       ),
-      progressIndicatorTheme:   ProgressIndicatorThemeData(
-        color: safeGreen,
-        linearTrackColor: Color(0xFFE0E8DC),
-        circularTrackColor: Color(0xFFE0E8DC),
+      progressIndicatorTheme:   const ProgressIndicatorThemeData(
+        color: safeGreenDark,
+        linearTrackColor: const Color(0xFFE0E8DC),
+        circularTrackColor: const Color(0xFFE0E8DC),
       ),
       expansionTileTheme: const ExpansionTileThemeData(
         iconColor: _textSecondaryLight,
@@ -747,7 +757,7 @@ class AppTheme {
         scrim: Colors.black,
         inverseSurface: darkTextPrimary,
         onInverseSurface: _textPrimaryLight,
-        inversePrimary: safeGreen,
+        inversePrimary: safeGreenDark, // Task 264, ревью п.27: сырая константа (раньше theme-aware геттер — при мемоизации закешировал бы тёмный акцент)
         surfaceTint: Colors.transparent,
       ),
       appBarTheme: const AppBarTheme(

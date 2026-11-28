@@ -2,6 +2,10 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+// Task 264, ревью п.12: переиспользуем репо-хелпер мемоизации in-flight
+// Future из gigaam_service (тот же паттерн, что у GigaAmService).
+import 'gigaam_service.dart' show InFlightFuture;
+
 /// Сервис wake word detection через Vosk (офлайн, через MethodChannel).
 /// Синглтон — живёт на протяжении всей жизни приложения,
 /// не пересоздаётся при переключении экранов.
@@ -203,7 +207,20 @@ class WakeWordService {
   /// Теперь: запустили скачивание → вернулись (false), статус приходит
   /// через стрим onStateChanged (UI в настройках обновляется живьём).
   /// Ретраи только для исключений канала (нативный слой ещё не готов).
-  Future<bool> initialize({int maxRetries = 3}) async {
+  ///
+  /// ⚠ Task 264, ревью п.12: мемоизация in-flight Future (переиспользуем
+  /// InFlightFuture из gigaam_service). Раньше параллельные вызовы (старт
+  /// приложения в home_screen + кнопка «Загрузить» в voice_status_bar,
+  /// оба без await) успевали ДО установки _isModelLoading оба пройти
+  /// проверки и оба дёргали нативный initialize() — скачивание модели
+  /// перезапускалось. Теперь параллельные вызовы делят один Future;
+  /// [maxRetries] берётся из первого вызова серии.
+  Future<bool> initialize({int maxRetries = 3}) =>
+      _initializeInFlight.run(() => _doInitialize(maxRetries));
+
+  final InFlightFuture<bool> _initializeInFlight = InFlightFuture<bool>();
+
+  Future<bool> _doInitialize(int maxRetries) async {
     if (_isInitialized) return true;
 
     for (int attempt = 0; attempt < maxRetries; attempt++) {
@@ -318,6 +335,11 @@ class WakeWordService {
       await _channel.invokeMethod('deleteModel');
       _isModelLoading = false;
       _isInitialized = false;
+      // Task 264, ревью п.13: пользователь удалил модель — «включить,
+      // когда докачается» больше неактуально. Раньше флаг переживал
+      // удаление: повторная загрузка модели доводила до READY, и
+      // микрофон включался сам, без ведома пользователя.
+      _pendingStartWhenReady = false;
       _handleStateChanged('IDLE', '');
       return true;
     } catch (e) {

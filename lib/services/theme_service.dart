@@ -64,16 +64,33 @@ class ThemeService extends ChangeNotifier {
   }
 
   Future<void> setThemeMode(ThemeMode mode) async {
+    // Task 264, ревью п.27: раньше notifyListeners стоял ПОСЛЕ await
+    // персиста — исключение из setString улетало в вызывающего, а UI
+    // (radio в настройках, тогл темы) не перестраивался. Теперь режим
+    // меняется и нотифицируется сразу; сбой записи в prefs логируется
+    // и не роняет смену темы (в памяти она всё равно уже применена).
     _themeMode = mode;
-    final value = mode.toString().split('.').last;
-    await _prefs?.setString(_key, value);
     notifyListeners();
+    try {
+      final value = mode.toString().split('.').last;
+      await (_prefs ??= await SharedPreferences.getInstance())
+          .setString(_key, value);
+    } catch (e) {
+      debugPrint('ThemeService: не удалось сохранить тему в prefs: $e');
+    }
   }
 
   Future<void> setDatabaseInfo(String info) async {
+    // Task 264, ревью п.27: тот же паттерн — вызывается unawaited из
+    // vet_provider, брошенное исключение улетело бы в unhandled zone.
     _databaseInfo = info;
-    await _prefs?.setString(_dbInfoKey, info);
     notifyListeners();
+    try {
+      await (_prefs ??= await SharedPreferences.getInstance())
+          .setString(_dbInfoKey, info);
+    } catch (e) {
+      debugPrint('ThemeService: не удалось сохранить инфо о базе: $e');
+    }
   }
 
   /// v1.16.2: смена системной яркости при ThemeMode.system.

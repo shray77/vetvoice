@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../utils/app_theme.dart';
+import '../theme/ds.dart';
 
 /// Кнопка микрофона с анимацией пульсации
 class MicButton extends StatefulWidget {
@@ -79,51 +80,63 @@ class _MicButtonState extends State<MicButton> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: widget.enabled ? widget.onTap : null,
-      child: SizedBox(
-        width: 120,
-        height: 120,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            // Ripple circles (только при прослушивании)
-            if (widget.isListening) ..._buildRippleCircles(),
+    // Task 264, ревью п.22: белый по #3DDC7B (safeGreen в dark) — ≈1.8:1;
+    // в тёмной теме иконка рисуется тёмным ink DS (~10:1 на зелёном).
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Semantics(
+      // Task 264, ревью п.26: GestureDetector без Semantics — скринридер
+      // не видит ни кнопки, ни её назначения.
+      button: true,
+      label: widget.isListening
+          ? 'Остановить голосовой ввод'
+          : 'Начать голосовой ввод',
+      child: GestureDetector(
+        onTap: widget.enabled ? widget.onTap : null,
+        child: SizedBox(
+          width: 120,
+          height: 120,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              // Ripple circles (только при прослушивании)
+              if (widget.isListening) ..._buildRippleCircles(),
 
-            // Основная кнопка
-            AnimatedBuilder(
-              animation: _pulseAnimation,
-              builder: (context, child) {
-                return Transform.scale(
-                  scale: widget.isListening ? _pulseAnimation.value : 1.0,
-                  child: Container(
-                    width: 100,
-                    height: 100,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: widget.enabled
-                          ? AppTheme.safeGreen
-                          : AppTheme.textTertiary,
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppTheme.safeGreen.withOpacity(
-                            widget.isListening ? 0.5 : 0.3,
+              // Основная кнопка
+              AnimatedBuilder(
+                animation: _pulseAnimation,
+                builder: (context, child) {
+                  return Transform.scale(
+                    scale: widget.isListening ? _pulseAnimation.value : 1.0,
+                    child: Container(
+                      width: 100,
+                      height: 100,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: widget.enabled
+                            ? AppTheme.safeGreen
+                            : AppTheme.textTertiary,
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppTheme.safeGreen.withOpacity(
+                              widget.isListening ? 0.5 : 0.3,
+                            ),
+                            blurRadius: widget.isListening ? 30 : 20,
+                            spreadRadius: widget.isListening ? 5 : 2,
                           ),
-                          blurRadius: widget.isListening ? 30 : 20,
-                          spreadRadius: widget.isListening ? 5 : 2,
-                        ),
-                      ],
+                        ],
+                      ),
+                      child: Icon(
+                        widget.isListening ? Icons.mic : Icons.mic_none,
+                        size: 44,
+                        color:
+                            isDark ? DsDark.accentInk : Colors.white,
+                      ),
                     ),
-                    child: Icon(
-                      widget.isListening ? Icons.mic : Icons.mic_none,
-                      size: 44,
-                      color: Colors.white, // белый на зелёном — в обеих темах
-                    ),
-                  ),
-                );
-              },
-            ),
-          ],
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

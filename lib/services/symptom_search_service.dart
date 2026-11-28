@@ -58,6 +58,20 @@ class SymptomSearchService {
   bool _isLoaded = false;
   bool _isLoading = false;
 
+  // Task 264, ревью п.16: текст последней ошибки init(). Раньше пустой
+  // getRawJson (null) молча считался «успехом» — UI показывал «Ничего
+  // не найдено», хотя база даже не открывалась. Теперь сервис честно
+  // сообщает «не загрузилось», а экран рисует error-state, не пустой
+  // результат.
+  @visibleForTesting
+  String? lastError;
+
+  // Task 264, ревью п.16: мемоизация in-flight Future (паттерн
+  // FavoritesService/VetProvider) — параллельные init() делят одну
+  // загрузку. Без этого второй экран, открытый пока индекс строится,
+  // получал мгновенный «пустой» ответ и рисовал ложный error-state.
+  Future<void>? _initFuture;
+
   bool get isLoaded => _isLoaded;
   bool get isLoading => _isLoading;
   int get indexedDrugs => _drugs.length;
@@ -73,12 +87,24 @@ class SymptomSearchService {
   /// морозил UI на секунды. Теперь в изолят уходит ВСЯ работа: decode +
   /// fromJson + построение обратного индекса — назад прилетает готовый
   /// индекс (_SymptomIndex). Публичный API сервиса не изменился.
-  Future<void> init() async {
-    if (_isLoaded || _isLoading) return;
+  Future<void> init() {
+    if (_isLoaded) return Future<void>.value();
+    final inFlight = _initFuture;
+    if (inFlight != null) return inFlight; // параллельный вызов ждёт ту же загрузку
+    final future = _init();
+    _initFuture = future;
+    return future;
+  }
+
+  Future<void> _init() async {
     _isLoading = true;
+    lastError = null;
     try {
       final jsonString = await DrugLoaderService.getRawJson(_assetPath);
       if (jsonString == null) {
+        // Task 264, ревью п.16: не молчим — это ошибка загрузки, а не
+        // «пустой результат поиска».
+        lastError = 'Нет доступа к базе поиска ($_assetPath)';
         debugPrint('SymptomSearch: нет доступа к $_assetPath');
         return;
       }
@@ -96,8 +122,10 @@ class SymptomSearchService {
           '${_index.length} unique tokens$skippedNote');
     } catch (e) {
       debugPrint('SymptomSearch init error: $e');
+      lastError = 'Ошибка загрузки базы поиска: $e';
     } finally {
       _isLoading = false;
+      _initFuture = null; // неудача не мемоизируется — «Повторить» реально ретраит
     }
   }
 

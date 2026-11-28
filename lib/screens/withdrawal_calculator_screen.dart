@@ -176,26 +176,33 @@ class _WithdrawalCalculatorScreenState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Описание
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: Colors.blue.withOpacity(0.05),
-                borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
-                border: Border.all(color: Colors.blue.withOpacity(0.2)),
-              ),
-              child: const Row(
-                children: [
-                  Icon(Icons.info_outline, color: Colors.blue, size: 18),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      'Расчёт даты, когда молоко/мясо безопасно после '
-                      'применения препарата',
-                      style: TextStyle(fontSize: 13, color: Colors.blue),
-                    ),
+            // Task 264, ревью п.24: Colors.blue в 11–13px ≈3.6:1 —
+            // цвет из темы (colorScheme.primary), а не сырой Material-синий.
+            Builder(
+              builder: (context) {
+                final infoColor = Theme.of(context).colorScheme.primary;
+                return Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: infoColor.withOpacity(0.05),
+                    borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
+                    border: Border.all(color: infoColor.withOpacity(0.2)),
                   ),
-                ],
-              ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.info_outline, color: infoColor, size: 18),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Расчёт даты, когда молоко/мясо безопасно после '
+                          'применения препарата',
+                          style: TextStyle(fontSize: 13, color: infoColor),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
             const SizedBox(height: 16),
 
@@ -296,14 +303,16 @@ class _WithdrawalCalculatorScreenState
                   firstDate: _pickerFirstDate,
                   lastDate: _pickerLastDate,
                 );
-                if (date != null) {
-                  // Фаза 3: дата принята — подтверждение хаптиком.
-                  AppHaptics.confirm();
-                  setState(() {
-                    _applicationDate = date;
-                    _calculate();
-                  });
-                }
+                // Task 264, ревью п.10: async-gap — пользователь мог уйти
+                // с экрана, пока открыт календарь (setState на мёртвом
+                // State — исключение).
+                if (date == null || !mounted) return;
+                // Фаза 3: дата принята — подтверждение хаптиком.
+                AppHaptics.confirm();
+                setState(() {
+                  _applicationDate = date;
+                  _calculate();
+                });
               },
               child: Container(
                 padding: const EdgeInsets.all(16),

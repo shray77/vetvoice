@@ -73,6 +73,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _checkDatabaseUpdate() async {
     final vetProvider = VetProvider();
     await vetProvider.initialize();
+    // Task 264, ревью п.14: initialize() резолвится по СТАДИИ 1 (ядро),
+    // а протоколы/болезни — вторичные базы СТАДИИ 2. Раньше счётчики
+    // читались сразу и «Проверить обновления» честно отчитывала
+    // «0 протоколов». Ждём extendedReady (не бросает, резолвится всегда).
+    await vetProvider.extendedReady;
     final drugs = vetProvider.totalDrugs;
     final protocols = vetProvider.treatmentProtocolsCount;
     final interactions = vetProvider.interactionsCount;

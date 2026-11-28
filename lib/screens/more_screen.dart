@@ -215,10 +215,12 @@ class _MoreScreenState extends State<MoreScreen> {
                   builder: (_) => const FavoritesScreen(),
                 ),
               );
-              if (drug != null) {
-                _vetProvider.selectDrug(drug);
-                widget.onOpenCalculator?.call();
-              }
+              // Task 264, ревью п.10: async-gap — после await возврата из
+              // избранного экран мог быть уже разобран (setState/колбэки
+              // шелла на мёртвом виджете).
+              if (!mounted || drug == null) return;
+              _vetProvider.selectDrug(drug);
+              widget.onOpenCalculator?.call();
             },
           ),
           _row(

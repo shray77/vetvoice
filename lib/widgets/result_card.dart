@@ -41,6 +41,10 @@ class _ResultCardState extends State<ResultCard> {
   void initState() {
     super.initState();
     _selectedDose = widget.result.dosePerKg;
+    // Task 264, ревью п.3: init() остаётся без await — гонку «поздний
+    // _init затирает свежие мутации» закрывает _dirty-флаг внутри
+    // favorites_service/history_service (дожатие VV-018): локальные
+    // мутации не дают позднему _load перезаписать себя.
     _favService.init();   // 🆕
     _histService.init();  // 🆕
   }

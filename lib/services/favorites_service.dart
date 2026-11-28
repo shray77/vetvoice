@@ -39,6 +39,15 @@ class FavoritesService extends ChangeNotifier {
   Future<SharedPreferences>? _prefsFuture;
   Future<void>? _initFuture;
 
+  // ⚠ Task 264, ревью п.3 (дожатие VV-018): _dirty-флаг. Кеша Future
+  // мало: если init() вызван БЕЗ await (result_card) и пользователь
+  // успел тумблернуть звезду, continuation _init() выполняется раньше
+  // continuation _save() и перезатирает свежие избранное данными с диска
+  // (а _save следом сериализует уже затёртый список). Локальная мутация
+  // ставит _dirty — поздний _loadFavorites не смеет её перезаписать;
+  // после успешной записи диск снова совпадает с памятью.
+  bool _dirty = false;
+
   /// Единая точка доступа к SharedPreferences: один Future на сессию —
   /// его ждут и init(), и _save().
   Future<SharedPreferences> _getPrefs() {
@@ -81,6 +90,9 @@ class FavoritesService extends ChangeNotifier {
   }
 
   void _loadFavorites(SharedPreferences prefs) {
+    // Task 264, ревью п.3: есть несохранённые локальные мутации — данные
+    // с диска устарели и не имеют права затирать память (гонка VV-018).
+    if (_dirty) return;
     final list = prefs.getStringList(_key) ?? [];
     _favorites = list.map((s) => int.tryParse(s) ?? 0).where((n) => n > 0).toList();
     notifyListeners();
@@ -92,6 +104,9 @@ class FavoritesService extends ChangeNotifier {
     final prefs = await _getPrefs();
     final list = _favorites.map((n) => n.toString()).toList();
     await prefs.setStringList(_key, list);
+    // Task 264, ревью п.3: диск снова совпадает с памятью — поздний
+    // init-лоад (ретрай после сбоя) уже ничего не затрёт.
+    _dirty = false;
   }
 
   /// Проверить, в избранном ли препарат.
@@ -108,6 +123,7 @@ class FavoritesService extends ChangeNotifier {
     if (_favorites.length > _maxFavorites) {
       _favorites = _favorites.sublist(0, _maxFavorites);
     }
+    _dirty = true; // Task 264, ревью п.3: мутация в полёте — init-лоад не затирает
     await _save();
     notifyListeners();
     return true;
@@ -118,6 +134,7 @@ class FavoritesService extends ChangeNotifier {
   Future<bool> removeFromFavorites(int drugId) async {
     final removed = _favorites.remove(drugId);
     if (removed) {
+      _dirty = true; // Task 264, ревью п.3
       await _save();
       notifyListeners();
     }
@@ -139,6 +156,7 @@ class FavoritesService extends ChangeNotifier {
   /// Очистить всё избранное.
   Future<void> clear() async {
     _favorites.clear();
+    _dirty = true; // Task 264, ревью п.3
     await _save();
     notifyListeners();
   }
