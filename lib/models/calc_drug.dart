@@ -182,6 +182,16 @@ class CalcDrug {
   /// Есть ли диапазон доз
   bool get hasDoseRange => doseMin > 0 && doseMax > 0 && doseMin < doseMax;
 
+  /// ⚠ Task 264, ревью п.8 (VV-068): единый предикат «единица объявила
+  /// МЕ» — ме/me/iu/ед в любом регистре и алфавите. Раньше fromJson
+  /// понимал латиницу через RegExp, а ветки расчёта (calculateDose) и
+  /// слайдер ручной дозы (VetProvider.setCustomDose) — только
+  /// toUpperCase().contains('МЕ'): латинские «ME/кг» и «IU/kg» ветки
+  /// расчёта не видели, и МЕ-доза проваливалась в массовую ветку с
+  /// делением на мг/мл. Теперь один предикат для всех четырёх мест.
+  static bool unitDeclaresMe(String unit) =>
+      RegExp('(?:ме|me|iu|ед)', caseSensitive: false).hasMatch(unit);
+
   factory CalcDrug.fromJson(Map<String, dynamic> json) {
     Map<String, String>? fixedDose;
     if (json['fixed_dose'] != null) {
@@ -241,9 +251,9 @@ class CalcDrug {
     // тоже не мг/мл — деление на них давало ×10 передоз.
     double concentration = concentrationRaw;
     double concentrationMe = concentrationMeRaw;
-    final bool unitDeclaresMe = RegExp('(?:ме|me|iu|ед)', caseSensitive: false)
-        .hasMatch(concentrationUnit);
-    if (unitDeclaresMe) {
+    // Task 264, ревью п.8: единый предикат МЕ (раньше здесь был свой
+    // RegExp, расходившийся с ветками расчёта — теперь helper общий).
+    if (unitDeclaresMe(concentrationUnit)) {
       if (concentrationMe == 0 && concentrationRaw > 0) {
         concentrationMe = concentrationRaw;
       }
@@ -416,7 +426,10 @@ class CalcDrug {
     // unknown вместо честных мл), а «ме/кг» нижним регистром считался как мг.
     // Теперь: единица МЕ — считаем через concentrationMe; её нет — честный
     // unknown → «по инструкции».
-    if (unitUpper.contains('МЕ')) {
+    // Task 264, ревью п.8: единый предикат МЕ — раньше только кириллическое
+    // «МЕ» через toUpperCase(): латинские «ME/кг»/«IU/kg» проваливались в
+    // массовую ветку и делились на мг/мл.
+    if (unitDeclaresMe(effectiveUnit)) {
       // Значения: каноничные МЕ-поля вида, иначе «мг»-поля (xlsx-конверт
       // кладёт МЕ-числа в dose_per_kg/min/max: Полиген, Ронколейкин).
       double mePer = actualDosePerKg;

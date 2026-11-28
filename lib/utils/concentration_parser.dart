@@ -167,6 +167,48 @@ class ConcentrationParser {
     return 0;
   }
 
+  /// ⚠ Task 264, ревью п.1 (VV-068): первая единица «число + единица»,
+  /// относящаяся к целевому веществу — число ПОСЛЕ названия (приоритет,
+  /// как в мг-ветке VV-060), иначе число ПЕРЕД ним («4.000.000 ME
+  /// колистина сульфата»). '' — вещество или его число в составе не
+  /// найдены.
+  ///
+  /// Легальность fallback-парсера (см. VetProvider._calculateFromRegistry):
+  /// parseFromComposition() берёт ПЕРВОЕ «N мг» из состава БЕЗОТНОСИТЕЛЬНО
+  /// вещества, поэтому он допустим только когда собственная концентрация
+  /// вещества реально записана в мг. Если первая единица вещества мкг/МЕ/
+  /// ЕД/IU («Сурфагон Ультра»: гонадорелин 50,0 мкг + нипагин 0,5 мг —
+  /// fallback хватал 0,5 мг консерванта, недоза ×10; «Спировет»:
+  /// спирамицин 600 000 МЕ + бензиловый спирт 41,6 мг) — fallback
+  /// запрещён, fail closed. «международн» (развёрнутые международные
+  /// единицы) — тоже не мг.
+  static String firstUnitForSubstance(String composition, String inn) {
+    if (composition.isEmpty || inn.isEmpty) return '';
+
+    final lower = composition.toLowerCase();
+    final innLower = inn.toLowerCase().trim();
+    final escapedInn = RegExp.escape(innLower);
+    const wordStart = r'(?:^|[^a-zа-яё0-9])';
+
+    // Число + единица ПОСЛЕ названия вещества (тот же паттерн, что в
+    // parseConcentrationForSubstance — единица решает всё).
+    final afterInn = RegExp(
+      '$wordStart$escapedInn[^.]*?(\\d[\\d\\s.,]*?)\\s*($_unitToken)',
+    );
+    final m = afterInn.firstMatch(lower);
+    if (m != null) return m.group(2)!;
+
+    // Число + единица ПЕРЕД названием вещества — в отличие от мг-ветки
+    // здесь ЛЮБАЯ единица (мг/мкг/МЕ/…): решаем, чей это число, а не
+    // ищем только мг.
+    final beforeInn =
+        RegExp('(\\d[\\d\\s.,]*?)\\s*($_unitToken)[^.]*?$wordStart$escapedInn');
+    final m2 = beforeInn.firstMatch(lower);
+    if (m2 != null) return m2.group(2)!;
+
+    return '';
+  }
+
   /// Число из «сырого» фрагмента состава: пробелы и точки-разделители
   /// тысяч («1 200 000 МЕ», «4.000.000 ME»), запятая — десятичный
   /// разделитель («200,0 мг»).
@@ -223,6 +265,15 @@ class ConcentrationParser {
   }
 
   /// Определяет единицу измерения концентрации
+  ///
+  /// ⚠ Task 264, ревью п.9: ЯВНЫЕ единицы (мг/мл, мкг/мл, МЕ/мл, МЕ/г)
+  /// проверяются первыми, '%' — последний fallback. Раньше '%' стоял
+  /// раньше МЕ/мл: 3 реестровых состава «МЕ/мл + %» (ВЕРРЕС-КЛОСТ-СВ,
+  /// КОГЛАМУН, КОГЛАВАКС — МЕ-анатоксины + адъювант 0,4-0,6 %) получали
+  /// ярлык «%», и примечание рисовало «÷ 2,0 %» вместо «÷ 2,0 МЕ/мл».
+  /// Составы «мг/мл + %» (14 записей: Кормедан-S, Пропалин® — процент
+  /// вспомогательного компонента) и так матчились первыми — порядок
+  /// закреплён тестом.
   static String getConcentrationUnit(String composition) {
     final lower = composition.toLowerCase();
 
@@ -231,12 +282,6 @@ class ConcentrationParser {
     }
     if (lower.contains('мкг/мл')) {
       return 'мкг/мл';
-    }
-    if (lower.contains('%')) {
-      return '%';
-    }
-    if (lower.contains('мг/табл') || lower.contains('мг в таблетке')) {
-      return 'мг/таб';
     }
     // ⚠ Фикс VV-061 (ревью 27.11.2026): МЕ пишут и латиницей, и с
     // пробелами — «ME/мл», «IU/ml», «ЕД/мл», «ME в 1 мл». Раньше
@@ -247,6 +292,18 @@ class ConcentrationParser {
         RegExp(r'(?:ме|me|iu|ед)\s*[/\\]\s*(?:мл|ml)').hasMatch(lower) ||
         RegExp(r'(?:ме|me|iu|ед)\s+в\s+1\s+мл').hasMatch(lower)) {
       return 'МЕ/мл';
+    }
+    // Task 264, ревью п.9: МЕ/г — явная МЕ-запись премиксов («витамин А
+    // 60000 МЕ/г», 148 реестровых составов) — тоже раньше «%».
+    if (RegExp(r'(?:ме|me|iu|ед)\s*[/\\]\s*(?:г|g)(?![а-яёa-z])')
+        .hasMatch(lower)) {
+      return 'МЕ/г';
+    }
+    if (lower.contains('мг/табл') || lower.contains('мг в таблетке')) {
+      return 'мг/таб';
+    }
+    if (lower.contains('%')) {
+      return '%';
     }
 
     // Не удаётся определить единицу — возвращаем пустую строку

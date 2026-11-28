@@ -855,7 +855,21 @@ class VetProvider {
           drug.composition, innList.first);
       concentrationUnit = ConcentrationParser.getConcentrationUnit(drug.composition);
 
-      if (concentration == 0) {
+      // ⚠ Task 264, ревью п.1 (VV-068): fallback «первое N мг из состава»
+      // разрешён, только если собственная единица целевого вещества — мг.
+      // Раньше parseConcentrationForSubstance честно возвращал 0 при
+      // мкг/МЕ у вещества, а этот fallback хватал ПЕРВОЕ «N мг» из всего
+      // состава — как правило, чужое вспомогательное вещество: Сурфагон
+      // Ультра (гонадорелин 50,0 мкг + нипагин 0,5 мг) — концентрация
+      // 0,5 мг/мл вместо 0,05 → 0,08 мл вместо 0,8 (недоза ×10);
+      // Спировет (спирамицин 600 000 МЕ + бензиловый спирт 41,6 мг) —
+      // мг-доза делилась на консервант. Fail closed: единица вещества
+      // не мг (или не найдена) — fallback запрещён, концентрации нет.
+      final String ownUnit = ConcentrationParser.firstUnitForSubstance(
+        drug.composition,
+        innList.first,
+      );
+      if (concentration == 0 && ownUnit == 'мг') {
         final parsed = ConcentrationParser.parseFromComposition(drug.composition);
         if (parsed.isNotEmpty) {
           concentration = parsed.values.first;
@@ -1036,6 +1050,16 @@ class VetProvider {
             : drug.doseUnit;
     final unitUpper = effectiveUnit.toUpperCase();
 
+    // ⚠ Task 264, ревью п.7 (VV-068): гвард VV-067 из calculateDose не был
+    // продублирован здесь — слайдер ручной дозы на fixed-записи с остаточным
+    // dose_per_kg считал мусор (Чистотел пудра #1465: unit 'fixed',
+    // per_kg 10, conc 4 мг/мл → 10×10÷4 = 25 «мл» вместо честного
+    // «по инструкции»). Ручная доза для fixed-записи не определена —
+    // результат (в т.ч. volume) не перезаписываем.
+    if (effectiveUnit.trim().toLowerCase() == 'fixed') {
+      return;
+    }
+
     double volume = 0;
     // ⚠ Фикс S-2 (Task 183): ручная корректировка дозы обязана повторять
     // ветвление CalcDrug.calculateDose — объёмная доза (мл/кг) НЕ делится
@@ -1048,7 +1072,9 @@ class VetProvider {
     // существует, норму задают по потреблению корма.
     if (effectiveUnit.contains('корма')) {
       volume = 0;
-    } else if (unitUpper.contains('МЕ')) {
+    } else if (CalcDrug.unitDeclaresMe(effectiveUnit)) {
+      // Task 264, ревью п.8: единый предикат МЕ с calculateDose/fromJson —
+      // латинские «ME/кг»/«IU/kg» раньше проваливались в массовую ветку.
       if (drug.concentrationMe > 0) {
         volume = effectiveUnit.contains('животное')
             ? customDosePerKg / drug.concentrationMe
@@ -1113,6 +1139,15 @@ class VetProvider {
     return AgeCategory.adult;
   }
 
+  /// Task 264, ревью п.6: все пары fixed_dose компактным текстом
+  /// «ключ: значение» (по строке на пару). Для честной карточки «по
+  /// инструкции», когда вид животного в fixed_dose не найден, но сами
+  /// дозы есть (кормовые/водные/на голову — к массе тела не сводятся).
+  static String _formatFixedDoseAll(Map<String, String>? fixedDose) {
+    if (fixedDose == null || fixedDose.isEmpty) return '';
+    return fixedDose.entries.map((e) => '${e.key}: ${e.value}').join('\n');
+  }
+
   void _recalculate() {
     final drug = _selectedCalcDrug;
     final animal = selectedAnimal;
@@ -1144,6 +1179,26 @@ class VetProvider {
     // Определяем тип дозы (фиксированная или расчётная)
     final isFixed = doseCalc.type == DoseType.fixed;
     final fixedText = isFixed ? doseCalc.displayText : '';
+
+    // ⚠ Task 264, ревью п.6 (VV-068): препараты «Галена» держат дозу в
+    // fixed_dose с НЕ-видовыми ключами (доза_в_корм, дозы_по_видам_
+    // животных, доза_мг_на_кг_массы_тела, доза_в_воду, доза_на_голову —
+    // 1437 записей), а calculateDose ищет строго fixedDose[animalName] и
+    // не находит — карточка оставалась пустой/бесполезной, без единого
+    // числа. Если вид в fixed_dose не найден, но fixed_dose непуст —
+    // честная карточка «по инструкции» несёт ВСЕ пары ключ→значение;
+    // объём не считается (не-видовые ключи к массе тела не сводятся,
+    // fail closed).
+    final String fixedDoseAllText =
+        (!isFixed && doseCalc.type == DoseType.unknown)
+            ? _formatFixedDoseAll(drug.fixedDose)
+            : '';
+    var resultNote = isFixed ? '' : doseCalc.note;
+    if (fixedDoseAllText.isNotEmpty) {
+      resultNote = resultNote.isEmpty
+          ? 'Дозировка по инструкции:\n$fixedDoseAllText'
+          : '$resultNote\nДозировка по инструкции:\n$fixedDoseAllText';
+    }
     
     final contraResult = drug.checkContraindications(
       isPregnant: _gender == Gender.female && _pregnancyPeriod.isPregnant,
@@ -1208,7 +1263,7 @@ class VetProvider {
       hasDosage: doseCalc.hasCalculation,
       hasResult: true,
       calcDrug: drug,
-      note: isFixed ? '' : doseCalc.note,
+      note: resultNote,
       interactions: interactions,
       dosePerKg: drug.dosePerKg,
       doseMin: drug.doseMin,
