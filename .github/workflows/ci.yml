@@ -23,17 +23,9 @@ jobs:
       - name: DS-гейт v2 — ds.dart против design/tokens.json (дрейф ядра = красный)
         run: python3 scripts/ds_gate.py
 
-      - name: "DB-гейт препаратов (Task 224: канон vetvoice под валидатором)"
-        # vetvoice — канонический источник баз для всей экосистемы
-        # (ВетЭко синкается отсюда). Раньше канон не валидировался
-        # вовсе: мусорные концентрации и передозировки жили здесь,
-        # а ловились только в копиях-потребителях.
-        # Без --reference: кураторский справочник correct_dosages_reference.json
-        # (Plumb's) живёт только в ВетЭко (родился там, в SYNC_FILES синка не
-        # входит) — кросс-сверка со справочником исполняется гейтом ВетЭко.
-        # Флаг, скопированный с ВетЭко-гейта при Task 224, давал ложный WARN
-        # «справочник не читается» каждым прогоном (Task 226 снял пятно).
-        run: python3 scripts/validate_drug_db.py
+      # Task 264 (ревью п.4): дублирующийся вызов validate_drug_db.py снят —
+      # тот же гейт уже гоняется в джобе db-gate (ниже), двойной прогон
+      # только прятал, к какому шагу относится находка.
 
       - name: Const-audit Dart — геттеры AppTheme внутри const (AOT-падение) и баланс скобок
         # Task 184 (M-5 аудита 183): гейт существовал, но не был подключён —
@@ -105,6 +97,20 @@ jobs:
           fi
           echo "✅ Версия корректна"
 
+      - name: 🏷️ Тег ↔ версия pubspec (Task 264, п.5)
+        # Кейс v1.24.0 с version 1.26.0+39 внутри: на push тегов v* имя
+        # тега обязано совпадать с X.Y.Z из pubspec (сборку тег ставит
+        # родитель после интеграции). Пуш ветки — шаг молчит.
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f1)
+          echo "Тег: $TAG, pubspec: $VERSION"
+          if [[ "v$VERSION" != "$TAG" ]]; then
+            echo "::error::Тег $TAG не совпадает с версией pubspec $VERSION"
+            exit 1
+          fi
+
 
   db-gate:
     runs-on: ubuntu-latest
@@ -126,3 +132,21 @@ jobs:
         # списком ВОЗ (фикстура в скрипте); mia_drugs.json не дрейфует
         # от drugs_calc.json. Плашка «машина напоминает, человек решает».
         run: python3 scripts/mia_gate.py
+
+      - name: 🏛 Checkout канона (vetvoice-data-canonical)
+        # Task 264 (ревью п.30): vetvoice — канонический источник баз;
+        # живые ассеты сверяются с законсированным каноном соседней репы.
+        uses: actions/checkout@v4
+        with:
+          repository: shray77/vetvoice-data-canonical
+          path: vetvoice-data-canonical
+
+      - name: 🏛 Канон-гейт — check + compare на живых ассетах (Task 264, п.30)
+        # check: drugs_canonical.json не протух relative assets/data;
+        # compare: расчёт приложения (порт appsim) совпадает с каноном,
+        # divergent/app-only обязаны быть нулевыми. Python уже поставлен
+        # джобой выше — только установка пакета канона.
+        run: |
+          python -m pip install -e vetvoice-data-canonical
+          vetvoice-canon check --source-dir assets/data --canonical vetvoice-data-canonical/assets/data/drugs_canonical.json
+          vetvoice-canon compare --calc assets/data/drugs_calc.json --canonical vetvoice-data-canonical/assets/data/drugs_canonical.json

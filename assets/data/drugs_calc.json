@@ -2,7 +2,7 @@
   "version": "7.7",
   "source": "db.xlsx - converted; merged from registry + dosage_db + verified",
   "last_updated": "2026-11-27",
-  "total_drugs": 3838,
+  "total_drugs": 3837,
   "drugs_calc": [
     {
       "id": 1,
@@ -3342,7 +3342,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.01 мл"
+        "доза_на_голову": "0.01 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -3691,7 +3691,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.01 мл"
+        "доза_на_голову": "0.01 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -3951,7 +3951,7 @@
       "inn": "азитромицин, неомицин, полимиксин В",
       "form": "Мазь глазная",
       "form_type": "topical",
-      "concentration": 15.0,
+      "concentration": null,
       "concentration_unit": "МЕ/мл",
       "concentration_me": 0.0,
       "unit": "мл",
@@ -5034,7 +5034,7 @@
       "inn": "фоллитропин альфа",
       "form": "Раствор для внутримышечного введения",
       "form_type": "other",
-      "concentration": 4.0,
+      "concentration": null,
       "concentration_unit": "МЕ/мл",
       "concentration_me": 60.0,
       "unit": "мл",
@@ -7645,7 +7645,7 @@
       "course_days": "8-12 дней",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "50 см³, 100 см³"
+        "доза_на_голову": "50 см³, 100 см³"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -7855,7 +7855,7 @@
       "course_days": "8-12 дней",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "50 см³, 100 см³ или 200 см³"
+        "доза_на_голову": "50 см³, 100 см³ или 200 см³"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -7890,7 +7890,7 @@
       "inn": "инсулин двухфазный [человеческий генно-инженерный]",
       "form": "Суспензия для подкожного введения",
       "form_type": "suspension",
-      "concentration": "100 МЕ",
+      "concentration": null,
       "concentration_unit": "МЕ/мл",
       "concentration_me": 100.0,
       "unit": "мл",
@@ -9423,7 +9423,7 @@
       "inn": "сульфамонометоксин, триметоприм",
       "form": "Суспензия для орального применения",
       "form_type": "suspension",
-      "concentration": 40000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -11365,7 +11365,7 @@
       "inn": "никарбазин, салиномицин",
       "form": "Порошок для приёма внутрь",
       "form_type": "powder",
-      "concentration": 75000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "г",
@@ -13389,7 +13389,7 @@
       "form": "Порошок для приёма внутрь",
       "form_type": "powder",
       "concentration": 200.0,
-      "concentration_unit": "МЕ/мл",
+      "concentration_unit": "мг/г",
       "concentration_me": 0.0,
       "unit": "г",
       "dose_per_kg": 10,
@@ -13597,8 +13597,8 @@
       "inn": "диоксометилтетрагидропиримидин, хлорамфеникол",
       "form": "Мазь для наружного применения",
       "form_type": "topical",
-      "concentration": 4000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 7.5,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "мл",
       "dose_per_kg": 50.0,
@@ -13725,7 +13725,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.1 мл"
+        "доза_на_голову": "0.1 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -13882,7 +13882,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "4 см³ (1000 доз)"
+        "доза_на_голову": "4 см³ (1000 доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -14840,9 +14840,6 @@
       "frequency": "по схеме вакцинации",
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
-      "fixed_dose": {
-        "разбавитель": "не применяется"
-      },
       "calculator_applicable": false,
       "contraindications": {
         "pregnancy": false,
@@ -14988,7 +14985,7 @@
       "inn": "пропранолол, окситоцин",
       "form": "Раствор для инъекций",
       "form_type": "injection",
-      "concentration": 50.0,
+      "concentration": null,
       "concentration_unit": "МЕ/мл",
       "concentration_me": 30.0,
       "unit": "мл",
@@ -15193,9 +15190,6 @@
       "frequency": "по схеме вакцинации",
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
-      "fixed_dose": {
-        "разбавитель": "не применяется"
-      },
       "calculator_applicable": false,
       "contraindications": {
         "pregnancy": false,
@@ -15598,7 +15592,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "2 см³ (2500 доз)"
+        "доза_на_голову": "2 см³ (2500 доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -17142,7 +17136,7 @@
       "inn": "Вакцина против болезней Ньюкасла и Марека живая замороженная векторная",
       "form": "Концентрат для приготовления суспензии для инъекций",
       "form_type": "vaccine",
-      "concentration": 2000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -17449,7 +17443,7 @@
       "course_days": "по инструкции",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1 доза (приманка-брикет)"
+        "доза_на_голову": "1 доза (приманка-брикет)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -19402,7 +19396,7 @@
       "form": "Раствор для приема внутрь",
       "form_type": "oral",
       "concentration": 100.0,
-      "concentration_unit": "МЕ/мл",
+      "concentration_unit": "мг/мл",
       "concentration_me": 0.0,
       "unit": "мл",
       "dose_per_kg": 10.0,
@@ -20499,7 +20493,7 @@
       "course_days": "по схеме",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "50 доз (4 см³)"
+        "доза_на_голову": "50 доз (4 см³)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -20930,7 +20924,7 @@
       "inn": "гепарин натрия",
       "form": "Раствор для внутривенного и подкожного введения",
       "form_type": "other",
-      "concentration": 5000,
+      "concentration": null,
       "concentration_unit": "МЕ/мл",
       "concentration_me": 5000,
       "unit": "мл",
@@ -20995,7 +20989,7 @@
       "inn": "Вакцина против оспы и инфекционного ларинготрахеита птиц живая векторная с разбавителем",
       "form": "Лиофилизат для приготовления суспензии для инъекций (вакцина); раствор для разведения вакцины для инъекционного применения (разбавитель)",
       "form_type": "vaccine",
-      "concentration": 2000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -21011,7 +21005,7 @@
       "course_days": "7 суток",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.005 мл"
+        "доза_на_голову": "0.005 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -22043,8 +22037,7 @@
       "course_days": "однократно",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "КРС": "2 мл в/м однократно",
-        "Свиньи": "1 мл в/м"
+        "КРС": "2 мл в/м однократно"
       },
       "calculator_applicable": true,
       "contraindications": {
@@ -25068,7 +25061,7 @@
       "course_days": "7 суток",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "3 см3 (1000 прививных доз)"
+        "доза_на_голову": "3 см3 (1000 прививных доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -26951,8 +26944,8 @@
       "inn": "флорфеникол",
       "form": "Порошок для орального применения",
       "form_type": "powder",
-      "concentration": 4000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 40,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "г",
       "dose_per_kg": 15,
@@ -27179,7 +27172,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.5 мл"
+        "доза_на_голову": "0.5 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -27323,7 +27316,7 @@
       "form": "Суспензия для приема внутрь",
       "form_type": "suspension",
       "concentration": 54.0,
-      "concentration_unit": "МЕ/мл",
+      "concentration_unit": "мг/мл",
       "concentration_me": 0.0,
       "unit": "мл",
       "dose_per_kg": 5.4,
@@ -28601,7 +28594,7 @@
       "course_days": "5 суток",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1.0 мл"
+        "доза_на_голову": "1.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -30117,8 +30110,8 @@
       "inn": "амоксициллин",
       "form": "Порошок для приёма внутрь",
       "form_type": "powder",
-      "concentration": 80000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 800,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "г",
       "dose_per_kg": 10,
@@ -30699,7 +30692,8 @@
       "dose_max": 12.0,
       "dose_unit": "мг/кг",
       "animals": [
-        "Собаки"
+        "Собаки",
+        "Кошки"
       ],
       "method": "наружно",
       "frequency": "по показаниям",
@@ -30750,8 +30744,8 @@
       "inn": "энрамицин",
       "form": "Порошок для орального применения",
       "form_type": "powder",
-      "concentration": 80000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 80,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "г",
       "dose_per_kg": 10,
@@ -32741,7 +32735,7 @@
       "form": "Порошок для орального применения",
       "form_type": "powder",
       "concentration": 450.0,
-      "concentration_unit": "МЕ/мл",
+      "concentration_unit": "мг/г",
       "concentration_me": 0.0,
       "unit": "г",
       "dose_per_kg": 20,
@@ -33370,7 +33364,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "50 доз (5,0 ± 0,5 см³)"
+        "доза_на_голову": "50 доз (5,0 ± 0,5 см³)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -34612,7 +34606,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "2,5 см³ (5000 прививных доз)"
+        "доза_на_голову": "2,5 см³ (5000 прививных доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -36087,7 +36081,7 @@
       "inn": "сульфамонометоксин натрия, триметоприм",
       "form": "Суспензия для приема внутрь",
       "form_type": "suspension",
-      "concentration": 40000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -36555,7 +36549,7 @@
       "course_days": "3 суток",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.001 мл"
+        "доза_на_голову": "0.001 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -38299,7 +38293,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1.0 мл"
+        "доза_на_голову": "1.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -40070,7 +40064,7 @@
       "inn": "ретинол",
       "form": "Раствор для перорального применения",
       "form_type": "oral",
-      "concentration": 100000,
+      "concentration": null,
       "concentration_unit": "МЕ/мл",
       "concentration_me": 100000,
       "unit": "мл",
@@ -40794,7 +40788,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1.0 мл"
+        "доза_на_голову": "1.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -40898,7 +40892,7 @@
       "form": "Раствор для приема внутрь",
       "form_type": "oral",
       "concentration": 100.0,
-      "concentration_unit": "МЕ/мл",
+      "concentration_unit": "мг/мл",
       "concentration_me": 0.0,
       "unit": "мл",
       "dose_per_kg": 10.0,
@@ -41067,9 +41061,7 @@
       "course_days": "однократно",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "КРС": "2 мл в/м однократно",
-        "Лошади": "2 мл в/м",
-        "Свиньи": "1 мл в/м"
+        "КРС": "2 мл в/м однократно"
       },
       "calculator_applicable": true,
       "contraindications": {
@@ -41239,7 +41231,7 @@
       "course_days": "3 суток",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1.0 мл"
+        "доза_на_голову": "1.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -41604,7 +41596,7 @@
       "form": "Раствор для инъекций",
       "form_type": "injection",
       "concentration": 100.0,
-      "concentration_unit": "МЕ/мл",
+      "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
       "dose_per_kg": 10.0,
@@ -42307,7 +42299,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "4 см³ (5000 доз)"
+        "доза_на_голову": "4 см³ (5000 доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -42622,7 +42614,7 @@
       "inn": "имидаклоприд, флуметрин",
       "form": "Полимерная лента",
       "form_type": "other",
-      "concentration": 1250.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -43465,7 +43457,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.4 мл"
+        "доза_на_голову": "0.4 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -43732,7 +43724,9 @@
         "Собаки",
         "Кошки",
         "Пушные звери",
-        "Кролики"
+        "Кролики",
+        "КРС",
+        "Птица"
       ],
       "method": "внутримышечно, внутривенно",
       "frequency": "1 раз в сутки",
@@ -45036,7 +45030,7 @@
       "form": "Раствор для приема внутрь",
       "form_type": "oral",
       "concentration": 100.0,
-      "concentration_unit": "МЕ/мл",
+      "concentration_unit": "мг/мл",
       "concentration_me": 0.0,
       "unit": "мл",
       "dose_per_kg": 10.0,
@@ -45204,7 +45198,7 @@
       "inn": "хлортетрациклин гидрохлорид, генциан виолет",
       "form": "Аэрозоль для наружного применения",
       "form_type": "spray",
-      "concentration": 2000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -45810,7 +45804,7 @@
       "course_days": "2 суток",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.001 мл"
+        "доза_на_голову": "0.001 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -47032,8 +47026,8 @@
       "inn": "полиметилсилоксана полигидрат",
       "form": "Паста для приема внутрь",
       "form_type": "oral",
-      "concentration": 60000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 600,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "мл",
       "dose_per_kg": 0,
@@ -47172,7 +47166,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "2.0 мл"
+        "доза_на_голову": "2.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -48599,7 +48593,7 @@
       "course_days": "5 суток",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "2 см³ (5000 прививных доз)"
+        "доза_на_голову": "2 см³ (5000 прививных доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -48634,7 +48628,7 @@
       "inn": "спирамицин",
       "form": "Раствор для инъекций",
       "form_type": "injection",
-      "concentration": 600000,
+      "concentration": null,
       "concentration_unit": "МЕ/мл",
       "concentration_me": 600000,
       "unit": "мл",
@@ -49198,9 +49192,6 @@
       "frequency": "по схеме вакцинации",
       "course_days": "3 суток",
       "withdrawal_days": 0,
-      "fixed_dose": {
-        "разбавитель": "не применяется"
-      },
       "calculator_applicable": false,
       "contraindications": {
         "pregnancy": false,
@@ -49621,7 +49612,7 @@
       "inn": "окситетрациклин",
       "form": "Порошок для приготовления раствора для инъекций",
       "form_type": "injection",
-      "concentration": 860.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "г",
@@ -49748,7 +49739,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.01 мл"
+        "доза_на_голову": "0.01 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -49872,7 +49863,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.007 мл"
+        "доза_на_голову": "0.007 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -49936,7 +49927,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "10 см³ (2000 иммунизирующих доз)"
+        "доза_на_голову": "10 см³ (2000 иммунизирующих доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -50242,8 +50233,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "Свиньи": "2 мл в/м",
-        "КРС": "2 мл в/м"
+        "Свиньи": "2 мл в/м"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -50498,7 +50488,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1.0 мл"
+        "доза_на_голову": "1.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -51209,9 +51199,6 @@
       "frequency": "по схеме вакцинации",
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
-      "fixed_dose": {
-        "разбавитель": "не применяется"
-      },
       "calculator_applicable": false,
       "contraindications": {
         "pregnancy": false,
@@ -51954,8 +51941,8 @@
       "inn": "энрофлоксацин",
       "form": "Порошок для приёма внутрь",
       "form_type": "powder",
-      "concentration": 1000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 100,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "г",
       "dose_per_kg": 10.0,
@@ -52622,7 +52609,7 @@
       "form": "Раствор для приема внутрь",
       "form_type": "oral",
       "concentration": 50.0,
-      "concentration_unit": "МЕ/мл",
+      "concentration_unit": "мг/мл",
       "concentration_me": 0.0,
       "unit": "мл",
       "dose_per_kg": 5.0,
@@ -53354,7 +53341,7 @@
       "course_days": "в течение 7 дн",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.3 мл"
+        "доза_на_голову": "0.3 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -56902,7 +56889,8 @@
       "dose_max": 4.8,
       "dose_unit": "мг/кг",
       "animals": [
-        "Собаки"
+        "Собаки",
+        "Кошки"
       ],
       "method": "инъекционно",
       "frequency": "2-3 раза в день",
@@ -58139,7 +58127,7 @@
       "course_days": "10 суток",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1.0 мл"
+        "доза_на_голову": "1.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -58272,7 +58260,7 @@
       "inn": "инсулин",
       "form": "Суспензия для инъекций",
       "form_type": "injection",
-      "concentration": "40 МЕ/мл",
+      "concentration": null,
       "concentration_unit": "МЕ/мл",
       "concentration_me": 40.0,
       "unit": "мл",
@@ -58586,7 +58574,7 @@
       "inn": "витамины В1, В2, В6, В12, никотинамид, биотин, декспантенол",
       "form": "Раствор для приема внутрь",
       "form_type": "oral",
-      "concentration": 10000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -58637,7 +58625,7 @@
       "inn": "не применимо",
       "form": "Порошок для приготовления раствора для приема внутрь",
       "form_type": "powder",
-      "concentration": 16000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "г",
@@ -59488,7 +59476,7 @@
       "inn": "йод",
       "form": "Раствор для наружного применения",
       "form_type": "external",
-      "concentration": 5000.0,
+      "concentration": 50,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -59594,7 +59582,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "6 см³ (1000, 2500 прививных доз)"
+        "доза_на_голову": "6 см³ (1000, 2500 прививных доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -59749,7 +59737,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "7,5 см³ (1000, 2500 прививных доз)"
+        "доза_на_голову": "7,5 см³ (1000, 2500 прививных доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -60954,7 +60942,7 @@
       "inn": "бутафосфан, цианокобаламин, янтарная кислота",
       "form": "Раствор для инъекций",
       "form_type": "injection",
-      "concentration": 10000.0,
+      "concentration": 100,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -62382,8 +62370,8 @@
       "form": "Порошок для наружного применения",
       "form_type": "powder",
       "concentration": 830.0,
-      "concentration_unit": "мг/мл",
-      "concentration_me": 830000,
+      "concentration_unit": "мг/г",
+      "concentration_me": null,
       "unit": "г",
       "dose_per_kg": 10000,
       "dose_min": 8000.0,
@@ -65147,7 +65135,7 @@
       "course_days": "однократно",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "по инструкции (1000-5000 МЕ)"
+        "доза_на_голову": "по инструкции (1000-5000 МЕ)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -65281,7 +65269,7 @@
       "course_days": "1-2 дня",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1.0 мл"
+        "доза_на_голову": "1.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -66033,7 +66021,7 @@
       "course_days": "2-3 дней",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "2.0 мл"
+        "доза_на_голову": "2.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -66308,7 +66296,7 @@
       "course_days": "5 суток",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.001 мл"
+        "доза_на_голову": "0.001 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -67259,8 +67247,8 @@
       "inn": "ихтаммол (ихтиол)",
       "form": "Мазь для наружного применения",
       "form_type": "topical",
-      "concentration": 10000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 100,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "мл",
       "dose_per_kg": 0,
@@ -69986,7 +69974,7 @@
       "course_days": "по схеме",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.5 мл"
+        "доза_на_голову": "0.5 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -70733,7 +70721,7 @@
       "inn": "тилозин",
       "form": "Гранулы для орального применения",
       "form_type": "oral",
-      "concentration": 550000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -71372,7 +71360,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1000, 2500, 5000 и 10000 доз."
+        "доза_на_голову": "1000, 2500, 5000 и 10000 доз."
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -72478,7 +72466,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1.0 мл"
+        "доза_на_голову": "1.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -72921,7 +72909,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "2 см³ (1000 доз), 5 см³ (5000 доз)"
+        "доза_на_голову": "2 см³ (1000 доз), 5 см³ (5000 доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -73454,7 +73442,7 @@
       "inn": "ретинол, холекальциферол, токоферол, тиамин, рибофлавин, пиридоксин, никотинамид, декспантенол, аскорбиновая кислота,  витамин К3",
       "form": "Раствор для орального применения",
       "form_type": "oral",
-      "concentration": 600.0,
+      "concentration": null,
       "concentration_unit": "МЕ/мл",
       "concentration_me": 0.0,
       "unit": "мл",
@@ -74066,7 +74054,7 @@
       "course_days": "по схеме",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1 мл"
+        "доза_на_голову": "1 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -74125,7 +74113,7 @@
       "course_days": "по схеме",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1 мл"
+        "доза_на_голову": "1 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -74182,7 +74170,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "4.0 мл"
+        "доза_на_голову": "4.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -74489,7 +74477,7 @@
       "inn": "фипронил, S-метопрен",
       "form": "Раствор для наружного применения",
       "form_type": "external",
-      "concentration": 10000.0,
+      "concentration": 100,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -74877,7 +74865,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1 см³ (1000 доз)"
+        "доза_на_голову": "1 см³ (1000 доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -75069,7 +75057,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.5 мл"
+        "доза_на_голову": "0.5 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -75170,7 +75158,7 @@
       "inn": "левофлоксацин",
       "form": "Раствор для орального применения",
       "form_type": "oral",
-      "concentration": 15000.0,
+      "concentration": 150,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -76262,7 +76250,7 @@
       "inn": "пихтовое масло",
       "form": "Термовозгонная смесь в форме порошка для аэрозольного применения",
       "form_type": "spray",
-      "concentration": 25,
+      "concentration": "25%",
       "concentration_unit": "%",
       "concentration_me": 0,
       "unit": "мл",
@@ -77254,7 +77242,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "2 см³ (1000 доз)"
+        "доза_на_голову": "2 см³ (1000 доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -79754,7 +79742,7 @@
       "inn": "окситетрациклин",
       "form": "Аэрозоль для наружного применения",
       "form_type": "spray",
-      "concentration": 4000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -80545,7 +80533,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "по схеме (спрей/вода)"
+        "доза_на_голову": "по схеме (спрей/вода)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -80662,7 +80650,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "по схеме (спрей/вода)"
+        "доза_на_голову": "по схеме (спрей/вода)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -80730,7 +80718,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "по схеме (спрей/вода)"
+        "доза_на_голову": "по схеме (спрей/вода)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -81197,8 +81185,8 @@
       "inn": "декоквинат",
       "form": "Порошок для перорального применения",
       "form_type": "powder",
-      "concentration": 6000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 60,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "г",
       "dose_per_kg": 2,
@@ -81561,7 +81549,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.05 мл"
+        "доза_на_голову": "0.05 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -81935,7 +81923,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.002 мл"
+        "доза_на_голову": "0.002 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -82239,7 +82227,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.01 мл"
+        "доза_на_голову": "0.01 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -84295,7 +84283,8 @@
       "dose_max": 60.0,
       "dose_unit": "мг/кг",
       "animals": [
-        "Собаки"
+        "Собаки",
+        "Кошки"
       ],
       "method": "внутрь",
       "frequency": "2 раза в день",
@@ -84338,7 +84327,7 @@
       "form": "Раствор для орального применения",
       "form_type": "oral",
       "concentration": 100.0,
-      "concentration_unit": "МЕ/мл",
+      "concentration_unit": "мг/мл",
       "concentration_me": 0.0,
       "unit": "мл",
       "dose_per_kg": 10.0,
@@ -84487,7 +84476,7 @@
       "course_days": "3 суток",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "2 см³, 3 см³ (100-5000 доз)"
+        "доза_на_голову": "2 см³, 3 см³ (100-5000 доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -84918,7 +84907,7 @@
       "course_days": "7 суток",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.001 мл"
+        "доза_на_голову": "0.001 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -84985,7 +84974,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.2 мл"
+        "доза_на_голову": "0.2 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -85344,7 +85333,7 @@
       "inn": "тилозин",
       "form": "Эмульсия для внутриматочного введения",
       "form_type": "other",
-      "concentration": 5000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -85672,7 +85661,7 @@
       "inn": "энрофлоксацин, колистин",
       "form": "Раствор для инъекций",
       "form_type": "injection",
-      "concentration": 50.0,
+      "concentration": null,
       "concentration_unit": "МЕ/мл",
       "concentration_me": 0.0,
       "unit": "мл",
@@ -85988,7 +85977,7 @@
       "form": "Раствор для перорального применения",
       "form_type": "oral",
       "concentration": 100.0,
-      "concentration_unit": "МЕ/мл",
+      "concentration_unit": "мг/мл",
       "concentration_me": 0.0,
       "unit": "мл",
       "dose_per_kg": 10,
@@ -86797,9 +86786,6 @@
       "frequency": "по схеме вакцинации",
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
-      "fixed_dose": {
-        "разбавитель": "не применяется"
-      },
       "calculator_applicable": false,
       "contraindications": {
         "pregnancy": false,
@@ -87969,7 +87955,7 @@
       "inn": "декстроза, натрия хлорид, кальция лактат, аскорбиновая кислота, зверобоя продырявленного травы экстракт",
       "form": "Порошок для перорального применения",
       "form_type": "powder",
-      "concentration": 250000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "г",
@@ -89622,7 +89608,7 @@
       "inn": "сера, цинка оксид",
       "form": "Мазь для наружного применения",
       "form_type": "topical",
-      "concentration": 10000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -89817,7 +89803,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1.0 мл"
+        "доза_на_голову": "1.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -94978,7 +94964,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.002 мл"
+        "доза_на_голову": "0.002 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -95899,7 +95885,7 @@
       "course_days": "5 суток",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.25 мл"
+        "доза_на_голову": "0.25 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -97114,112 +97100,6 @@
       }
     },
     {
-      "id": 1415,
-      "name": "Окситоцин",
-      "inn": "окситоцин",
-      "form": "Раствор для инъекций",
-      "form_type": "injection",
-      "concentration": "5 МЕ, 10 МЕ",
-      "concentration_unit": "МЕ/мл",
-      "concentration_me": 10.0,
-      "unit": "мл",
-      "dose_per_kg": 0,
-      "dose_min": 0,
-      "dose_max": 0,
-      "dose_unit": "fixed",
-      "animals": [
-        "Собаки",
-        "Кошки",
-        "КРС",
-        "Свиньи",
-        "Лошади"
-      ],
-      "method": "внутримышечно",
-      "frequency": "по показаниям",
-      "course_days": "3-7 дней",
-      "withdrawal_days": 28,
-      "fixed_dose": {
-        "Собаки": "5-10 МЕ (0,5-1 мл) на животное в/м",
-        "Кошки": "3-5 МЕ (0,3-0,5 мл) на животное в/м",
-        "КРС": "30-50 МЕ (3-5 мл) на животное в/м (в/м 30±10, п/к 45±15 МЕ/гол)",
-        "Свиньи": "20-40 МЕ (2-4 мл) на животное в/м (свиноматки: в/м 20, п/к 30 МЕ/гол)",
-        "Лошади": "20-40 МЕ (2-4 мл) на животное в/м"
-      },
-      "calculator_applicable": false,
-      "contraindications": {
-        "pregnancy": true,
-        "lactation": true,
-        "young": false,
-        "warnings": [
-          "Запрещается применять лекарственный препарат Окситоцин беременным животным, при родовспоможений в случаях крупного плода, его уродства и при неправильном его положении, животным с респираторными заболеваниями, а также животным с повышенной индивидуальной чувствительностью к компонентам препарата."
-        ],
-        "pregnancy_contraindicated_animals": [
-          "КРС",
-          "Кошки",
-          "Лошади",
-          "Свиньи",
-          "Собаки"
-        ]
-      },
-      "side_effects": [
-        "не наблюдается."
-      ],
-      "category": "Гормональные",
-      "indications": "для профилактики и лечения гинекологических болезней у самок сельскохозяйственных и домашних животных",
-      "animal_specific": {
-        "Собаки": {
-          "dose_per_kg": 0,
-          "dose_unit": "fixed",
-          "method": "внутримышечно/внутривенно",
-          "frequency": "по показаниям",
-          "notes": "Доза в МЕ! 5-10 МЕ для стимуляции родов",
-          "dose_min": 0,
-          "dose_max": 0
-        },
-        "Кошки": {
-          "dose_per_kg": 0,
-          "dose_unit": "fixed",
-          "method": "внутримышечно/внутривенно",
-          "frequency": "по показаниям",
-          "notes": "Доза в МЕ! 3-5 МЕ",
-          "dose_min": 0,
-          "dose_max": 0
-        },
-        "КРС": {
-          "dose_per_kg": 0,
-          "dose_unit": "fixed",
-          "method": "внутримышечно/внутривенно",
-          "frequency": "по показаниям",
-          "notes": "Доза в МЕ! 30-50 МЕ",
-          "dose_min": 0,
-          "dose_max": 0
-        },
-        "Свиньи": {
-          "dose_per_kg": 0,
-          "dose_unit": "fixed",
-          "method": "внутримышечно",
-          "frequency": "по показаниям",
-          "notes": "Доза в МЕ! 20-40 МЕ",
-          "dose_min": 0,
-          "dose_max": 0
-        },
-        "Лошади": {
-          "dose_per_kg": 0,
-          "dose_unit": "fixed",
-          "method": "внутривенно",
-          "frequency": "по показаниям",
-          "notes": "Доза в МЕ! 20-40 МЕ",
-          "dose_min": 0,
-          "dose_max": 0
-        }
-      },
-      "pregnancy_contraindicated_animals": [
-        "КРС",
-        "Свиньи"
-      ],
-      "withdrawal_text": "КРС: молоко: 0 дн | МРС: молоко: 0 дн | Немедленное использование молока после введения - ОК"
-    },
-    {
       "id": 1416,
       "name": "Кэмел-ПРО Р.С.",
       "inn": "Вакцина против чумы верблюдов живая сухая",
@@ -97242,7 +97122,7 @@
       "course_days": "в течение 10 дн",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.09 мл"
+        "доза_на_голову": "0.09 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -98155,7 +98035,8 @@
       "dose_unit": "мг/кг",
       "animals": [
         "Лошади",
-        "Собаки"
+        "Собаки",
+        "Кошки"
       ],
       "method": "местно в глаз",
       "frequency": "2-3 раза в день",
@@ -99507,7 +99388,7 @@
       "form": "Раствор для приема внутрь",
       "form_type": "oral",
       "concentration": 100.0,
-      "concentration_unit": "МЕ/мл",
+      "concentration_unit": "мг/мл",
       "concentration_me": 0.0,
       "unit": "мл",
       "dose_per_kg": 10.0,
@@ -100760,9 +100641,9 @@
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "г",
-      "dose_per_kg": 10,
-      "dose_min": 5,
-      "dose_max": 10,
+      "dose_per_kg": 0,
+      "dose_min": 0,
+      "dose_max": 0,
       "dose_unit": "fixed",
       "animals": [
         "Свиньи",
@@ -101748,7 +101629,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.003 мл"
+        "доза_на_голову": "0.003 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -101921,7 +101802,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "3 см³ (500 и 1000 привиных доз)"
+        "доза_на_голову": "3 см³ (500 и 1000 привиных доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -102594,7 +102475,8 @@
       "dose_max": 6.0,
       "dose_unit": "мг/кг",
       "animals": [
-        "Собаки"
+        "Собаки",
+        "Кошки"
       ],
       "method": "внутрь, внутривенно",
       "frequency": "1 раз в день",
@@ -102786,7 +102668,7 @@
       "inn": "полыни горькой травы настойка",
       "form": "Настойка для приема внутрь",
       "form_type": "oral",
-      "concentration": 20000.0,
+      "concentration": 200,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -103106,7 +102988,7 @@
       "inn": "тимол, щавелевая кислота",
       "form": "Раствор для наружного применения",
       "form_type": "external",
-      "concentration": 7200.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -104792,8 +104674,8 @@
       "inn": "димпилат",
       "form": "Раствор для наружного применения",
       "form_type": "external",
-      "concentration": 60000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 600,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "мл",
       "dose_per_kg": 0,
@@ -105900,7 +105782,7 @@
       "inn": "амитраз, эфирное масло кориандра",
       "form": "Пластина ветеринарная",
       "form_type": "external",
-      "concentration": 6.85,
+      "concentration": 200,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "шт",
@@ -106329,7 +106211,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "4 см³ (1000, 2500 и 5000 прививных доз)"
+        "доза_на_голову": "4 см³ (1000, 2500 и 5000 прививных доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -106379,7 +106261,7 @@
       "inn": "пенициллин",
       "form": "Порошок для приготовления суспензий для инъекций",
       "form_type": "injection",
-      "concentration": 600000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 600000,
       "unit": "г",
@@ -106568,8 +106450,8 @@
       "inn": "диметилсульфоксид, калия йодид",
       "form": "Линимент для наружного применения",
       "form_type": "external",
-      "concentration": 10000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 100,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "мл",
       "dose_per_kg": 0,
@@ -106620,7 +106502,7 @@
       "inn": "дёготь буковый",
       "form": "Спрей для наружного применения",
       "form_type": "vaccine",
-      "concentration": 20000.0,
+      "concentration": 200,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -107403,7 +107285,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "2,4 см³ (1000, 2500 и 5000 доз)"
+        "доза_на_голову": "2,4 см³ (1000, 2500 и 5000 доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -107774,7 +107656,7 @@
       "inn": "прополис",
       "form": "Гель для приема внутрь",
       "form_type": "topical",
-      "concentration": 5000.0,
+      "concentration": 50,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -108255,7 +108137,7 @@
       "inn": "мадурамицин",
       "form": "Порошок для перорального применения",
       "form_type": "powder",
-      "concentration": 10000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "г",
@@ -108306,7 +108188,7 @@
       "inn": "камфора",
       "form": "Раствор для наружного применения",
       "form_type": "external",
-      "concentration": 10000.0,
+      "concentration": 100,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -108521,7 +108403,7 @@
       "inn": "глюкоза, этанол, аскорбиновая кислота",
       "form": "Раствор для инъекций",
       "form_type": "injection",
-      "concentration": 20000.0,
+      "concentration": 200,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -109570,7 +109452,7 @@
       "inn": "ихтиол, глюкоза, аскорбинавая кислота, этанол",
       "form": "Раствор для инъекций",
       "form_type": "injection",
-      "concentration": 3500.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -109671,8 +109553,8 @@
       "inn": "левамизол",
       "form": "Порошок для орального применения",
       "form_type": "powder",
-      "concentration": 100000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 100,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "г",
       "dose_per_kg": 10.625,
@@ -109905,7 +109787,7 @@
       "course_days": "однократно",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "по инструкции (1000-5000 МЕ)"
+        "доза_на_голову": "по инструкции (1000-5000 МЕ)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -112355,7 +112237,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1,5 см3 (2000, 5000 и 10000 доз)"
+        "доза_на_голову": "1,5 см3 (2000, 5000 и 10000 доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -113046,7 +112928,7 @@
       "inn": "бацитрацин",
       "form": "Порошок для приёма внутрь",
       "form_type": "powder",
-      "concentration": 90000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "г",
@@ -114046,7 +113928,7 @@
       "form": "Порошок для орального применения",
       "form_type": "powder",
       "concentration": 30.0,
-      "concentration_unit": "МЕ/мл",
+      "concentration_unit": "мг/г",
       "concentration_me": 0.0,
       "unit": "г",
       "dose_per_kg": 7.5,
@@ -114368,7 +114250,7 @@
       "inn": "бензатина бензилпенициллин, бензилпенициллин прокаина",
       "form": "Порошок для приготовления суспензии для инъекций",
       "form_type": "injection",
-      "concentration": 1200000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 1200000,
       "unit": "г",
@@ -114991,7 +114873,7 @@
       "inn": "окситетрациклин",
       "form": "Порошок для перорального применения",
       "form_type": "powder",
-      "concentration": 50000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "г",
@@ -115659,8 +115541,8 @@
       "inn": "тетрациклин",
       "form": "Мазь для наружного применения",
       "form_type": "topical",
-      "concentration": 3000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 30,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "мл",
       "dose_per_kg": 10,
@@ -115770,8 +115652,8 @@
       "inn": "масло пихтовое",
       "form": "Мазь для наружного применения",
       "form_type": "topical",
-      "concentration": 10000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 100,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "мл",
       "dose_per_kg": 0,
@@ -115810,7 +115692,7 @@
       "inn": "натрия гидроксид",
       "form": "Раствор для аэрозольного применения",
       "form_type": "spray",
-      "concentration": 3000.0,
+      "concentration": 30,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -115959,8 +115841,8 @@
       "inn": "сера",
       "form": "Мазь для наружного применения",
       "form_type": "topical",
-      "concentration": 33000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 330,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "мл",
       "dose_per_kg": 0,
@@ -116274,8 +116156,8 @@
       "inn": "йод, лидокаин, молочная кислота, салициловая кислота",
       "form": "Мазь для наружного применения",
       "form_type": "topical",
-      "concentration": 5000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 50,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "мл",
       "dose_per_kg": 2,
@@ -116404,8 +116286,8 @@
       "inn": "альбендазол",
       "form": "Порошок для перорального применения",
       "form_type": "powder",
-      "concentration": 10000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 100,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "г",
       "dose_per_kg": 7.5,
@@ -116896,7 +116778,7 @@
       "inn": "йод",
       "form": "Раствор для аэрозольного применения",
       "form_type": "spray",
-      "concentration": 4000.0,
+      "concentration": 40,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -117271,7 +117153,7 @@
       "inn": "йод однохлористый, хлористоводородная кислота",
       "form": "Раствор для наружного применения",
       "form_type": "external",
-      "concentration": 3000.0,
+      "concentration": 30,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -118008,7 +117890,7 @@
       "inn": "натрия хлорид, аскорбиновая кислота, декстроза, повидон, глицин",
       "form": "Порошок для перорального применения",
       "form_type": "powder",
-      "concentration": 50000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "г",
@@ -118111,7 +117993,7 @@
       "inn": "хлорамфеникол",
       "form": "Линимент для наружного применения",
       "form_type": "external",
-      "concentration": 10000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -119173,8 +119055,8 @@
       "inn": "живица сосновая",
       "form": "Мазь для наружного применения",
       "form_type": "topical",
-      "concentration": 20000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 200,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "мл",
       "dose_per_kg": 0,
@@ -119326,7 +119208,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "0.003 мл"
+        "доза_на_голову": "0.003 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -119680,7 +119562,7 @@
       "course_days": "5 суток",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "2.0 мл"
+        "доза_на_голову": "2.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -120197,7 +120079,7 @@
       "inn": "салициловая кислота",
       "form": "Мазь для наружного применения",
       "form_type": "topical",
-      "concentration": 2000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -121349,7 +121231,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "4 см3 (1000 или 5000 доз)"
+        "доза_на_голову": "4 см3 (1000 или 5000 доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -121680,7 +121562,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "3 см3 (1000, 2500, 5000 доз)"
+        "доза_на_голову": "3 см3 (1000, 2500, 5000 доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -122267,8 +122149,8 @@
       "inn": "сера, деготь",
       "form": "Мазь для наружного применения",
       "form_type": "topical",
-      "concentration": 5000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 50,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "мл",
       "dose_per_kg": 0,
@@ -122433,9 +122315,6 @@
       "frequency": "по схеме вакцинации",
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
-      "fixed_dose": {
-        "разбавитель": "не применяется"
-      },
       "calculator_applicable": false,
       "contraindications": {
         "pregnancy": false,
@@ -122679,7 +122558,8 @@
         "Собаки",
         "КРС",
         "Свиньи",
-        "Птица"
+        "Птица",
+        "Кошки"
       ],
       "method": "внутримышечно, подкожно",
       "frequency": "1 раз в день",
@@ -123567,9 +123447,6 @@
       "frequency": "по схеме вакцинации",
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
-      "fixed_dose": {
-        "разбавитель": "не применяется"
-      },
       "calculator_applicable": false,
       "contraindications": {
         "pregnancy": false,
@@ -125229,7 +125106,7 @@
       "course_days": "по инструкции",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1 доза (приманка-брикет)"
+        "доза_на_голову": "1 доза (приманка-брикет)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -125264,8 +125141,8 @@
       "inn": "камфора",
       "form": "Мазь для наружного применения",
       "form_type": "topical",
-      "concentration": 10000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 100,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "мл",
       "dose_per_kg": 0,
@@ -125643,7 +125520,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "2.0 мл"
+        "доза_на_голову": "2.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -126152,8 +126029,8 @@
       "inn": "цинка оксид",
       "form": "Мазь для наружного применения",
       "form_type": "topical",
-      "concentration": 10000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 100,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "мл",
       "dose_per_kg": 3.0,
@@ -126201,8 +126078,8 @@
       "inn": "флорфеникол",
       "form": "Порошок для орального применения",
       "form_type": "powder",
-      "concentration": 4000.0,
-      "concentration_unit": "мг/мл",
+      "concentration": 40,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "г",
       "dose_per_kg": 15,
@@ -127580,9 +127457,6 @@
       "frequency": "по схеме вакцинации",
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
-      "fixed_dose": {
-        "разбавитель": "не применяется"
-      },
       "calculator_applicable": false,
       "contraindications": {
         "pregnancy": false,
@@ -127882,7 +127756,8 @@
       "dose_unit": "мг/кг",
       "animals": [
         "Собаки",
-        "Птица"
+        "Птица",
+        "Кошки"
       ],
       "method": "местно в ухо",
       "frequency": "1-2 раза в день",
@@ -128331,7 +128206,7 @@
       "course_days": "по схеме",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "2 cм³ (1 доза), 10 cм³ (5 доз), 20 cм³ (10 доз)"
+        "доза_на_голову": "2 cм³ (1 доза), 10 cм³ (5 доз), 20 cм³ (10 доз)"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -132117,7 +131992,7 @@
       "course_days": "в течение 7 дн",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1.0 мл"
+        "доза_на_голову": "1.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -132473,9 +132348,9 @@
       "inn": "бензилпенициллин",
       "form": "Порошок для приготовления раствора для инъекций",
       "form_type": "injection",
-      "concentration": 1.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
-      "concentration_me": 1000000,
+      "concentration_me": null,
       "unit": "г",
       "dose_per_kg": 16000.0,
       "dose_min": 12800.0,
@@ -135432,7 +135307,7 @@
       "inn": "сульфаниламид, диоксометилтетрагидропиримидин, трибромфенолят висмута основной с окисью висмута",
       "form": "Порошок для наружного применения",
       "form_type": "powder",
-      "concentration": 40000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "г",
@@ -137262,9 +137137,6 @@
       "frequency": "по схеме вакцинации",
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
-      "fixed_dose": {
-        "разбавитель": "не применяется"
-      },
       "calculator_applicable": false,
       "contraindications": {
         "pregnancy": false,
@@ -138207,7 +138079,7 @@
       "inn": "ретинола ацетат, кальцитриол, альфа-токоферол, тиамин, рибофлавин, никотинамид, пантотеновая кислота, пиридоксин, цианокобаламин, менадион, аскорбиновая кислота, биотин, фолиевая кислота",
       "form": "Порошок для орального применения",
       "form_type": "powder",
-      "concentration": 1000000.0,
+      "concentration": null,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "г",
@@ -139775,7 +139647,7 @@
       "inn": "доксициклин, колистин",
       "form": "Порошок для перорального применения",
       "form_type": "powder",
-      "concentration": 50.0,
+      "concentration": null,
       "concentration_unit": "МЕ/мл",
       "concentration_me": 0.0,
       "unit": "г",
@@ -143090,7 +142962,7 @@
       "inn": "хлорофос",
       "form": "Раствор для наружного применения",
       "form_type": "external",
-      "concentration": 12,
+      "concentration": "12%",
       "concentration_unit": "%",
       "concentration_me": 0,
       "unit": "мл",
@@ -145662,9 +145534,9 @@
       "inn": "Поливалентный анатоксин против клостридиозов овец инактивированный",
       "form": "Суспензия для инъекций",
       "form_type": "injection",
-      "concentration": 1,
+      "concentration": null,
       "concentration_unit": "доза/флакон",
-      "concentration_me": 1.0,
+      "concentration_me": null,
       "unit": "мл",
       "dose_per_kg": 0,
       "dose_min": 0,
@@ -145866,7 +145738,7 @@
       "inn": "бета-каротин",
       "form": "Раствор для инъекций",
       "form_type": "injection",
-      "concentration": "10 мг/мл (бета-каротин)",
+      "concentration": 10,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -146017,7 +145889,7 @@
       "inn": "хлорофос",
       "form": "Раствор для наружного применения",
       "form_type": "external",
-      "concentration": 12,
+      "concentration": "12%",
       "concentration_unit": "%",
       "concentration_me": 0,
       "unit": "мл",
@@ -146280,7 +146152,7 @@
       "course_days": "по схеме",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1 см³, 1 мл"
+        "доза_на_голову": "1 см³, 1 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -147302,7 +147174,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1.0-2.0 мл"
+        "доза_на_голову": "1.0-2.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -147670,7 +147542,7 @@
       "inn": "декстроза, этанол",
       "form": "Раствор для инъекций",
       "form_type": "injection",
-      "concentration": 20,
+      "concentration": "20% (глюкоза)",
       "concentration_unit": "% (глюкоза)",
       "concentration_me": 0,
       "unit": "мл",
@@ -148805,7 +148677,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "1.0 мл"
+        "доза_на_голову": "1.0 мл"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -150291,7 +150163,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "по инструкции"
+        "доза_на_голову": "по инструкции"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -151007,8 +150879,8 @@
       "inn": "ацетилсалициловая кислота",
       "form": "Порошок для орального введения",
       "form_type": "powder",
-      "concentration": "700 мг/г (ацетилсалициловая кислота)",
-      "concentration_unit": "мг/мл",
+      "concentration": 700,
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "г",
       "dose_per_kg": 10.0,
@@ -151309,7 +151181,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "по инструкции"
+        "доза_на_голову": "по инструкции"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -151473,7 +151345,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "по инструкции"
+        "доза_на_голову": "по инструкции"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -151580,9 +151452,6 @@
       "frequency": "по схеме вакцинации",
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
-      "fixed_dose": {
-        "разбавитель": "не применяется"
-      },
       "calculator_applicable": false,
       "contraindications": {
         "pregnancy": false,
@@ -153180,7 +153049,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "по инструкции"
+        "доза_на_голову": "по инструкции"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -153411,7 +153280,7 @@
       "inn": "тиосульфат натрия, лимонная кислота, карбонат натрия, гидрокарбонат натрия, полиэтиленгликоль",
       "form": "Гранулы для приготовления раствора для перорального применения",
       "form_type": "oral",
-      "concentration": 17.8,
+      "concentration": "17.8% (тиосульфат натрия)",
       "concentration_unit": "% (тиосульфат натрия)",
       "concentration_me": 0,
       "unit": "мл",
@@ -154043,7 +153912,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "по инструкции"
+        "доза_на_голову": "по инструкции"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -154279,7 +154148,7 @@
       "inn": "низкомолекулярные пептиды",
       "form": "Раствор для инъекций",
       "form_type": "injection",
-      "concentration": "1 мг/мл (экстракт селезёнки КРС)",
+      "concentration": 1,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "мл",
@@ -155309,7 +155178,7 @@
       "form": "Мазь для наружного применения",
       "form_type": "topical",
       "concentration": 100.0,
-      "concentration_unit": "мг/мл",
+      "concentration_unit": "мг/г",
       "concentration_me": 0,
       "unit": "мл",
       "dose_per_kg": 3.0,
@@ -156244,7 +156113,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "по инструкции"
+        "доза_на_голову": "по инструкции"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -156537,7 +156406,7 @@
       "inn": "диазинон",
       "form": "Инсектоакарицидный ошейник",
       "form_type": "other",
-      "concentration": 15,
+      "concentration": "15% (диазинон)",
       "concentration_unit": "% (диазинон)",
       "concentration_me": 0,
       "unit": "мл",
@@ -156707,7 +156576,7 @@
       "inn": "березовые почки",
       "form": "Настойка для перорального и наружного применения",
       "form_type": "oral",
-      "concentration": 90,
+      "concentration": "90% (спирт)",
       "concentration_unit": "% (спирт)",
       "concentration_me": 0,
       "unit": "мл",
@@ -156770,7 +156639,7 @@
       "inn": "плоды боярышника",
       "form": "Настойка для перорального применения",
       "form_type": "oral",
-      "concentration": 65,
+      "concentration": "65% (спирт)",
       "concentration_unit": "% (спирт)",
       "concentration_me": 0,
       "unit": "мл",
@@ -156876,7 +156745,7 @@
       "inn": "плоды перца стручкового",
       "form": "Настойка для наружного применения",
       "form_type": "external",
-      "concentration": 65,
+      "concentration": "65% (спирт)",
       "concentration_unit": "% (спирт)",
       "concentration_me": 0,
       "unit": "мл",
@@ -158836,7 +158705,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "по инструкции"
+        "доза_на_голову": "по инструкции"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -160000,7 +159869,7 @@
       "course_days": "3 суток",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "по инструкции"
+        "доза_на_голову": "по инструкции"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -160267,7 +160136,7 @@
       "inn": "фурацилин, этоний",
       "form": "Раствор для наружного применения",
       "form_type": "external",
-      "concentration": 0.31,
+      "concentration": "0.31% (фурацилин)",
       "concentration_unit": "% (фурацилин)",
       "concentration_me": 0,
       "unit": "мл",
@@ -160661,7 +160530,7 @@
       "inn": "диазинон",
       "form": "Раствор для наружного применения",
       "form_type": "external",
-      "concentration": 60,
+      "concentration": "60% (диазинон)",
       "concentration_unit": "% (диазинон)",
       "concentration_me": 0,
       "unit": "мл",
@@ -160960,7 +160829,7 @@
       "course_days": "по схеме вакцинации",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "по инструкции"
+        "доза_на_голову": "по инструкции"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -161412,7 +161281,7 @@
       "inn": "FERROCINUM",
       "form": "Порошок",
       "form_type": "powder",
-      "concentration": 100,
+      "concentration": "100%",
       "concentration_unit": "%",
       "concentration_me": 0,
       "unit": "г",
@@ -162289,7 +162158,7 @@
       "course_days": "по схеме",
       "withdrawal_days": 0,
       "fixed_dose": {
-        "по схеме вакцинации": "по инструкции"
+        "доза_на_голову": "по инструкции"
       },
       "calculator_applicable": false,
       "contraindications": {
@@ -163081,7 +162950,7 @@
       "inn": "габапентин",
       "form": "раствор для инъекций",
       "form_type": "injection",
-      "concentration": null,
+      "concentration": 100,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "",
@@ -163334,7 +163203,7 @@
       "inn": "азитромицин",
       "form": "раствор для инъекций",
       "form_type": "injection",
-      "concentration": null,
+      "concentration": 100,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "",
@@ -163417,7 +163286,7 @@
       "inn": "марбофлоксацин",
       "form": "раствор для инъекций",
       "form_type": "injection",
-      "concentration": null,
+      "concentration": 20,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "",
@@ -163500,7 +163369,7 @@
       "inn": "тиохроменол",
       "form": "раствор для инъекций",
       "form_type": "injection",
-      "concentration": null,
+      "concentration": 5,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "",
@@ -164036,7 +163905,7 @@
       "inn": "флорфеникол",
       "form": "раствор для инъекций",
       "form_type": "injection",
-      "concentration": null,
+      "concentration": 300,
       "concentration_unit": "мг/мл",
       "concentration_me": 0,
       "unit": "",

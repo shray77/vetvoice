@@ -174,6 +174,27 @@ CONC_TO_MGML = {
 }
 CONC_TO_MEML = {'ме/мл': 1.0, 'ме': 1.0, 'ме/г': 0.001, 'млн ме/мл': 1e6, 'млн ме': 1e6}
 
+# ── Task 264 (ревью п.4/6-гейт/18-д/19/20/2б) — новые гейты ──────────────────
+# Юнит «объявляет МЕ» — паттерн B-4 приложения (calc_drug.dart):
+# МЕ/мл, ME/мл, iu/ml, ЕД/мл в любом регистре и алфавите.
+IU_UNIT_RE = re.compile(r'(?:ме|me|iu|ед)', re.I)
+
+# Белый список семантических ключей fixed_dose (п.6-гейт): всё, что не вид
+# из animals записи и не эти ключи — ошибка, карточка такие ключи не
+# отображает и доза молча теряется.
+FIXED_DOSE_SEMANTIC_KEYS = {
+    'доза_в_корм', 'дозы_по_видам_животных', 'доза_мг_на_кг_массы_тела',
+    'доза_в_воду', 'доза_на_голову',
+}
+
+# Правдоподобие концентрации (п.18д): мг/мл выше 1000 в ветеринарии не
+# бывает — это масса упаковки, чистота или МЕ-число не в своём поле.
+CONC_MGML_LIMIT = 1000.0
+
+# мг/мл-семейство юнитов: (юнит → множитель к мг/мл).
+CONC_MGML_FAMILY = {'мг/мл': 1.0, 'мг': 1.0, 'г/мл': 1000.0, 'г': 1000.0,
+                    'мг/л': 0.001, 'мкг/мл': 0.001}
+
 SEVERITY_ORDER = {'ERROR': 3, 'WARN': 2, 'INFO': 1, 'ACK': 0}
 
 
@@ -220,6 +241,8 @@ class Finding:
 @dataclass
 class Report:
     findings: list = field(default_factory=list)
+    # Task 264 (п.2б): полный рассинхрон id calc↔registry (для md-отчёта).
+    id_drift: list = field(default_factory=list)
 
     def add(self, severity, file, drug, species, rule, detail):
         self.findings.append(
@@ -564,6 +587,72 @@ def check_zero_dose_drug(rep, file_label, name, inn, d, calc):
                 'калькулятор молча покажет 0')
 
 
+def check_drug_gates(rep, file_label, d):
+    """Task 264 (ревью п.4/6-гейт/18-д): VV-067-классы одной записи.
+
+    Живые канарейки #226/#587 (conc+conc_me при unit МЕ, МЕ-лейбл при
+    мг-дозе), #2251 (% при числовой концентрации) и #1465 (fixed +
+    остаточный dose_per_kg) вычищены в данных Task 264: классы ловятся
+    здесь на синтетике, живые записи должны быть чистыми.
+    """
+    name = str(d.get('name') or d.get('inn') or f"id={d.get('id')}")
+    conc = d.get('concentration')
+    conc_num = is_number(conc) and conc > 0
+    unit = str(d.get('concentration_unit') or '')
+    me = d.get('concentration_me')
+    me_num = is_number(me) and me > 0
+    dose_unit = str(d.get('dose_unit') or '')
+
+    # 1) unit объявляет МЕ, а масс-поле занято числом:
+    #    а) conc>0 + conc_me>0 — массовой концентрации нет (п.18а);
+    #    б) conc>0 + мг-доза — МЕ-лейбл на массовом числе (B-4-класс).
+    if conc_num and IU_UNIT_RE.search(unit):
+        if me_num:
+            rep.add('ERROR', file_label, name, '—', 'iu-unit-both-conc',
+                    f'unit={unit!r} объявляет МЕ, но concentration={conc} '
+                    f'при concentration_me={me}: массовой концентрации нет')
+        elif dose_unit in ('мг/кг', 'мг/кг массы'):
+            rep.add('ERROR', file_label, name, '—', 'iu-unit-with-mg-conc',
+                    f'unit={unit!r} объявляет МЕ при мг-дозе ({dose_unit}), '
+                    f'concentration={conc} — МЕ-лейбл на массовом числе')
+
+    # 2) проценты при числовой концентрации: % ≠ мг/мл, деление на проценты
+    #    как на мг/мл даёт x10 мусор (VV-067: значение — строкой, S-1).
+    if conc_num and '%' in unit:
+        rep.add('ERROR', file_label, name, '—', 'percent-numeric-conc',
+                f'concentration={conc} при unit={unit!r}: проценты — не '
+                'мг/мл, значение должно жить строкой (S-1)')
+
+    # 3) fixed-запись с остаточным dose_per_kg: доза живёт в fixed_dose по
+    #    видам, пер-кг поле — мусор конверсии (VV-067, был #1465).
+    if dose_unit.strip().lower() == 'fixed' and is_number(d.get('dose_per_kg')) \
+            and d.get('dose_per_kg') > 0:
+        rep.add('ERROR', file_label, name, '—', 'fixed-residual-dose',
+                f"dose_unit='fixed', но dose_per_kg={d.get('dose_per_kg')} — "
+                'остаточное поле, не доза')
+
+    # 4) правдоподобие (п.18д): мг/мл выше 1000 — не концентрация, а масса
+    #    упаковки/чистота/МЕ-число. Исключения — только реально установленное
+    #    по составу (задокументированное).
+    if conc_num:
+        factor = CONC_MGML_FAMILY.get(unit.strip().lower())
+        if factor is not None and conc * factor > CONC_MGML_LIMIT:
+            rep.add('ERROR', file_label, name, '—', 'conc-implausible',
+                    f'{conc} {unit} = {conc * factor:g} мг/мл — выше '
+                    f'{CONC_MGML_LIMIT:g}: сверить с составом реестра')
+
+    # 5) п.6-гейт: ключи fixed_dose — виды из animals записи либо белый
+    #    список семантических ключей; прочее карточка не отображает.
+    fx = d.get('fixed_dose')
+    if isinstance(fx, dict) and fx:
+        own = {str(a) for a in (d.get('animals') or [])}
+        for k in sorted(fx):
+            if k not in FIXED_DOSE_SEMANTIC_KEYS and k not in own:
+                rep.add('ERROR', file_label, name, '—', 'fixed-dose-key',
+                        f'ключ fixed_dose {k!r} — не вид из animals записи '
+                        'и не семантический ключ — доза не отобразится')
+
+
 def validate_drugs_calc(data, rep, file_label):
     drugs = data.get('drugs_calc')
     if not isinstance(drugs, list) or not drugs:
@@ -584,6 +673,7 @@ def validate_drugs_calc(data, rep, file_label):
                     f'латино-кириллическая смесь в имени: «{mix}…»')
         checked += 1
         check_zero_dose_drug(rep, file_label, name, inn, d, calc)
+        check_drug_gates(rep, file_label, d)  # Task 264, п.4/6-гейт/18-д
         # базовая запись
         check_dose_record(
             rep, file_label, name, inn, None,
@@ -686,6 +776,24 @@ def validate_drugs_calc(data, rep, file_label):
                 rep.add('WARN', file_label, name, '—', 'freq-la-conflict',
                         f'общая {freq!r} против повидовой ' +
                         '; '.join(la_species[:3]))
+
+    # Task 264 (ревью п.19): (name, inn) должен быть уникален. Разные
+    # формы/фасовки одного продукта легальны (Мексидол: таблетки и
+    # инъекции), но одинаковые имена с РАЗНЫМИ числами — риск выбрать
+    # неверную запись: сверять с реестром и чинить конкретные записи
+    # (Task 264 закрыл Энрофлокс/Окситетрациклин/Мазь цинковую/Окситоцин).
+    seen = {}
+    for d in drugs:
+        seen.setdefault((str(d.get('name') or ''), str(d.get('inn') or '')),
+                        []).append(d)
+    for (nm, inn), lst in seen.items():
+        if len(lst) < 2:
+            continue
+        ids = ', '.join(f'#{d.get("id")}(conc={d.get("concentration")})'
+                        for d in lst)
+        rep.add('WARN', file_label, nm, '—', 'dup-name-inn',
+                f'{len(lst)} записи с одинаковым (name, inn): {ids} — '
+                'сверить формы/концентрации с реестром')
     return checked
 
 
@@ -948,6 +1056,48 @@ def run_self_test():
                 f' ({[f.rule for f in rep.findings]})')
         else:
             print(f'  ✓ {desc} → {got or "чисто"}')
+
+    # Task 264 (ревью п.4/6-гейт/18-д): канарейки новых гейтов — СИНТЕТИЧЕСКИЕ
+    # записи. Живые #226/#587/#2251/#1465 вычищены в Task 264: класс ловится
+    # здесь, а не на живых данных (живые обязаны быть чистыми).
+    gate_canaries = [
+        ('conc+conc_me при unit МЕ (жил #226 Утеротон® Форте)',
+         dict(concentration=50, concentration_unit='МЕ/мл',
+              concentration_me=30, dose_unit='мг/кг'), 'ERROR'),
+        ('% в unit при числовой concentration (жил #2251 АвиБлю)',
+         dict(concentration=17.8, concentration_unit='% (тиосульфат натрия)',
+              dose_unit='мг/кг'), 'ERROR'),
+        ('fixed + остаточный dose_per_kg (жил #1465 Чистотел пудра)',
+         dict(dose_unit='fixed', dose_per_kg=10, dose_min=5, dose_max=10,
+              animals=['Собаки'], fixed_dose={'Собаки': 'наружно'}), 'ERROR'),
+        ('МЕ-лейбл unit при мг-дозе и числовом concentration (жил #63-класс)',
+         dict(concentration=15, concentration_unit='МЕ/мл',
+              concentration_me=0, dose_unit='мг/кг'), 'ERROR'),
+        ('концентрация 40000 мг/мл — масса упаковки (жил #1666-класс)',
+         dict(concentration=40000, concentration_unit='мг/мл',
+              dose_unit='мг/кг'), 'ERROR'),
+        ('ключ fixed_dose вне белого списка (жило «по схеме вакцинации»)',
+         dict(dose_unit='fixed', animals=['Свиньи'],
+              fixed_dose={'по схеме вакцинации': '0.01 мл'}), 'ERROR'),
+        ('чистая запись — новые гейты молчат',
+         dict(concentration=100, concentration_unit='мг/мл', dose_unit='мг/кг',
+              dose_per_kg=10, animals=['Собаки'],
+              fixed_dose={'Собаки': '1 мл'}), None),
+    ]
+    for desc, fields, expected in gate_canaries:
+        rep = Report()
+        check_drug_gates(rep, 'drugs_calc.json',
+                         dict(id=999999, name='Канарейка-гейтов', **fields))
+        got = None if not rep.findings else max(
+            (f.severity for f in rep.findings),
+            key=lambda s: SEVERITY_ORDER[s])
+        ok = (got == expected) if expected else got is None
+        if not ok:
+            failures.append(
+                f'  ✗ {desc}\n    ожидалось: {expected}, получено: {got} '
+                f'({[f.rule for f in rep.findings]})')
+        else:
+            print(f'  ✓ {desc} → {got or "чисто"}')
     return failures
 
 
@@ -988,6 +1138,21 @@ def write_md_report(rep, path, checked_counts):
         d = f.detail.replace('|', '/')
         lines.append(f'| {f.severity} | {f.file} | {f.drug[:40]} | '
                      f'{f.species} | {f.rule} | {d} |')
+    # Task 264 (п.2б): полный список рассинхрона id calc↔registry —
+    # «отчёт всех несовпадений» живёт здесь, консоль получает сводку.
+    if rep.id_drift:
+        lines.append('')
+        lines.append('## Полный рассинхрон id (calc.name ≠ reg.trade_name)')
+        lines.append('')
+        lines.append(f'Всего: {len(rep.id_drift)} несовпадений из общих id. '
+                     'id-нумерации файлов независимы — джойн только по '
+                     'calc_id (drugs_registry.json).')
+        lines.append('')
+        lines.append('| id | drugs_calc.name | drugs_registry.trade_name |')
+        lines.append('|---|---|---|')
+        for i, cn, rn in rep.id_drift:
+            lines.append(f'| {i} | {str(cn).replace("|", "/")} | '
+                         f'{str(rn).replace("|", "/")} |')
     Path(path).write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
@@ -1073,6 +1238,47 @@ def main(argv=None):
                     rep.add('WARN', 'drugs_registry.json',
                             str(d.get('trade_name')), '—', 'typo',
                             f'латино-кириллическая смесь: «{mix}…»')
+            # Task 264 (ревью п.2б): честный джойн calc↔registry — по calc_id
+            # (id-нумерации файлов независимы: сдвиги с #595, 3244 общих id с
+            # разными именами — джойн по сырым id молча подсовывает чужой
+            # препарат). У записей с calc_id имя ДОЛЖНО совпадать.
+            calc_list = calc_data.get('drugs_calc', []) \
+                if isinstance(calc_data, dict) else []
+            calc_by_id = {x.get('id'): x for x in calc_list}
+            linked = 0
+            for d in drugs:
+                cid = d.get('calc_id')
+                if cid is None:
+                    continue
+                linked += 1
+                c = calc_by_id.get(cid)
+                if not isinstance(c, dict):
+                    rep.add('ERROR', 'drugs_registry.json',
+                            str(d.get('trade_name')), '—', 'calc-id-orphan',
+                            f'calc_id={cid} не существует в drugs_calc')
+                elif str(c.get('name') or '') != str(d.get('trade_name') or ''):
+                    rep.add('ERROR', 'drugs_registry.json',
+                            str(d.get('trade_name')), '—', 'id-name-sync',
+                            f'calc_id={cid}: name={c.get("name")!r} != '
+                            f'trade_name={d.get("trade_name")!r}')
+            # Сводка рассинхрона сырых id (не чинится переномеровкой — id в
+            # кэшах): полный список уходит в markdown-отчёт (-‑report).
+            drift = []
+            for d in drugs:
+                c = calc_by_id.get(d.get('id'))
+                if isinstance(c, dict) and \
+                        str(c.get('name') or '') != str(d.get('trade_name') or ''):
+                    drift.append((d.get('id'), c.get('name'),
+                                  d.get('trade_name')))
+            if drift:
+                examples = '; '.join(
+                    f'#{i}: calc={str(cn)[:28]!r}↔reg={str(rn)[:28]!r}'
+                    for i, cn, rn in drift[:5])
+                rep.add('INFO', 'drugs_registry.json', '—', '—', 'id-drift',
+                        f'{len(drift)} из {len(drugs)} id: name != trade_name — '
+                        f'id-нумерации НЕ связаны, джойн только по calc_id '
+                        f'({linked} связаны). Примеры: {examples}')
+                rep.id_drift = drift
     except Exception as e:  # noqa: BLE001
         rep.add('ERROR', 'drugs_registry.json', '—', '—', 'parse',
                 f'файл не читается: {e}')
@@ -1086,6 +1292,36 @@ def main(argv=None):
     if args.reference:
         m = reference_check(calc_data, verified_data, args.reference, rep)
         print(f'сверка со справочником: {m} совпадений INN×вид')
+
+    # Task 264 (ревью п.20): disease_id протокола ∈ diseases.json
+    # (null разрешён, но считается отдельно — не всему находится
+    # однозначная болезнь).
+    p = base / 'advanced' / 'treatment_protocols.json'
+    if p.is_file():
+        try:
+            tp = json.loads(p.read_text(encoding='utf-8'))
+            dis_ids = set()
+            dis_file = base / 'diseases.json'
+            if dis_file.is_file():
+                dis = json.loads(dis_file.read_text(encoding='utf-8'))
+                dis_ids = {dd.get('id') for dd in dis.get('diseases') or []}
+            null_n = 0
+            for pr in tp.get('protocols') or []:
+                did = pr.get('disease_id')
+                if did is None:
+                    null_n += 1
+                elif did not in dis_ids:
+                    rep.add('ERROR', 'treatment_protocols.json',
+                            str(pr.get('diagnosis')), '—', 'disease-id-unknown',
+                            f'disease_id={did} отсутствует в diseases.json')
+            if null_n:
+                rep.add('WARN', 'treatment_protocols.json', '—', '—',
+                        'disease-id-null',
+                        f'{null_n} протоколов без disease_id (болезнь не '
+                        'сопоставляется однозначно — сверить вручную)')
+        except Exception as e:  # noqa: BLE001
+            rep.add('ERROR', 'treatment_protocols.json', '—', '—', 'parse',
+                    f'файл не читается: {e}')
 
     # ── реестр проверенного долга ──
     if args.emit_known_issues:
