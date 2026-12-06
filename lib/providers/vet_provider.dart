@@ -324,6 +324,9 @@ class VetProvider {
   int get totalDrugs => _registry?.totalDrugs ?? _calcDatabase?.drugs.length ?? 0;
   int get calcDrugsCount => _calcDatabase?.drugs.length ?? 0;
   int get dosageCount => _dosageDatabase?.dosages.length ?? 0;
+
+  /// VV-071: доступ к точечным правилам/МЕ-дозам для тестов и отладки.
+  DosageDatabase? get dosageDatabase => _dosageDatabase;
   int get withdrawalCount => _withdrawalDatabase?.drugs.length ?? 0;
   int get unofficialCount => _unofficialDatabase?.records.length ?? 0;
   int get fluidSolutionsCount => _fluidTherapyDatabase?.solutions.length ?? 0;
@@ -819,6 +822,26 @@ class VetProvider {
 
     if (_dosageDatabase == null) {
       return result;
+    }
+
+    // VV-071: точечное правило по торговому названию имеет приоритет над
+    // МНН-базой. Дозы «мл на 1 л воды» / «г на 1 т корма» НЕ делятся на
+    // вес и мг/мл — показываем дословную формулировку инструкции.
+    final productRule =
+        _dosageDatabase!.findProductRule(drug.tradeName, animalName);
+    if (productRule != null) {
+      return result.copyWith(
+        method: 'по инструкции',
+        frequency: productRule.frequency,
+        courseDays: productRule.courseDays,
+        note: productRule.notes.isNotEmpty ? productRule.notes : drug.indications,
+        hasDosage: true,
+        hasResult: true,
+        isFixedDose: true,
+        fixedDoseText: productRule.text,
+        doseUnit: productRule.kind,
+        contraindications: contraText.isNotEmpty ? [contraText] : [],
+      );
     }
 
     final innList = drug.inn

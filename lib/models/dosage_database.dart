@@ -1,11 +1,72 @@
 import 'package:flutter/foundation.dart';
 
+String _normKey(String s) =>
+    s.toLowerCase().replaceAll('ё', 'е').replaceAll('®', '').trim();
+
+String _ruleAnimalKey(String animalName) {
+  final s = animalName.toLowerCase().replaceAll('ё', 'е').trim();
+  if (s.contains('собак') || s.contains('dog')) return 'Собаки';
+  if (s.contains('кошк') || s.contains('cat')) return 'Кошки';
+  if (s.contains('крс') || s.contains('cattle') || s.contains('коро')) return 'КРС';
+  if (s.contains('свин') || s.contains('pig')) return 'Свиньи';
+  if (s.contains('мрс') || s.contains('овц') || s.contains('коз') || s.contains('sheep')) return 'МРС';
+  if (s.contains('лошад') || s.contains('horse')) return 'Лошади';
+  if (s.contains('птиц') || s.contains('poultry') || s.contains('куриц')) return 'Птица';
+  if (s.contains('кролик') || s.contains('rabbit')) return 'Кролики';
+  if (s.contains('норк') || s.contains('mink') || s.contains('пушн')) return 'Пушные звери';
+  if (s.contains('рыб') || s.contains('fish')) return 'Рыбы';
+  return '';
+}
+
+/// Точечное правило дозирования для конкретного торгового названия.
+///
+/// VV-071: такие правила НЕ идут через общую ветку «мг/кг ÷ мг/мл» —
+/// у доз в мл/л воды или г/т корма нет корректного перевода в мл по весу.
+class ProductDoseRule {
+  /// ml_per_l_water | iu_per_kg | g_per_t_feed | kg_per_t_feed
+  final String kind;
+  final String text;
+  final double doseIuKg;
+  final String frequency;
+  final String courseDays;
+  final String notes;
+
+  const ProductDoseRule({
+    this.kind = '',
+    this.text = '',
+    this.doseIuKg = 0,
+    this.frequency = '',
+    this.courseDays = '',
+    this.notes = '',
+  });
+
+  factory ProductDoseRule.fromJson(Map<String, dynamic> json) {
+    return ProductDoseRule(
+      kind: json['kind'] as String? ?? '',
+      text: json['text'] as String? ?? '',
+      doseIuKg: (json['dose_iu_kg'] as num?)?.toDouble() ?? 0,
+      frequency: json['frequency'] as String? ?? '',
+      courseDays: json['course_days'] as String? ?? '',
+      notes: json['notes'] as String? ?? '',
+    );
+  }
+
+  /// Правило задаёт дозу на среду (вода/корм), а не на вес — объём в мл
+  /// из веса посчитать нельзя, карточку показываем текстом.
+  bool get isMediumDose =>
+      kind == 'ml_per_l_water' || kind == 'g_per_t_feed' || kind == 'kg_per_t_feed';
+}
+
 /// База дозировок активных веществ (МНН)
 class DosageDatabase {
   final String version;
   final String description;
   final String lastUpdated;
   final Map<String, ActiveSubstanceDosage> dosages;
+
+  /// Точечные правила по торговому названию (VV-071).
+  /// Ключ — нормализованное trade_name, значения — правила по видам.
+  final Map<String, Map<String, ProductDoseRule>> productRules;
 
   // ⚠ Фикс VV-033 (ревью 26.11.2026): сколько МНН-записей пропущено как
   // битые (per-item защита в fromJson). Проброс факта частичной неудачи
@@ -19,6 +80,7 @@ class DosageDatabase {
     required this.description,
     required this.lastUpdated,
     required this.dosages,
+    this.productRules = const {},
     this.skippedCount = 0,
   });
 
@@ -42,11 +104,29 @@ class DosageDatabase {
       }
     }
 
+    // VV-071: точечные правила по торговым названиям. Одна битая запись
+    // пропускается per-item, всю базу не роняет.
+    final productRulesRaw = json['product_rules'] as Map<String, dynamic>? ?? {};
+    final productRules = <String, Map<String, ProductDoseRule>>{};
+    for (final entry in productRulesRaw.entries) {
+      try {
+        final animals = <String, ProductDoseRule>{};
+        final raw = entry.value as Map<String, dynamic>;
+        for (final a in raw.entries) {
+          animals[a.key] = ProductDoseRule.fromJson(a.value as Map<String, dynamic>);
+        }
+        productRules[_normKey(entry.key)] = animals;
+      } catch (e) {
+        debugPrint('⚠️ DosageDatabase: пропущено правило «${entry.key}»: $e');
+      }
+    }
+
     return DosageDatabase(
       version: meta['version'] as String? ?? '1.0.0',
       description: meta['description'] as String? ?? '',
       lastUpdated: meta['last_updated'] as String? ?? '',
       dosages: dosages,
+      productRules: productRules,
       skippedCount: skipped,
     );
   }
@@ -83,6 +163,27 @@ class DosageDatabase {
       if (found != null) return found;
     }
     return null;
+  }
+
+  /// Точечное правило для торгового названия и вида (VV-071).
+  /// Возвращает null, если для этой пары правил нет.
+  ProductDoseRule? findProductRule(String tradeName, String animalName) {
+    if (productRules.isEmpty) return null;
+    final needle = _normKey(tradeName);
+    Map<String, ProductDoseRule>? animals;
+    if (productRules.containsKey(needle)) {
+      animals = productRules[needle];
+    } else {
+      for (final entry in productRules.entries) {
+        if (entry.key.contains(needle) || needle.contains(entry.key)) {
+          animals = entry.value;
+          break;
+        }
+      }
+    }
+    if (animals == null) return null;
+    final animalKey = _ruleAnimalKey(animalName);
+    return animals[animalKey] ?? animals[animalName];
   }
 
   /// Получить список всех МНН
