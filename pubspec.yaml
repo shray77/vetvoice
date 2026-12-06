@@ -1,7 +1,7 @@
 name: vetvoice_ai
 description: "VetVoice AI - Veterinary Drug Dosage Calculator with Voice Recognition"
 publish_to: 'none'
-version: 1.27.0+40  # v1.27.0: Task 264 — сверка с vetvoice-data-canonical: чистка concentration (МЕ-лейблы/проценты/гиганты мг-мл/массы упаковок), calc_id-джойн в реестре, гейты валидатора (VV-067-классы, fixed_dose-ключи, правдоподобие мг/мл>1000, dup name+inn, disease_id протоколов), канон-гейт в CI, тег↔версия
+version: 1.27.1+41  # v1.27.1: Task 265–267 — МЕ-единицы (NBSP/тысячи, границы unitDeclaresMe, МЕ/животное), восстановление GigaAM при запуске, гонка Vosk⇄STT и повтор старта, PR #2 mIbkola (VV-071: dose_iu_kg, product_rules, galen_dose_rules)
 
 environment:
   sdk: ^3.5.0
