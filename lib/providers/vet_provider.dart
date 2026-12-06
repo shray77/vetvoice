@@ -1,9 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import '../models/drug.dart';
 import '../models/drug_registry.dart';
 import '../models/calc_drug.dart';
 import '../models/dosage_database.dart';
+import '../models/galen_dose_rules.dart';
 import '../models/disease.dart';
 import '../models/drug_interaction.dart';
 import '../models/antidote.dart';
@@ -249,6 +252,10 @@ class VetProvider {
   CalcDrugDatabase? _calcDatabase;
   DrugRegistry? _registry;
   DosageDatabase? _dosageDatabase;
+
+  /// VV-071: нормализованные единицы доз для карточек из реестра Галена.
+  GalenDoseRules _galenDoseRules = GalenDoseRules.empty;
+  GalenDoseRules get galenDoseRules => _galenDoseRules;
   // Новые подключённые базы
   WithdrawalDatabase? _withdrawalDatabase;
   DoseAdjustmentDatabase? _doseAdjustmentDatabase;
@@ -324,6 +331,9 @@ class VetProvider {
   int get totalDrugs => _registry?.totalDrugs ?? _calcDatabase?.drugs.length ?? 0;
   int get calcDrugsCount => _calcDatabase?.drugs.length ?? 0;
   int get dosageCount => _dosageDatabase?.dosages.length ?? 0;
+
+  /// VV-071: доступ к точечным правилам/МЕ-дозам для тестов и отладки.
+  DosageDatabase? get dosageDatabase => _dosageDatabase;
   int get withdrawalCount => _withdrawalDatabase?.drugs.length ?? 0;
   int get unofficialCount => _unofficialDatabase?.records.length ?? 0;
   int get fluidSolutionsCount => _fluidTherapyDatabase?.solutions.length ?? 0;
@@ -573,6 +583,20 @@ class VetProvider {
     return future;
   }
 
+  /// VV-071: загрузить нормализованные дозовые правила Галена (отдельный файл).
+  Future<void> _loadGalenDoseRules() async {
+    try {
+      final raw = await rootBundle.loadString('assets/data/galen_dose_rules.json');
+      final decoded = jsonDecode(raw);
+      if (decoded is Map<String, dynamic>) {
+        _galenDoseRules = GalenDoseRules.fromJson(decoded);
+      }
+    } catch (e) {
+      debugPrint('⚠ galen_dose_rules.json не загружен: $e');
+      _galenDoseRules = GalenDoseRules.empty;
+    }
+  }
+
   Future<void> _initialize() async {
     try {
       _isLoading = true;
@@ -583,6 +607,7 @@ class VetProvider {
       _calcDatabase = loadResult.calcDatabase;
       _registry = loadResult.registry;
       _dosageDatabase = loadResult.dosageDatabase;
+      await _loadGalenDoseRules();
       _interactionDatabase = loadResult.interactionDatabase;
       _isOnline = loadResult.fromNetwork;
       _statusMessage = loadResult.source;
@@ -819,6 +844,26 @@ class VetProvider {
 
     if (_dosageDatabase == null) {
       return result;
+    }
+
+    // VV-071: точечное правило по торговому названию имеет приоритет над
+    // МНН-базой. Дозы «мл на 1 л воды» / «г на 1 т корма» НЕ делятся на
+    // вес и мг/мл — показываем дословную формулировку инструкции.
+    final productRule =
+        _dosageDatabase!.findProductRule(drug.tradeName, animalName);
+    if (productRule != null) {
+      return result.copyWith(
+        method: 'по инструкции',
+        frequency: productRule.frequency,
+        courseDays: productRule.courseDays,
+        note: productRule.notes.isNotEmpty ? productRule.notes : drug.indications,
+        hasDosage: true,
+        hasResult: true,
+        isFixedDose: true,
+        fixedDoseText: productRule.text,
+        doseUnit: productRule.kind,
+        contraindications: contraText.isNotEmpty ? [contraText] : [],
+      );
     }
 
     final innList = drug.inn
