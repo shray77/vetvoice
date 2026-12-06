@@ -57,4 +57,37 @@ void main() {
       expect(CalcDrug.unitDeclaresMe('единица'), isFalse);
     });
   });
+
+  group('Task 266 (доводка Task 265): ведущий ноль — десятичная, не тысячи', () {
+    // «0.125» формально подпадает под паттерн тысяч (точка + 3 цифры) —
+    // без страховки превратился бы в 125 (передоз ×1000). В базе таких
+    // записей сейчас нет — защита от будущих данных (инсулины пишут
+    // именно «0,125» / «0.03»).
+    test('«0.125» и «0,125» остаются 0.125, а не 125', () {
+      expect(
+        ConcentrationParser.parseMeConcentrationForSubstance(
+          'инсулин 0.125 МЕ',
+          'инсулин',
+        ),
+        0.125,
+      );
+      expect(
+        ConcentrationParser.parseMeConcentrationForSubstance(
+          'инсулин 0,125 МЕ',
+          'инсулин',
+        ),
+        0.125,
+      );
+    });
+
+    test('«2.500 МЕ» по-прежнему читается как 2500', () {
+      expect(
+        ConcentrationParser.parseMeConcentrationForSubstance(
+          'витамин Е 2.500 МЕ',
+          'витамин е',
+        ),
+        2500,
+      );
+    });
+  });
 }
