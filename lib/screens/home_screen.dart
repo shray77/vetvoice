@@ -160,6 +160,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     // await здесь блокировал старт на ~7 с (3 ретрая по 2-4 с), даже когда
     // модель в принципе не была готова — пользователь видел «загрузку баз».
     unawaited(_wakeWordService.initialize());
+    // Task 265: модель GigaAM могла быть скачана в прошлой сессии — натив
+    // стартует в IDLE, и без этого вызова UI показывал «не загружена» до
+    // ручного нажатия «Загрузить».
+    unawaited(_speechService.restoreOfflineEngine());
 
     debugPrint('✅ App initialized — STT: ${_speechService.isSTTReady}, TTS: ${_speechService.isTTSReady}, locale: ${_speechService.currentLocaleId}');
     // ⚠️ Фикс B-6: mounted-проверка после async-гэпа в _initializeApp.
@@ -528,7 +532,16 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     // Даём время STT полностью освободить микрофон
     _wakeWordRestartTimer = Timer(const Duration(milliseconds: 500), () {
       if (!mounted) return;
-      if (!_wasWakeWordManuallyEnabled || _isListening || _handsFreeMode) return;
+      if (!_wasWakeWordManuallyEnabled || _handsFreeMode) return;
+      // Task 265: isListening в UI становится true только ПОСЛЕ
+      // await listen(), поэтому в окне старта STT проверка «_isListening»
+      // пропускала запуск Vosk: он забирал микрофон, и speech_to_text
+      // мгновенно падал с timeout/no-match («раз через раз»). Спрашиваем
+      // сам сервис.
+      if (_speechService.isStarting || _speechService.isListening) {
+        _restartWakeWordIfNeeded();
+        return;
+      }
       // v1.16.1: если ещё звучит TTS-ответ — перезапускаем позже,
       // иначе Vosk услышит собственную озвучку приложения.
       if (_speechService.isSpeaking) {
@@ -548,6 +561,21 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     });
   }
 
+  /// Task 265: запуск Vosk только когда STT точно освободил микрофон.
+  /// `isListening` в UI запаздывает (становится true после await listen()),
+  /// поэтому опираемся на состояние сервиса; занято — повторим через 300 мс.
+  void _scheduleVoskRestart([int attempt = 0]) {
+    _wakeWordRestartTimer?.cancel();
+    _wakeWordRestartTimer = Timer(const Duration(milliseconds: 500), () {
+      if (!mounted || !_wakeWordEnabled) return;
+      if (_speechService.isStarting || _speechService.isListening) {
+        if (attempt < 10) _scheduleVoskRestart(attempt + 1);
+        return;
+      }
+      _wakeWordService.startListening();
+    });
+  }
+
   void _onMicTap() {
     if (_isTransitioning) return;
     if (_isListening) {
@@ -555,11 +583,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       // Если wake word был активен — перезапускаем его после остановки STT
       if (_wakeWordEnabled) {
         _wakeWordRestartTimer?.cancel();
-        _wakeWordRestartTimer = Timer(const Duration(milliseconds: 500), () {
-          if (_wakeWordEnabled && !_isListening && mounted) {
-            _wakeWordService.startListening();
-          }
-        });
+        _scheduleVoskRestart();
       }
     } else {
       // КРИТИЧЕСКИ: останавливаем Vosk перед STT — микрофон не может быть занят двумя сервисами

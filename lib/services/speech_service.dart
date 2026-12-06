@@ -41,6 +41,10 @@ class SpeechService {
   // раньше _isListening проверялся после await initializeSTT()/listen(),
   // и кнопка микрофона + wake word одновременно открывали два STT-сеанса.
   bool _startInProgress = false;
+  // Task 265: запрос старта, пришедший во время старта, раньше просто
+  // терялся (два источника: рестарт после TTS и после результата) → микрофон
+  // оставался закрытым. Теперь запоминаем и один раз повторяем после finally.
+  bool _startAgain = false;
   // 🆕 v1.20.1 (VV-014/VV-040/VV-041): отложенные рестарты hands-free —
   // раньше Future.delayed(600/800/1000 мс) нигде не сохранялись и не
   // отменялись: dispose() закрывал стримы, а колбэк через 600–1000 мс
@@ -63,6 +67,15 @@ class SpeechService {
   String get lastRecognizedWords => _lastRecognizedWords;
   String get statusText => _statusText;
   String get currentLocaleId => _currentLocaleId;
+
+  /// Task 265: true между началом и завершением запуска STT. Внешние
+  /// таймеры (перезапуск Vosk в home_screen) должны проверять его, а не
+  /// только [isListening] — тот становится true лишь после await listen().
+  bool get isStarting => _startInProgress;
+
+  /// Task 265: восстановить офлайн-движок при старте приложения, если
+  /// модель уже скачана в прошлой сессии (нативная служба стартует в IDLE).
+  Future<void> restoreOfflineEngine() => _gigaAm.restoreIfDownloaded();
 
   // Контроллеры стримов
   final StreamController<String> _onWordsRecognized = StreamController<String>.broadcast();
@@ -240,7 +253,8 @@ class SpeechService {
     // и два параллельных вызова (кнопка микрофона + wake word) успевали оба
     // дойти до нативного старта → два открытых STT-сеанса.
     if (_startInProgress) {
-      debugPrint('🎤 startListening уже выполняется, пропускаем');
+      debugPrint('🎤 startListening уже выполняется — повторим после завершения');
+      _startAgain = true;
       return;
     }
     _startInProgress = true;
@@ -303,6 +317,11 @@ class SpeechService {
       // 🆕 v1.20.1 (VV-015): освобождаем guard на любом выходе, включая
       // ранние return и исключения.
       _startInProgress = false;
+      // Task 265: не теряем второй запрос старта (рестарт после TTS/результата).
+      if (_startAgain) {
+        _startAgain = false;
+        if (!_disposed) unawaited(startListening());
+      }
     }
   }
 
@@ -312,6 +331,8 @@ class SpeechService {
     // «стоп» означает «не перезапускаться» (иначе отложенный рестарт после
     // остановки снова открывал микрофон).
     _restarts.cancelAll();
+    // Task 265: явная остановка отменяет и отложенный повтор старта.
+    _startAgain = false;
     // 🆕 v1.20.0: офлайн-транскрипция останавливается нативным флагом.
     // v1.20.1 (VV-041): событие публикуем и флаг сбрасываем ПОСЛЕ
     // await stopTranscribe() — раньше публикация уходила до освобождения

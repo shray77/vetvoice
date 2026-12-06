@@ -215,8 +215,17 @@ class ConcentrationParser {
   static double? _parseLooseNumber(String raw) {
     var s = raw.trim();
     if (s.isEmpty) return null;
-    s = s.replaceAll(' ', '');
-    if ('.'.allMatches(s).length > 1) s = s.replaceAll('.', '');
+    // Task 265: \s в ECMAScript-RegExp покрывает NBSP/NNBSP, которые
+    // реально встречаются в реестре («1\u00a0200 000 МЕ» у Димоксана WS) —
+    // простой replaceAll(' ') их не убирал и число терялось.
+    s = s.replaceAll(RegExp(r'\s'), '');
+    if (RegExp(r'^\d{1,3}(?:\.\d{3})+$').hasMatch(s)) {
+      // Одна-две точки по три цифры — это разделители тысяч («2.500» = 2500),
+      // а не десятичная точка.
+      s = s.replaceAll('.', '');
+    } else if ('.'.allMatches(s).length > 1) {
+      s = s.replaceAll('.', '');
+    }
     s = s.replaceAll(',', '.');
     return double.tryParse(s);
   }
