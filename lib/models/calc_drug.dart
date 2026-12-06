@@ -189,8 +189,13 @@ class CalcDrug {
   /// toUpperCase().contains('МЕ'): латинские «ME/кг» и «IU/kg» ветки
   /// расчёта не видели, и МЕ-доза проваливалась в массовую ветку с
   /// делением на мг/мл. Теперь один предикат для всех четырёх мест.
-  static bool unitDeclaresMe(String unit) =>
-      RegExp('(?:ме|me|iu|ед)', caseSensitive: false).hasMatch(unit);
+  /// Task 265: подстрочный матч (`мембрана`, `единица`) мог объявить МЕ
+  /// обычной единице. Требуем границы: отдельный токен «МЕ/кг», «ME/мл»,
+  /// «IU/kg», «ЕД/мл».
+  static bool unitDeclaresMe(String unit) => RegExp(
+        r'(?:^|[^а-яёa-z])(?:ме|me|iu|ед)(?=$|[^а-яёa-z])',
+        caseSensitive: false,
+      ).hasMatch(unit);
 
   factory CalcDrug.fromJson(Map<String, dynamic> json) {
     Map<String, String>? fixedDose;
@@ -467,9 +472,13 @@ class CalcDrug {
       final volume = effectiveUnit.contains('животное')
           ? mePer / concentrationMe
           : (mePer * weightKg) / concentrationMe;
-      String note = _formatMe(mePer) + ' МЕ/кг';
+      // Task 265: единица в примечании — фактическая («МЕ/животное» тоже
+      // существует), а не всегда «МЕ/кг».
+      final String meUnit =
+          effectiveUnit.contains('животное') ? 'МЕ/животное' : 'МЕ/кг';
+      String note = '${_formatMe(mePer)} $meUnit';
       if (meMin != meMax && meMin > 0) {
-        note = '${_formatMe(meMin)}-${_formatMe(meMax)} МЕ/кг';
+        note = '${_formatMe(meMin)}-${_formatMe(meMax)} $meUnit';
       }
       if (doseNote.isNotEmpty) {
         note += '\n$doseNote';

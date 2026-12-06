@@ -181,6 +181,23 @@ class GigaAmService {
     _onStateChanged.add(newState);
   }
 
+  /// Task 265: после перезапуска процесса нативная служба в IDLE, хотя
+  /// модель может лежать на диске. `getState` вернёт IDLE, и UI честно, но
+  /// бесполезно показывал «модель не загружена (~216 МБ)», пока пользователь
+  /// не нажмёт «Загрузить». Здесь один раз при старте: если движок включён и
+  /// файлы модели на месте — просим натив загрузить сессии (без скачивания).
+  Future<void> restoreIfDownloaded() async {
+    try {
+      await _enabledFuture;
+      if (!_enabled || _state != stateIdle) return;
+      if (!await isModelDownloaded()) return;
+      debugPrint('🎤 [Dart] GigaAM model on disk — restoring sessions');
+      await initialize();
+    } catch (e) {
+      debugPrint('⚠️ [Dart] GigaAM restore failed: $e');
+    }
+  }
+
   /// Проверить нативное состояние (при старте приложения).
   Future<void> refreshState() async {
     try {
