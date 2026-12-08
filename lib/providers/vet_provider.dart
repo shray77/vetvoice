@@ -1351,7 +1351,57 @@ class VetProvider {
 
   /// Поиск препарата по названию/МНН.
   /// Если животное выбрано — сначала ищет среди препаратов для него.
+  List<CalcDrug> findDrugCandidates(String name, {int limit = 8}) {
+    final lower = name.toLowerCase().trim();
+    final animalName = selectedAnimal?.name;
+    if (_calcDatabase == null || lower.isEmpty) return const [];
+
+    final matches = <CalcDrug>[];
+    final seen = <String>{};
+    void add(CalcDrug d) {
+      final key = '${d.name.toLowerCase()}|${d.inn.toLowerCase()}';
+      if (!_voiceSelectable(d)) return;
+      if (seen.add(key)) matches.add(d);
+    }
+
+    bool isExact(CalcDrug d) => d.name.toLowerCase() == lower || d.inn.toLowerCase() == lower;
+    bool contains(CalcDrug d) => d.name.toLowerCase().contains(lower) || d.inn.toLowerCase().contains(lower);
+
+    for (final d in _calcDatabase!.drugs) {
+      if (animalName != null && !d.isForAnimal(animalName)) continue;
+      if (isExact(d)) add(d);
+    }
+    for (final d in _calcDatabase!.drugs) {
+      if (isExact(d)) add(d);
+    }
+    for (final d in _calcDatabase!.drugs) {
+      if (animalName != null && !d.isForAnimal(animalName)) continue;
+      if (contains(d)) add(d);
+    }
+    for (final d in _calcDatabase!.drugs) {
+      if (contains(d)) add(d);
+    }
+    if (matches.isEmpty) {
+      for (final d in _calcDatabase!.drugs) {
+        final innLower = d.inn.toLowerCase();
+        if (innLower.length >= 5 && innLower.length >= (lower.length * 0.6) && lower.contains(innLower)) {
+          add(d);
+        }
+      }
+    }
+    return matches.take(limit).toList();
+  }
+
   bool findDrugByName(String name) {
+    final matches = findDrugCandidates(name, limit: 2);
+    if (matches.length == 1) {
+      selectDrug(matches.first);
+      return true;
+    }
+    if (matches.length > 1) {
+      // Несколько совпадений — не угадываем.
+      return false;
+    }
     final lower = name.toLowerCase().trim();
     final animalName = selectedAnimal?.name;
     

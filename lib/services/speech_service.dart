@@ -82,11 +82,13 @@ class SpeechService {
   final StreamController<bool> _onListeningStateChanged = StreamController<bool>.broadcast();
   final StreamController<String> _onError = StreamController<String>.broadcast();
   final StreamController<VoiceCommand> _onCommand = StreamController<VoiceCommand>.broadcast();
+  final StreamController<bool> _onSpeakingStateChanged = StreamController<bool>.broadcast();
 
   Stream<String> get onWordsRecognized => _onWordsRecognized.stream;
   Stream<bool> get onListeningStateChanged => _onListeningStateChanged.stream;
   Stream<String> get onError => _onError.stream;
   Stream<VoiceCommand> get onCommand => _onCommand.stream;
+  Stream<bool> get onSpeakingStateChanged => _onSpeakingStateChanged.stream;
 
   /// Инициализация STT
   Future<bool> initializeSTT() async {
@@ -298,8 +300,8 @@ class SpeechService {
       await _stt.listen(
         onResult: _handleSTTResult,
         localeId: _currentLocaleId, // КРИТИЧЕСКИ ВАЖНО — без этого слушает на системном языке!
-        listenFor: const Duration(seconds: 15),
-        pauseFor: const Duration(seconds: 4),
+        listenFor: const Duration(seconds: 30),
+        pauseFor: const Duration(seconds: 3),
         partialResults: true,
         cancelOnError: false,
         listenMode: ListenMode.dictation,
@@ -468,7 +470,7 @@ class SpeechService {
   }
 
   /// Озвучить текст
-  Future<void> speak(String text) async {
+  Future<void> speak(String text, {bool showStopButton = false}) async {
     if (text.isEmpty) {
       debugPrint('🔊 speak: empty text, skipping');
       return;
@@ -505,6 +507,9 @@ class SpeechService {
       // 🆕 v1.20.1 (VV-039): счётчик активных озвучек — эхо-защита
       // снимается, только когда обнулился (см. SpeakGuard).
       _speakGuard.begin();
+      if (showStopButton) {
+        _onSpeakingStateChanged.add(true);
+      }
       // Убираем переносы строк - TTS их не озвучивает
       // Заменяем на паузу через точку или запятую
       final cleanText = text
@@ -526,6 +531,7 @@ class SpeechService {
       // безусловно и по success, и по error.
       if (_speakGuard.end()) {
         debugPrint('🔊 Все озвучки завершены — эхо-защита снята');
+        _onSpeakingStateChanged.add(false);
       }
     }
   }
@@ -547,6 +553,7 @@ class SpeechService {
     // все зависшие await _tts.speak завершатся как cancelled, микрофон
     // открываем сразу, не дожидаясь их.
     _speakGuard.reset(); // 🆕 ручная остановка тоже снимает эхо-защиту
+    _onSpeakingStateChanged.add(false);
   }
 
   /// Обработка результата распознавания
@@ -688,6 +695,7 @@ class SpeechService {
     if (!_onListeningStateChanged.isClosed) _onListeningStateChanged.close();
     if (!_onError.isClosed) _onError.close();
     if (!_onCommand.isClosed) _onCommand.close();
+    if (!_onSpeakingStateChanged.isClosed) _onSpeakingStateChanged.close();
   }
 }
 
@@ -1316,6 +1324,34 @@ class VoiceInputParser {
   }
 
   /// Парсит пол из голосового ввода
+  static const List<String> _femaleAnimalAliases = [
+    'корова','коровы','корове','корову','коровой','коровка','бурёнка','буренка','телка','тёлка','телки','тёлки','нетель',
+    'кобыла','кобылы','кобыле','кобылу','кобылка',
+    'овца','овцы','овце','овцу','овечка',
+    'коза','козы','козе','козу','козочка',
+    'свиноматка','свиноматки','свиноматке','свиноматку','свинка',
+    'сука','суки','суке','суку',
+    'кошка','кошки','кошке','кошку',
+    'курица','курицы','курице','курицу','клуша',
+    'утка','утки','утке','утку',
+    'гусыня','гусыни','гусыне','гусыню',
+    'индейка','индейки','индейке','индюшка',
+  ];
+
+  static const List<String> _maleAnimalAliases = [
+    'бык','быка','быку','быком','бычок','бычка','бычку',
+    'жеребец','жеребца','жеребцу','конь','коня','коню','конём',
+    'баран','барана','барану','барашек',
+    'козел','козёл','козла','козлу','козлик',
+    'хряк','хряка','хряку','боров','борова',
+    'кобель','кобеля','кобелю',
+    'кот','кота','коту','котик',
+    'петух','петуха','петуху',
+    'селезень','селезня',
+    'гусак','гусака',
+    'индюк','индюка',
+  ];
+
   static GenderMatch? findGender(String input) {
     final lower = input.toLowerCase();
     
@@ -1352,6 +1388,24 @@ class VoiceInputParser {
     // Мужские местоимения — по границам слов (см. _malePronouns)
     for (final keyword in _malePronouns) {
       if (_containsWord(lower, keyword)) {
+        return GenderMatch(
+          gender: VoiceGender.male,
+          matchedAlias: keyword,
+        );
+      }
+    }
+    
+    // Fallback: пол из названия животного (корова/бык/кобыла/конь и т.д.)
+    for (final keyword in _femaleAnimalAliases) {
+      if (lower.contains(keyword)) {
+        return GenderMatch(
+          gender: VoiceGender.female,
+          matchedAlias: keyword,
+        );
+      }
+    }
+    for (final keyword in _maleAnimalAliases) {
+      if (lower.contains(keyword)) {
         return GenderMatch(
           gender: VoiceGender.male,
           matchedAlias: keyword,
@@ -1645,6 +1699,24 @@ class VoiceInputParser {
     return null;
   }
 
+  /// Парсит количество голов/стадо
+  static int? parseHerdCount(String input) {
+    final lower = input.toLowerCase();
+    final patterns = [
+      RegExp(r'(?:стадо|группа|табун|отара|поголовье)\s*(\d+)'),
+      RegExp(r'(\d+)\s*(?:голов|головы|голова|штук|штуки|штука|животных)'),
+      RegExp(r'(?:на|для)\s*(\d+)\s*(?:голов|головы|голова|штук|штуки|штука|животных)'),
+    ];
+    for (final pattern in patterns) {
+      final m = pattern.firstMatch(lower);
+      if (m != null) {
+        final n = int.tryParse(m.group(1) ?? '');
+        if (n != null && n > 0 && n < 100000) return n;
+      }
+    }
+    return null;
+  }
+
   /// Полный парсинг голосового ввода
   static VoiceInputResult parse(String input, {List<String>? availableDrugs}) {
     final weight = parseWeight(input);
@@ -1652,6 +1724,7 @@ class VoiceInputParser {
     final animal = findAnimal(input);
     final gender = findGender(input);
     final age = findAge(input);
+    final herdCount = parseHerdCount(input);
     
     return VoiceInputResult(
       weight: weight,
@@ -1659,6 +1732,7 @@ class VoiceInputParser {
       animalMatch: animal,
       genderMatch: gender,
       ageMatch: age,
+      herdCount: herdCount,
       rawText: input,
     );
   }
@@ -1734,6 +1808,7 @@ class VoiceInputResult {
   final AnimalMatch? animalMatch;
   final GenderMatch? genderMatch;
   final AgeMatch? ageMatch;
+  final int? herdCount;
   final String rawText;
 
   const VoiceInputResult({
@@ -1742,6 +1817,7 @@ class VoiceInputResult {
     this.animalMatch,
     this.genderMatch,
     this.ageMatch,
+    this.herdCount,
     required this.rawText,
   });
 
@@ -1750,6 +1826,7 @@ class VoiceInputResult {
   bool get hasAnimal => animalMatch != null;
   bool get hasGender => genderMatch != null;
   bool get hasAge => ageMatch != null;
+  bool get hasHerdCount => herdCount != null && herdCount! > 0;
 
   /// Генерирует текст подсказки для пользователя
   String getHint() {

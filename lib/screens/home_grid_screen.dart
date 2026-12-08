@@ -333,7 +333,7 @@ class _HomeGridScreenState extends State<HomeGridScreen> {
         borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
         child: InkWell(
           // Фаза 3: хаптик на плитках (одна точка входа — AppHaptics).
-          onTap: disabled ? null : () { AppHaptics.tap(); onTap!(); },
+          onTap: disabled ? null : () { AppHaptics.tap(); onTap(); },
           borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
           child: Container(
             // B10: высота не фиксирована — растёт под две строки подписи.

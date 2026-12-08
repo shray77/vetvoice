@@ -110,7 +110,7 @@ class _MoreScreenState extends State<MoreScreen> {
           borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
           child: InkWell(
             // Фаза 3: хаптик на рядах меню (единая точка входа AppHaptics).
-            onTap: onTap == null ? null : () { AppHaptics.tap(); onTap!(); },
+            onTap: onTap == null ? null : () { AppHaptics.tap(); onTap(); },
             borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
             child: Container(
               constraints: const BoxConstraints(minHeight: 64),
