@@ -422,48 +422,97 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   /// Task 271: одинаковые названия (десятки форм одного МНН) группируются
   /// в раскрывающуюся секцию — иначе «энрофлоксацин» даёт 65 плоских строк.
   Future<void> _pickVoiceCandidate(List<CalcDrug> candidates) async {
-    final groups = <String, List<CalcDrug>>{};
-    for (final drug in candidates) {
-      groups.putIfAbsent(drug.name, () => []).add(drug);
-    }
-
     final chosen = await showModalBottomSheet<CalcDrug>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
-      builder: (ctx) => SafeArea(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.of(ctx).size.height * 0.6,
-          ),
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: Text(
-                    'Какой препарат? (${candidates.length} вариантов)',
-                    style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: AppTheme.textPrimary)),
-              ),
-              for (final entry in groups.entries)
-                if (entry.value.length == 1)
-                  _candidateTile(ctx, entry.value.first)
-                else
-                  ExpansionTile(
-                    title: Text(entry.key,
-                        maxLines: 1, overflow: TextOverflow.ellipsis),
-                    subtitle: Text('${entry.value.length} форм'),
+      builder: (ctx) {
+        var query = '';
+        return StatefulBuilder(
+          builder: (ctx, setSheetState) {
+            final q = query.trim().toLowerCase();
+            final filtered = q.isEmpty
+                ? candidates
+                : candidates
+                    .where((d) =>
+                        d.name.toLowerCase().contains(q) ||
+                        d.inn.toLowerCase().contains(q) ||
+                        d.form.toLowerCase().contains(q))
+                    .toList();
+            final groups = <String, List<CalcDrug>>{};
+            for (final drug in filtered) {
+              groups.putIfAbsent(drug.name, () => []).add(drug);
+            }
+            return SafeArea(
+              child: Padding(
+                // Клавиатура фильтра не должна закрывать список.
+                padding: EdgeInsets.only(
+                    bottom: MediaQuery.of(ctx).viewInsets.bottom),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: MediaQuery.of(ctx).size.height * 0.6,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      for (final drug in entry.value) _candidateTile(ctx, drug, dense: true),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                        child: Text(
+                            'Какой препарат? (${filtered.length} из ${candidates.length})',
+                            style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.textPrimary)),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: TextField(
+                          decoration: const InputDecoration(
+                            hintText: 'Фильтр: название, МНН, форма',
+                            prefixIcon: Icon(Icons.search),
+                            isDense: true,
+                          ),
+                          onChanged: (value) =>
+                              setSheetState(() => query = value),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Flexible(
+                        child: ListView(
+                          shrinkWrap: true,
+                          children: [
+                            if (groups.isEmpty)
+                              const Padding(
+                                padding: EdgeInsets.all(24),
+                                child: Center(
+                                    child: Text('Ничего не найдено')),
+                              ),
+                            for (final entry in groups.entries)
+                              if (entry.value.length == 1)
+                                _candidateTile(ctx, entry.value.first)
+                              else
+                                ExpansionTile(
+                                  title: Text(entry.key,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis),
+                                  subtitle:
+                                      Text('${entry.value.length} форм'),
+                                  children: [
+                                    for (final drug in entry.value)
+                                      _candidateTile(ctx, drug, dense: true),
+                                  ],
+                                ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
-            ],
-          ),
-        ),
-      ),
+                ),
+              ),
+            );
+          },
+        );
+      },
     );
     if (!mounted || chosen == null) return;
     _vetProvider.selectDrug(chosen);
@@ -587,7 +636,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
     // Обрабатываем препарат
     if (result.hasDrug && result.drugMatch != null) {
-      final candidates = _vetProvider.findDrugCandidates(result.drugMatch!.inn, limit: 20);
+      // Task 272: все кандидаты (фильтр в шторке), а не только первые 20.
+      final candidates = _vetProvider.findDrugCandidates(result.drugMatch!.inn, limit: 200);
       if (candidates.length == 1) {
         _vetProvider.selectDrug(candidates.first);
         somethingChanged = true;
@@ -697,8 +747,19 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     });
   }
 
+  // Task 272: _isTransitioning проверялся, но в этом обработчике нигде не
+  // выставлялся, поэтому быстрый двойной тап успевал дёрнуть stop+start
+  // подряд. Простой дебаунс по времени надёжнее флага без await-границ.
+  DateTime? _lastMicTap;
+
   void _onMicTap() {
+    final now = DateTime.now();
+    final last = _lastMicTap;
     if (_isTransitioning) return;
+    if (last != null && now.difference(last) < const Duration(milliseconds: 500)) {
+      return;
+    }
+    _lastMicTap = now;
     // Клавиатура не должна висеть поверх распознавания.
     _dismissKeyboard();
     if (_isListening) {

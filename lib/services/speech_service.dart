@@ -532,11 +532,15 @@ class SpeechService {
     _dispatchRecognizedText(pending);
   }
 
-  /// Пересечение значимых слов с последней озвучкой ≥60% — это её эхо.
+  /// Пересечение значимых слов с последней озвучкой ≥60% И ≥2 слов — это её
+  /// эхо. Task 272: на короткой фразе («спасибо», «готово») одно слово давало
+  /// 100% и фразу пользователя ошибочно принимали за эхо; ё/е нормализуем,
+  /// потому что STT их путает.
   bool _looksLikeEcho(String text) {
     Set<String> tokens(String value) => value
         .toLowerCase()
-        .replaceAll(RegExp(r'[^а-яёa-z0-9\s]'), ' ')
+        .replaceAll('ё', 'е')
+        .replaceAll(RegExp(r'[^а-яa-z0-9\s]'), ' ')
         .split(RegExp(r'\s+'))
         .where((word) => word.length >= 3)
         .toSet();
@@ -544,7 +548,8 @@ class SpeechService {
     final spoken = tokens(_lastSpokenText);
     final heard = tokens(text);
     if (spoken.isEmpty || heard.isEmpty) return false;
-    return heard.intersection(spoken).length / heard.length >= 0.6;
+    final overlap = heard.intersection(spoken).length;
+    return overlap >= 2 && overlap / heard.length >= 0.6;
   }
 
   // ================= /офлайн-движок GigaAM =================
