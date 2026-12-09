@@ -61,6 +61,11 @@ class SpeechService {
 
   // Ключи отложенных рестартов (VV-014): у каждого источника свой слот,
   // повторный schedule с тем же ключом заменяет предыдущий таймер.
+  // Task 268: длительность STT-сессии. pauseFor закрывает её по тишине
+  // раньше, listenFor - только страховка от зависания.
+  static const Duration _kListenFor = Duration(seconds: 15);
+  static const Duration _kPauseFor = Duration(seconds: 3);
+
   static const String _kRestartAfterTts = 'afterTts';
   static const String _kRestartAfterResult = 'afterResult';
   static const String _kRestartAfterError = 'afterError';
@@ -306,8 +311,12 @@ class SpeechService {
       await _stt.listen(
         onResult: _handleSTTResult,
         localeId: _currentLocaleId, // КРИТИЧЕСКИ ВАЖНО — без этого слушает на системном языке!
-        listenFor: const Duration(seconds: 30),
-        pauseFor: const Duration(seconds: 3),
+        // Task 268: 30 с держали микрофон слишком долго (в шуме сессия
+        // живёт до потолка, wake word всё это время не работает).
+        // Сессию и так закрывает тишина pauseFor, потолок нужен только
+        // от зависания: 15 с хватает на самую длинную команду.
+        listenFor: _kListenFor,
+        pauseFor: _kPauseFor,
         partialResults: true,
         cancelOnError: false,
         listenMode: ListenMode.dictation,
