@@ -26,27 +26,27 @@ void main() {
       final guard = SpeakGuard();
       expect(guard.isSpeaking, isFalse, reason: 'до озвучек микрофон свободен');
 
-      guard.begin(); // первая озвучка
-      guard.begin(); // вторая параллельная
+      final first = guard.begin(); // первая озвучка
+      final second = guard.begin(); // вторая параллельная
       expect(guard.active, 2);
       expect(guard.isSpeaking, isTrue);
 
       // Completion первой озвучки — вторая ещё говорит: защита НЕ снимается.
-      expect(guard.end(), isFalse, reason: 'вторая озвучка ещё говорит');
+      expect(guard.end(first), isFalse, reason: 'вторая озвучка ещё говорит');
       expect(guard.isSpeaking, isTrue);
 
       // Закончила вторая — только теперь защиту можно снять.
-      expect(guard.end(), isTrue);
+      expect(guard.end(second), isTrue);
       expect(guard.isSpeaking, isFalse);
     });
 
     test('end() сверх нуля не уводит счётчик в минус (страховка finally)', () {
       final guard = SpeakGuard();
-      guard.begin();
-      expect(guard.end(), isTrue);
+      final token = guard.begin();
+      expect(guard.end(token), isTrue);
       // Двойной finally (например, сбой плагина после завершения) не должен
       // «открыть» несуществующую третью озвучку со знаком минус.
-      expect(guard.end(), isFalse);
+      expect(guard.end(token), isFalse);
       expect(guard.active, 0);
       expect(guard.isSpeaking, isFalse);
     });

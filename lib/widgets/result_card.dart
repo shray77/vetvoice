@@ -6,7 +6,6 @@ import 'interaction_warning.dart';
 import '../services/favorites_service.dart';  // 🆕
 import '../services/history_service.dart';    // 🆕
 import 'vaccine_card.dart';  // 🆕
-import '../models/mia.dart';
 import 'mia_plaque.dart';
 
 /// Карточка результата с возможностью корректировки дозы
@@ -538,7 +537,6 @@ class _ResultCardState extends State<ResultCard> {
                   const SizedBox(height: 8),
                   Builder(builder: (context) {
                     final isDark = Theme.of(context).brightness == Brightness.dark;
-                    final amberFg = isDark ? DsDark.amber : DsLight.amber;
                     final amberBg =
                         isDark ? DsDark.amber.withOpacity(0.14) : Colors.amber.shade50;
                     final bulletColor = isDark ? DsDark.text : DsLight.muted;
@@ -699,6 +697,9 @@ class _ResultCardState extends State<ResultCard> {
                         weightKg: widget.weightKg ?? 0,
                         dosePerKg: widget.result.dosePerKg,
                         volumeMl: widget.result.volume,
+                        // Task 268: «шт»/«г» сохраняются своей единицей,
+                        // иначе история показывала «0.25 мл» вместо «0.25 шт».
+                        unit: widget.result.unit,
                         method: widget.result.selectedMethodName.isNotEmpty
                             ? widget.result.selectedMethodName
                             : widget.result.method,

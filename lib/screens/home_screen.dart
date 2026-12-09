@@ -55,6 +55,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   
   // Hands-free режим
   bool _handsFreeMode = false;
+  bool _isSpeakingResponse = false;
+  StreamSubscription<bool>? _onSpeakingStateChangedSub;
   
   // Режим wake word (замена "уху") - слушает "ВетВойс" как Ok Google
   bool _wakeWordEnabled = false;
@@ -117,6 +119,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       _restartWakeWordIfNeeded();
     });
     _onSTTErrorSub = _speechService.onError.listen(_handleVoiceError);
+    _onSpeakingStateChangedSub = _speechService.onSpeakingStateChanged.listen((isSpeaking) {
+      if (!mounted) return;
+      setState(() => _isSpeakingResponse = isSpeaking);
+    });
     
     // Wake word detection
     _onWakeWordSub = _wakeWordService.onWakeWord.listen(_handleWakeWord);
@@ -408,6 +414,52 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     }
   }
 
+  /// Голосом распознано несколько препаратов — даём выбрать тапом,
+  /// а не тупиковую подсказку «уточните название».
+  Future<void> _pickVoiceCandidate(List<CalcDrug> candidates) async {
+    final chosen = await showModalBottomSheet<CalcDrug>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: Text('Какой препарат?',
+                  style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: AppTheme.textPrimary)),
+            ),
+            ...candidates.map((d) {
+              final subtitle = [d.form, d.inn]
+                  .where((s) => s.isNotEmpty)
+                  .join(' · ');
+              return ListTile(
+                title: Text(d.name,
+                    maxLines: 1, overflow: TextOverflow.ellipsis),
+                subtitle: subtitle.isEmpty
+                    ? null
+                    : Text(subtitle,
+                        maxLines: 1, overflow: TextOverflow.ellipsis),
+                onTap: () => Navigator.of(ctx).pop(d),
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || chosen == null) return;
+    _vetProvider.selectDrug(chosen);
+    setState(() {
+      _voiceStatusText = 'Выбран ${chosen.name}';
+      _voiceHint = _voiceHint.isEmpty
+          ? 'Препарат: ${chosen.name}'
+          : '$_voiceHint, препарат: ${chosen.name}';
+    });
+  }
+
   void _handleVoiceInput(String text) {
     if (!mounted) return; // Task 264, ревью п.17: async-gap события стрима
     setState(() {
@@ -467,6 +519,19 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       }
     }
 
+    // Обрабатываем стадо/количество голов
+    if (result.hasHerdCount && result.herdCount != null) {
+      if (_vetProvider.herdCount != result.herdCount) {
+        _vetProvider.setHerdCount(result.herdCount!);
+        somethingChanged = true;
+        setState(() {
+          _voiceHint = _voiceHint.isEmpty
+              ? 'Стадо: ${result.herdCount} гол.'
+              : '$_voiceHint, стадо: ${result.herdCount} гол.';
+        });
+      }
+    }
+
     // Обрабатываем вес
     if (result.hasWeight) {
       _weightController.text = result.weight!.toInt().toString();
@@ -477,14 +542,25 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
     // Обрабатываем препарат
     if (result.hasDrug && result.drugMatch != null) {
-      final found = _vetProvider.findDrugByName(result.drugMatch!.inn);
-      if (found) {
+      final candidates = _vetProvider.findDrugCandidates(result.drugMatch!.inn, limit: 8);
+      if (candidates.length == 1) {
+        _vetProvider.selectDrug(candidates.first);
         somethingChanged = true;
         setState(() {
           _voiceHint = _voiceHint.isEmpty 
-              ? 'Препарат найден: ${result.drugMatch!.matchedAlias}'
-              : '$_voiceHint, препарат: ${result.drugMatch!.matchedAlias}';
+              ? 'Препарат найден: ${candidates.first.name}'
+              : '$_voiceHint, препарат: ${candidates.first.name}';
         });
+      } else if (candidates.length > 1) {
+        setState(() {
+          _voiceStatusText = 'Найдено несколько препаратов (${candidates.length}) — выберите';
+          _voiceHint = _voiceHint.isEmpty
+              ? 'Уточните препарат'
+              : '$_voiceHint, уточните препарат';
+        });
+        // Текст «уточните» без возможности уточнить — тупик: показываем
+        // тапабельный список. Не угадываем за пользователя.
+        unawaited(_pickVoiceCandidate(candidates));
       } else {
         setState(() {
           _voiceStatusText = 'Препарат "${result.drugMatch!.matchedAlias}" не найден';
@@ -657,42 +733,23 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   void _speakResult() {
     final text = _vetProvider.getResultSpeechText();
     if (text.isNotEmpty) {
-      _speechService.speak(text);
+      _speechService.speak(text, showStopButton: true);
     } else if (!_vetProvider.result.hasResult) {
-      _speechService.speak('Результат пока не рассчитан. Укажите животное, вес и препарат.');
+      _speechService.speak(
+        'Результат пока не рассчитан. Укажите животное, вес и препарат.',
+        showStopButton: true,
+      );
     }
   }
 
   void _resetForm() {
     _weightController.clear();
+    _vetProvider.setHerdCount(1);
     _vetProvider.reset();
     _weightValidation = null;
     _voiceStatusText = '';
     _voiceHint = '';
     setState(() {});
-  }
-
-  Widget _buildNavButton({required IconData icon, required Color iconColor, required String title, required String subtitle, required VoidCallback onTap}) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        margin: const EdgeInsets.only(bottom: 8),
-        decoration: BoxDecoration(color: AppTheme.white, borderRadius: BorderRadius.circular(AppTheme.radiusMedium), boxShadow: AppTheme.softShadow),
-        child: Row(children: [
-          Container(width: 40, height: 40, decoration: BoxDecoration(color: iconColor.withOpacity(0.1), borderRadius: BorderRadius.circular(12)),
-            child: Icon(icon, color: iconColor, size: 20)),
-          const SizedBox(width: 12),
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppTheme.textPrimary)),
-            const SizedBox(height: 2),
-            Text(subtitle, style: TextStyle(fontSize: 12, color: AppTheme.textTertiary)),
-          ])),
-          Icon(Icons.chevron_right, color: AppTheme.textTertiary, size: 20),
-        ]),
-      ),
-    );
   }
 
   @override
@@ -707,6 +764,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     _onWakeWordErrorSub?.cancel();
     _onWakeWordPartialSub?.cancel();
     _onDownloadProgressSub?.cancel();
+    _onSpeakingStateChangedSub?.cancel();
 
     // Снимаем mic release callback
     _wakeWordService.clearMicReleaseCallback();
@@ -742,6 +800,29 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             ? _buildLoadingScreen()
             : _buildMainContent(),
       ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      floatingActionButton: _isSpeakingResponse
+          ? SizedBox(
+              width: 180,
+              height: 64,
+              child: FloatingActionButton.extended(
+                onPressed: () async {
+                  await _speechService.stopSpeaking();
+                },
+                backgroundColor: AppTheme.errorRed,
+                foregroundColor: AppTheme.white,
+                icon: const Icon(Icons.stop_circle_rounded, size: 30),
+                label: const Text(
+                  'СТОП',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.2,
+                  ),
+                ),
+              ),
+            )
+          : null,
     );
   }
 
@@ -1908,9 +1989,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   Widget _buildWeightPresets(dynamic animal) {
     // Получаем типичные веса
     List<double> presets;
-    String animalId;
     if (animal is Animal) {
-      animalId = animal.id;
       final mid = (animal.minWeight + animal.maxWeight) / 2;
       final step = (animal.maxWeight - animal.minWeight) / 4;
       presets = [

@@ -85,7 +85,13 @@ class GigaAmSttService(private val context: Context) {
         private const val MAX_RECORD_MS = 15000L
         private const val SILENCE_STOP_MS = 1300L
         private const val MIN_SPEECH_MS = 350L
-        private const val RMS_SPEECH_THRESHOLD = 550.0
+        // Task 268: порог речи адаптивный к шумовой базе микрофона.
+        // Фиксированные 550 резали тихий микрофон (речь не засчитывалась,
+        // писалась тишина до 15 с и приходило «Не удалось распознать речь»)
+        // и были слишком низки в шумной клинике.
+        private const val RMS_SPEECH_MIN = 350.0
+        private const val RMS_SPEECH_MAX = 1500.0
+        private const val RMS_NOISE_MULTIPLIER = 3.0
 
         // Скачивание (паттерн v1.16.3)
         private const val DOWNLOAD_ATTEMPTS_PER_URL = 3
@@ -467,6 +473,7 @@ class GigaAmSttService(private val context: Context) {
 
         val chunks = ArrayList<ShortArray>()
         var totalSamples = 0
+        var noiseFloor = 0.0
         var hadSpeech = false
         var speechMs = 0L
         var silenceMs = 0L
@@ -487,7 +494,19 @@ class GigaAmSttService(private val context: Context) {
                 for (i in 0 until n) acc += buf[i].toDouble() * buf[i]
                 val rms = kotlin.math.sqrt(acc / n)
 
-                if (rms > RMS_SPEECH_THRESHOLD) {
+                // Шумовая база: вниз быстро (речь закончилась), вверх очень
+                // медленно (короткий шум не поднимает порог).
+                noiseFloor = if (noiseFloor <= 0.0) {
+                    rms
+                } else if (rms < noiseFloor) {
+                    noiseFloor * 0.8 + rms * 0.2
+                } else {
+                    noiseFloor * 0.995 + rms * 0.005
+                }
+                val speechThreshold = (noiseFloor * RMS_NOISE_MULTIPLIER)
+                    .coerceIn(RMS_SPEECH_MIN, RMS_SPEECH_MAX)
+
+                if (rms > speechThreshold) {
                     hadSpeech = true
                     speechMs += CHUNK_MS
                     silenceMs = 0

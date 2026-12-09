@@ -472,6 +472,18 @@ class CalcDrug {
       final volume = effectiveUnit.contains('животное')
           ? mePer / concentrationMe
           : (mePer * weightKg) / concentrationMe;
+      // Task 268: та же проверка правдоподобия, что и в массовой ветке.
+      if (weightKg > 0 && volume > weightKg * 100) {
+        return DoseCalculation(
+          type: DoseType.unknown,
+          displayText: 'Проверьте по инструкции',
+          volumeMl: 0,
+          note: 'Расчётный объём ${_formatVolume(volume, unit)} нереален для '
+              '${weightKg.toStringAsFixed(1)} кг — вероятно, неверная МЕ-концентрация. '
+              'Сверьтесь с инструкцией.',
+          frequency: animalFrequency,
+        );
+      }
       // Task 265: единица в примечании — фактическая («МЕ/животное» тоже
       // существует), а не всегда «МЕ/кг».
       final String meUnit =
@@ -553,6 +565,21 @@ class CalcDrug {
       final double doseMgMin = isMicrograms ? actualDoseMin / 1000 : actualDoseMin;
       final double doseMgMax = isMicrograms ? actualDoseMax / 1000 : actualDoseMax;
       final volume = (doseMgPerKg * weightKg) / concentration;
+      // Task 268: неправдоподобный объём (>100 мл/кг) означает битую
+      // концентрацию (масса таблетки/упаковки в мг/мл), а не дозу:
+      // Таблетки кобальта #444 (80 мг/кг ÷ 0.04) = 20 000 мл на 10 кг.
+      // Честный отказ лучше красивого мусорного числа.
+      if (weightKg > 0 && volume > weightKg * 100) {
+        return DoseCalculation(
+          type: DoseType.unknown,
+          displayText: 'Проверьте по инструкции',
+          volumeMl: 0,
+          note: 'Расчётный объём ${_formatVolume(volume, unit)} нереален для '
+              '${weightKg.toStringAsFixed(1)} кг — вероятно, неверная концентрация. '
+              'Сверьтесь с инструкцией.',
+          frequency: animalFrequency,
+        );
+      }
       // VV-010: единица в примечании — эффективная (вида), значения — как в базе.
       String note = '$actualDosePerKg $effectiveUnit';
       if (actualDoseMin != actualDoseMax && actualDoseMin > 0) {

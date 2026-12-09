@@ -19,7 +19,6 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import '../models/calc_drug.dart';
-import '../models/drug_interaction.dart';
 import '../models/mia.dart';
 import '../theme/ds.dart';
 import '../providers/vet_provider.dart';

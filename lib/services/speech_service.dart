@@ -53,8 +53,19 @@ class SpeechService {
   // SpeechRestartScheduler ниже.
   final SpeechRestartScheduler _restarts = SpeechRestartScheduler();
 
+  // Task 268: фраза, пришедшая во время TTS, больше не пропадает молча.
+  // Откладываем до конца озвучки; если она похожа на собственную озвучку
+  // (пересечение слов ≥60%) — отбрасываем как эхо.
+  String? _deferredResultText;
+  String _lastSpokenText = '';
+
   // Ключи отложенных рестартов (VV-014): у каждого источника свой слот,
   // повторный schedule с тем же ключом заменяет предыдущий таймер.
+  // Task 268: длительность STT-сессии. pauseFor закрывает её по тишине
+  // раньше, listenFor - только страховка от зависания.
+  static const Duration _kListenFor = Duration(seconds: 15);
+  static const Duration _kPauseFor = Duration(seconds: 3);
+
   static const String _kRestartAfterTts = 'afterTts';
   static const String _kRestartAfterResult = 'afterResult';
   static const String _kRestartAfterError = 'afterError';
@@ -82,11 +93,13 @@ class SpeechService {
   final StreamController<bool> _onListeningStateChanged = StreamController<bool>.broadcast();
   final StreamController<String> _onError = StreamController<String>.broadcast();
   final StreamController<VoiceCommand> _onCommand = StreamController<VoiceCommand>.broadcast();
+  final StreamController<bool> _onSpeakingStateChanged = StreamController<bool>.broadcast();
 
   Stream<String> get onWordsRecognized => _onWordsRecognized.stream;
   Stream<bool> get onListeningStateChanged => _onListeningStateChanged.stream;
   Stream<String> get onError => _onError.stream;
   Stream<VoiceCommand> get onCommand => _onCommand.stream;
+  Stream<bool> get onSpeakingStateChanged => _onSpeakingStateChanged.stream;
 
   /// Инициализация STT
   Future<bool> initializeSTT() async {
@@ -298,8 +311,12 @@ class SpeechService {
       await _stt.listen(
         onResult: _handleSTTResult,
         localeId: _currentLocaleId, // КРИТИЧЕСКИ ВАЖНО — без этого слушает на системном языке!
-        listenFor: const Duration(seconds: 15),
-        pauseFor: const Duration(seconds: 4),
+        // Task 268: 30 с держали микрофон слишком долго (в шуме сессия
+        // живёт до потолка, wake word всё это время не работает).
+        // Сессию и так закрывает тишина pauseFor, потолок нужен только
+        // от зависания: 15 с хватает на самую длинную команду.
+        listenFor: _kListenFor,
+        pauseFor: _kPauseFor,
         partialResults: true,
         cancelOnError: false,
         listenMode: ListenMode.dictation,
@@ -417,23 +434,15 @@ class SpeechService {
   void _handleOfflineResult(String text) {
     if (_disposed) return; // v1.20.1 (VV-014): после dispose стримы закрыты
 
-    // Эхо-защита v1.16.1 (та же, что у системного STT)
+    // Эхо-защита v1.16.1 (та же, что у системного STT). Task 268: не
+    // выбрасываем молча, а откладываем до конца TTS (см. _flushDeferredResult).
     if (_speakGuard.isSpeaking) {
-      debugPrint('🎤 [GigaAM] Эхо-фильтр: игнорируем результат во время TTS');
+      _deferResult(text, 'GigaAM');
       return;
     }
 
-    _lastRecognizedWords = text;
     debugPrint('🎤 [GigaAM] final: $text');
-
-    final command = VoiceCommandParser.parse(text);
-    if (command != null) {
-      _onCommand.add(command);
-      _statusText = 'Команда: ${command.type}';
-    } else {
-      _onWordsRecognized.add(text);
-      _statusText = 'Распознано';
-    }
+    _dispatchRecognizedText(text);
 
     _offlineTranscribing = false;
     _onListeningStateChanged.add(false);
@@ -456,6 +465,55 @@ class SpeechService {
     }
   }
 
+  /// Task 268: общая обработка финального текста (команда или запрос).
+  void _dispatchRecognizedText(String text) {
+    _lastRecognizedWords = text;
+    final command = VoiceCommandParser.parse(text);
+    if (command != null) {
+      _onCommand.add(command);
+      _statusText = 'Команда: ${command.type}';
+    } else {
+      _onWordsRecognized.add(text);
+      _statusText = 'Распознано';
+    }
+  }
+
+  /// Task 268: фраза пришла во время озвучки. Держим последнюю фразу до
+  /// завершения TTS вместо молчаливого выброса.
+  void _deferResult(String text, String source) {
+    _deferredResultText = text;
+    debugPrint('🎤 [$source] Эхо-фильтр: результат отложен до конца TTS: $text');
+  }
+
+  /// Task 268: после TTS разбираем отложенную фразу, если она не похожа на
+  /// собственную озвучку приложения.
+  void _flushDeferredResult() {
+    final pending = _deferredResultText;
+    _deferredResultText = null;
+    if (pending == null || _disposed) return;
+    if (_looksLikeEcho(pending)) {
+      debugPrint('🎤 Эхо-фильтр: отложенная фраза совпадает с озвучкой — отбрасываю');
+      return;
+    }
+    debugPrint('🎤 Разбираю отложенную фразу: $pending');
+    _dispatchRecognizedText(pending);
+  }
+
+  /// Пересечение значимых слов с последней озвучкой ≥60% — это её эхо.
+  bool _looksLikeEcho(String text) {
+    Set<String> tokens(String value) => value
+        .toLowerCase()
+        .replaceAll(RegExp(r'[^а-яёa-z0-9\s]'), ' ')
+        .split(RegExp(r'\s+'))
+        .where((word) => word.length >= 3)
+        .toSet();
+
+    final spoken = tokens(_lastSpokenText);
+    final heard = tokens(text);
+    if (spoken.isEmpty || heard.isEmpty) return false;
+    return heard.intersection(spoken).length / heard.length >= 0.6;
+  }
+
   // ================= /офлайн-движок GigaAM =================
 
   /// Включить/выключить hands-free режим
@@ -468,7 +526,7 @@ class SpeechService {
   }
 
   /// Озвучить текст
-  Future<void> speak(String text) async {
+  Future<void> speak(String text, {bool showStopButton = false}) async {
     if (text.isEmpty) {
       debugPrint('🔊 speak: empty text, skipping');
       return;
@@ -483,6 +541,7 @@ class SpeechService {
       }
     }
 
+    int? speakToken;
     try {
       // 🆕 v1.16.1: перед озвучкой гасим микрофон (микрофон — shared resource)
       if (_isListening) {
@@ -504,7 +563,10 @@ class SpeechService {
       }
       // 🆕 v1.20.1 (VV-039): счётчик активных озвучек — эхо-защита
       // снимается, только когда обнулился (см. SpeakGuard).
-      _speakGuard.begin();
+      speakToken = _speakGuard.begin();
+      if (showStopButton) {
+        _onSpeakingStateChanged.add(true);
+      }
       // Убираем переносы строк - TTS их не озвучивает
       // Заменяем на паузу через точку или запятую
       final cleanText = text
@@ -513,6 +575,7 @@ class SpeechService {
           .replaceAll(RegExp(r'\s+'), ' ')  // Убираем лишние пробелы
           .trim();
 
+      _lastSpokenText = cleanText;
       debugPrint('🔊 Speaking: $cleanText');
       final result = await _tts.speak(cleanText);
       debugPrint('🔊 speak result: $result');
@@ -524,8 +587,11 @@ class SpeechService {
       // v1.20.1 (VV-039): снимаем эхо-защиту, только если это была
       // ПОСЛЕДНЯЯ из параллельных озвучек — раньше флаг снимался
       // безусловно и по success, и по error.
-      if (_speakGuard.end()) {
+      if (speakToken != null && _speakGuard.end(speakToken!)) {
         debugPrint('🔊 Все озвучки завершены — эхо-защита снята');
+        _onSpeakingStateChanged.add(false);
+        // Task 268: фраза, отложенная эхо-фильтром, разбирается после TTS.
+        _flushDeferredResult();
       }
     }
   }
@@ -547,6 +613,10 @@ class SpeechService {
     // все зависшие await _tts.speak завершатся как cancelled, микрофон
     // открываем сразу, не дожидаясь их.
     _speakGuard.reset(); // 🆕 ручная остановка тоже снимает эхо-защиту
+    _onSpeakingStateChanged.add(false);
+    // Task 268: остановка снимает и отложенную фразу (иначе она зависла бы
+    // до следующей озвучки).
+    _flushDeferredResult();
   }
 
   /// Обработка результата распознавания
@@ -556,7 +626,10 @@ class SpeechService {
     // 🆕 v1.16.1: эхо-защита — всё, что пришло во время озвучки (или в
     // первые 300 мс после неё), это собственный голос TTS, не пользователь.
     if (_speakGuard.isSpeaking) {
-      debugPrint('🎤 Эхо-фильтр: игнорируем распознанное во время TTS');
+      // Task 268: финальную фразу не выбрасываем молча — откладываем до
+      // конца TTS; частичные во время озвучки не нужны.
+      if (result.finalResult) _deferResult(result.recognizedWords, 'STT');
+      debugPrint('🎤 Эхо-фильтр: распознанное во время TTS отложено/пропущено');
       return;
     }
 
@@ -570,15 +643,7 @@ class SpeechService {
 
     if (result.finalResult) {
       debugPrint('🎤 final: ${result.recognizedWords}');
-      // Проверяем на голосовые команды
-      final command = VoiceCommandParser.parse(result.recognizedWords);
-      if (command != null) {
-        _onCommand.add(command);
-        _statusText = 'Команда: ${command.type}';
-      } else {
-        _onWordsRecognized.add(result.recognizedWords);
-        _statusText = 'Распознано';
-      }
+      _dispatchRecognizedText(result.recognizedWords);
 
       _isListening = false;
       _onListeningStateChanged.add(false);
@@ -688,6 +753,7 @@ class SpeechService {
     if (!_onListeningStateChanged.isClosed) _onListeningStateChanged.close();
     if (!_onError.isClosed) _onError.close();
     if (!_onCommand.isClosed) _onCommand.close();
+    if (!_onSpeakingStateChanged.isClosed) _onSpeakingStateChanged.close();
   }
 }
 
@@ -699,19 +765,34 @@ class SpeechService {
 @visibleForTesting
 class SpeakGuard {
   int _active = 0;
+  // Task 268: поколение озвучек. reset() (ручная остановка) инвалидирует
+  // токены старых speak(), и их запоздалый finally не может снять защиту
+  // у НОВОЙ, ещё звучащей озвучки.
+  int _generation = 0;
 
   /// Число активных озвучек (для тестов/диагностики).
   int get active => _active;
 
+  /// Текущее поколение (для тестов/диагностики).
+  int get generation => _generation;
+
   /// Говорит ли сейчас хоть одна озвучка (эхо-защита поднята).
   bool get isSpeaking => _active > 0;
 
-  /// Началась озвучка (вызывается до await _tts.speak).
-  void begin() => _active++;
+  /// Началась озвучка (вызывается до await _tts.speak). Возвращает токен,
+  /// который надо передать в [end].
+  int begin() {
+    _active++;
+    return _generation;
+  }
 
   /// Озвучка завершилась или упала (finally в speak()). Возвращает true,
-  /// если это была последняя — эхо-защиту можно снять.
-  bool end() {
+  /// если это была последняя ЖИВАЯ озвучка текущего поколения.
+  bool end(int token) {
+    if (token != _generation) {
+      // Озвучка из поколения до reset(): её уже никто не ждёт.
+      return false;
+    }
     // Двойной finally (сбой плагина после завершения) не должен «открыть»
     // несуществующую озвучку: снимать было нечего — защита и не поднималась.
     if (_active > 0) {
@@ -722,7 +803,11 @@ class SpeakGuard {
   }
 
   /// Жёсткий сброс (ручная остановка TTS) — открывает микрофон сразу.
-  void reset() => _active = 0;
+  /// Новое поколение: finally старых speak() больше не влияют на счётчик.
+  void reset() {
+    _active = 0;
+    _generation++;
+  }
 }
 
 /// v1.20.1 (VV-014/VV-040/VV-041): планировщик отложенных рестартов
@@ -800,27 +885,61 @@ enum VoiceCommandType {
 /// Парсер голосовых команд
 class VoiceCommandParser {
   static final Map<VoiceCommandType, List<String>> _commands = {
-    VoiceCommandType.stop: ['стоп', 'хватит', 'остановись', 'остановить', 'прекрати', 'выключи'],
-    VoiceCommandType.repeat: ['повтори', 'ещё раз', 'повторить', 'скажи ещё'],
-    VoiceCommandType.reset: ['сброс', 'новый расчёт', 'заново', 'очистить', 'сначала', 'новый'],
-    VoiceCommandType.help: ['помощь', 'что умеешь', 'помоги', 'команды', 'инструкция'],
-    VoiceCommandType.continuous: ['hands-free', 'без рук', 'режим без рук', 'свободные руки', 'автоматический режим'],
-    VoiceCommandType.speakResult: ['скажи дозу', 'озвучь результат', 'сколько давать', 'напомни дозу', 'произнеси'],
-    VoiceCommandType.earMode: ['ухо', 'слушай', 'включи ухо', 'слушать', 'начни слушать', 'голосовой режим'],
+    // Task 268: разговорные синонимы и варианты без «ё» (STT часто теряет ё).
+    VoiceCommandType.stop: [
+      'стоп', 'хватит', 'остановись', 'остановить', 'прекрати', 'выключи',
+      'стой', 'тормози', 'погоди', 'молчи', 'тишина',
+    ],
+    VoiceCommandType.repeat: [
+      'повтори', 'ещё раз', 'еще раз', 'повторить', 'скажи ещё', 'скажи еще',
+      'ещё разок', 'еще разок', 'дубль',
+    ],
+    VoiceCommandType.reset: [
+      'сброс', 'новый расчёт', 'новый расчет', 'заново', 'очистить', 'сначала',
+      'новый', 'по новой', 'с нуля', 'обнули', 'сбрось',
+    ],
+    VoiceCommandType.help: [
+      'помощь', 'что умеешь', 'помоги', 'команды', 'инструкция', 'хелп',
+      'подсказка', 'какие команды',
+    ],
+    VoiceCommandType.continuous: [
+      'hands-free', 'hands free', 'хендс фри', 'без рук', 'режим без рук',
+      'свободные руки', 'автоматический режим',
+    ],
+    VoiceCommandType.speakResult: [
+      'скажи дозу', 'озвучь результат', 'озвучь', 'сколько давать',
+      'напомни дозу', 'произнеси', 'скажи результат', 'проговори',
+      'что получилось', 'сколько колоть',
+    ],
+    VoiceCommandType.earMode: [
+      'ухо', 'слушай', 'включи ухо', 'слушать', 'начни слушать',
+      'голосовой режим', 'уши', 'слушай меня', 'микрофон', 'включи слух',
+    ],
   };
 
   static VoiceCommand? parse(String input) {
     final lower = input.toLowerCase().trim();
-    
+
     for (final entry in _commands.entries) {
       for (final keyword in entry.value) {
-        if (lower.contains(keyword)) {
+        if (_matches(lower, keyword)) {
           return VoiceCommand(entry.key);
         }
       }
     }
-    
+
     return null;
+  }
+
+  /// Task 268: однословные ключи матчатся по границам слова, иначе
+  /// «уход» содержит «ухо» и превращается в earMode. Фразы и ключи с
+  /// дефисом остаются подстрочными («ещё разок» должно ловить «ещё раз»).
+  static bool _matches(String lower, String keyword) {
+    if (keyword.contains(' ') || keyword.contains('-')) {
+      return lower.contains(keyword);
+    }
+    return RegExp('(?:^|[^а-яёa-z])${RegExp.escape(keyword)}(?=\$|[^а-яёa-z])')
+        .hasMatch(lower);
   }
 }
 
@@ -1316,6 +1435,34 @@ class VoiceInputParser {
   }
 
   /// Парсит пол из голосового ввода
+  static const List<String> _femaleAnimalAliases = [
+    'корова','коровы','корове','корову','коровой','коровка','бурёнка','буренка','телка','тёлка','телки','тёлки','нетель',
+    'кобыла','кобылы','кобыле','кобылу','кобылка',
+    'овца','овцы','овце','овцу','овечка',
+    'коза','козы','козе','козу','козочка',
+    'свиноматка','свиноматки','свиноматке','свиноматку','свинка',
+    'сука','суки','суке','суку',
+    'кошка','кошки','кошке','кошку',
+    'курица','курицы','курице','курицу','клуша',
+    'утка','утки','утке','утку',
+    'гусыня','гусыни','гусыне','гусыню',
+    'индейка','индейки','индейке','индюшка',
+  ];
+
+  static const List<String> _maleAnimalAliases = [
+    'бык','быка','быку','быком','бычок','бычка','бычку',
+    'жеребец','жеребца','жеребцу','конь','коня','коню','конём',
+    'баран','барана','барану','барашек',
+    'козел','козёл','козла','козлу','козлик',
+    'хряк','хряка','хряку','боров','борова',
+    'кобель','кобеля','кобелю',
+    'кот','кота','коту','котик',
+    'петух','петуха','петуху',
+    'селезень','селезня',
+    'гусак','гусака',
+    'индюк','индюка',
+  ];
+
   static GenderMatch? findGender(String input) {
     final lower = input.toLowerCase();
     
@@ -1351,6 +1498,28 @@ class VoiceInputParser {
 
     // Мужские местоимения — по границам слов (см. _malePronouns)
     for (final keyword in _malePronouns) {
+      if (_containsWord(lower, keyword)) {
+        return GenderMatch(
+          gender: VoiceGender.male,
+          matchedAlias: keyword,
+        );
+      }
+    }
+    
+    // Fallback: пол из названия животного (корова/бык/кобыла/конь и т.д.)
+    // Task 269: алиасы — по границам слов, как местоимения: подстрочный
+    // матч ловил «рогатый скот» → male через «кот» (и «окот»/«котлета»).
+    // «коровка»/«котик» с суффиксами остаются словами — границ после
+    // них достаточно.
+    for (final keyword in _femaleAnimalAliases) {
+      if (_containsWord(lower, keyword)) {
+        return GenderMatch(
+          gender: VoiceGender.female,
+          matchedAlias: keyword,
+        );
+      }
+    }
+    for (final keyword in _maleAnimalAliases) {
       if (_containsWord(lower, keyword)) {
         return GenderMatch(
           gender: VoiceGender.male,
@@ -1645,6 +1814,24 @@ class VoiceInputParser {
     return null;
   }
 
+  /// Парсит количество голов/стадо
+  static int? parseHerdCount(String input) {
+    final lower = input.toLowerCase();
+    final patterns = [
+      RegExp(r'(?:стадо|группа|табун|отара|поголовье)\s*(\d+)'),
+      RegExp(r'(\d+)\s*(?:голов|головы|голова|штук|штуки|штука|животных)'),
+      RegExp(r'(?:на|для)\s*(\d+)\s*(?:голов|головы|голова|штук|штуки|штука|животных)'),
+    ];
+    for (final pattern in patterns) {
+      final m = pattern.firstMatch(lower);
+      if (m != null) {
+        final n = int.tryParse(m.group(1) ?? '');
+        if (n != null && n > 0 && n < 100000) return n;
+      }
+    }
+    return null;
+  }
+
   /// Полный парсинг голосового ввода
   static VoiceInputResult parse(String input, {List<String>? availableDrugs}) {
     final weight = parseWeight(input);
@@ -1652,6 +1839,7 @@ class VoiceInputParser {
     final animal = findAnimal(input);
     final gender = findGender(input);
     final age = findAge(input);
+    final herdCount = parseHerdCount(input);
     
     return VoiceInputResult(
       weight: weight,
@@ -1659,6 +1847,7 @@ class VoiceInputParser {
       animalMatch: animal,
       genderMatch: gender,
       ageMatch: age,
+      herdCount: herdCount,
       rawText: input,
     );
   }
@@ -1734,6 +1923,7 @@ class VoiceInputResult {
   final AnimalMatch? animalMatch;
   final GenderMatch? genderMatch;
   final AgeMatch? ageMatch;
+  final int? herdCount;
   final String rawText;
 
   const VoiceInputResult({
@@ -1742,6 +1932,7 @@ class VoiceInputResult {
     this.animalMatch,
     this.genderMatch,
     this.ageMatch,
+    this.herdCount,
     required this.rawText,
   });
 
@@ -1750,6 +1941,7 @@ class VoiceInputResult {
   bool get hasAnimal => animalMatch != null;
   bool get hasGender => genderMatch != null;
   bool get hasAge => ageMatch != null;
+  bool get hasHerdCount => herdCount != null && herdCount! > 0;
 
   /// Генерирует текст подсказки для пользователя
   String getHint() {

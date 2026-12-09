@@ -13,6 +13,7 @@
 //     "weight_kg": 12.5,
 //     "dose_per_kg": 1.0,
 //     "volume_ml": 2.5,
+//     "unit": "мл",              // мл | г | шт — Task 268
 //     "method": "внутримышечно",
 //     "frequency": "1 раз в день"
 //   }
@@ -36,6 +37,11 @@ class HistoryEntry {
   final double weightKg;
   final double dosePerKg;
   final double volumeMl;
+
+  /// Task 268: единица результата (мл/г/шт). Раньше не сохранялась, и
+  /// «0.25 шт» из карточки превращалось в истории в «0.25 мл» — при повторе
+  /// расчёта это вводило в заблуждение. У старых записей поля нет → 'мл'.
+  final String unit;
   final String method;
   final String frequency;
 
@@ -48,6 +54,7 @@ class HistoryEntry {
     required this.weightKg,
     this.dosePerKg = 0,
     required this.volumeMl,
+    this.unit = 'мл',
     this.method = '',
     this.frequency = '',
   });
@@ -62,6 +69,7 @@ class HistoryEntry {
       weightKg: (json['weight_kg'] as num?)?.toDouble() ?? 0,
       dosePerKg: (json['dose_per_kg'] as num?)?.toDouble() ?? 0,
       volumeMl: (json['volume_ml'] as num?)?.toDouble() ?? 0,
+      unit: json['unit'] as String? ?? 'мл',
       method: json['method'] as String? ?? '',
       frequency: json['frequency'] as String? ?? '',
     );
@@ -76,6 +84,7 @@ class HistoryEntry {
         'weight_kg': weightKg,
         'dose_per_kg': dosePerKg,
         'volume_ml': volumeMl,
+        'unit': unit,
         'method': method,
         'frequency': frequency,
       };
@@ -93,10 +102,10 @@ class HistoryEntry {
   /// Человекочитаемый результат.
   String get formattedResult {
     if (volumeMl > 0) {
-      final ml = volumeMl >= 10
+      final value = volumeMl >= 10
           ? volumeMl.toStringAsFixed(1)
           : volumeMl.toStringAsFixed(2);
-      return '$ml мл';
+      return '$value ${unit.isEmpty ? 'мл' : unit}';
     }
     if (dosePerKg > 0) {
       return '$dosePerKg мг/кг';
@@ -213,6 +222,7 @@ class HistoryService extends ChangeNotifier {
     required double weightKg,
     double dosePerKg = 0,
     required double volumeMl,
+    String unit = 'мл',
     String method = '',
     String frequency = '',
   }) async {
@@ -225,6 +235,7 @@ class HistoryService extends ChangeNotifier {
       weightKg: weightKg,
       dosePerKg: dosePerKg,
       volumeMl: volumeMl,
+      unit: unit,
       method: method,
       frequency: frequency,
     );
