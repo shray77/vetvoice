@@ -66,7 +66,11 @@ void main() {
         final r = p.result;
 
         final poisoned = drug.dosePerKg * 10 / drug.concentrationMe;
-        expect(r.volume, isNot(closeTo(poisoned, poisoned * 0.05 + 0.0001)),
+        // Только относительный допуск: у #587 «отравленное» значение ~2e-5,
+        // абсолютный пол 1e-4 ошибочно принимал честный 0 за совпадение.
+        expect(
+            r.volume,
+            isNot(moreOrLessEquals(poisoned, epsilon: poisoned * 0.05)),
             reason: '#$id: $poisoned мл — это мг-доза, поделённая на МЕ '
                 '(старый баг); сейчас ${r.volume}');
         expect(r.volume, lessThan(100),
