@@ -512,13 +512,15 @@ class AppTheme {
         ),
         prefixIconColor: _textSecondaryLight,
         suffixIconColor: _textSecondaryLight,
+        // Task 271: поле сливалось с фоном (fill ≈ background, рамки не было).
+        // Видимый контур 1px borderStrong (≥3:1) для неактивного состояния.
         border: const OutlineInputBorder(
           borderRadius: const BorderRadius.all(const Radius.circular(radiusSmall)),
-          borderSide: BorderSide.none,
+          borderSide: const BorderSide(color: DsLight.borderStrong, width: 1),
         ),
         enabledBorder: const OutlineInputBorder(
           borderRadius: const BorderRadius.all(const Radius.circular(radiusSmall)),
-          borderSide: BorderSide.none,
+          borderSide: const BorderSide(color: DsLight.borderStrong, width: 1),
         ),
         focusedBorder: const OutlineInputBorder(
           borderRadius: const BorderRadius.all(const Radius.circular(radiusSmall)),
@@ -825,13 +827,15 @@ class AppTheme {
         ),
         prefixIconColor: darkTextSecondary,
         suffixIconColor: darkTextSecondary,
+        // Task 271: тот же видимый контур в тёмной теме (borderStrong ≥3:1
+        // на darkFieldFill).
         border: OutlineInputBorder(
           borderRadius: BorderRadius.all(Radius.circular(radiusSmall)),
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(color: DsDark.borderStrong, width: 1),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.all(Radius.circular(radiusSmall)),
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(color: DsDark.borderStrong, width: 1),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.all(Radius.circular(radiusSmall)),
