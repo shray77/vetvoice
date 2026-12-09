@@ -34,8 +34,8 @@ void main() {
   CalcDrug byName(String name) => db.drugs.firstWhere((d) => d.name == name);
 
   group('S-1: реальная база парсится ЦЕЛИКОМ', () {
-    test('4047/4047 записей — потери 0', () {
-      expect(db.drugs.length, 4047,
+    test('4064/4064 записей — потери 0', () {
+      expect(db.drugs.length, 4064,
           reason: 'Каждая запись drugs_calc.json обязана доходить до '
               'калькулятора. Потеря записи = «тихая ерунда» (класс Task 178): '
               'приложение не падает, препарат просто отсутствует. Аудит '

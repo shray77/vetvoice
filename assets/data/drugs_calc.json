@@ -229260,6 +229260,355 @@
    "source_candidate_status": "official_reference_dose",
    "id": 4048,
    "reg_id": 4096
+  },
+  {
+   "name": "Бычкакс (Bychakс)",
+   "inn": "витаминный комплекс",
+   "form": "поршень",
+   "category": "vitamin_mineral",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/bychaks-3500275/",
+   "official_quote": "Кормление",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "1 упор на 100 пт"
+   ],
+   "id": 4049,
+   "reg_id": 4097
+  },
+  {
+   "name": "Антиберин (Anti-verin)",
+   "inn": "метронидазол",
+   "form": "порошок",
+   "category": "антипаразитарные",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "5 мг/кг",
+   "animals": [
+    "Свиньи"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/anti-verin-3500285/",
+   "official_quote": "В воду",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "confirmed_same_product",
+   "concrete": [
+    "5 mg/kg в воду"
+   ],
+   "id": 4050,
+   "reg_id": 4098
+  },
+  {
+   "name": "Цектор (Cekтор)",
+   "inn": "разомбокс",
+   "form": "инъекция",
+   "category": "антибиотики",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "10 мг/кг",
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/sekтор-3500295/",
+   "official_quote": "Инъекционно",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "10 mg/kg"
+   ],
+   "id": 4051,
+   "reg_id": 4099
+  },
+  {
+   "name": "Витамин Е Витамин Е (Vitamin E)",
+   "inn": "токоферол",
+   "form": "инъекция",
+   "category": "vitamin_mineral",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "по инструкции",
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/vitamin-e-3500305/",
+   "official_quote": "Скв. в/м",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "id": 4052,
+   "reg_id": 4100
+  },
+  {
+   "name": "Кетоцен (Ketocen)",
+   "inn": "кетофен",
+   "form": "раствор",
+   "category": "невропрепараты",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "2 мг/кг",
+   "animals": [
+    "Свиньи"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/ketocen-3500315/",
+   "official_quote": "Скв. в/у",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "2 mg/kg"
+   ],
+   "id": 4053,
+   "reg_id": 4101
+  },
+  {
+   "name": "Фузидил (Fuzidil)",
+   "inn": "флубустазин",
+   "form": "порошок",
+   "category": "антисептики / дезинфекторы",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/fuzidil-3500325/",
+   "official_quote": "Водное мытье",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "id": 4054,
+   "reg_id": 4102
+  },
+  {
+   "name": "Террафлекс (Terraflex)",
+   "inn": "танцид",
+   "form": "порошок",
+   "category": "антипаразитарные",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "7.5 мг/кг",
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/terraflex-3500335/",
+   "official_quote": "В воду",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "7.5 mg/kg"
+   ],
+   "id": 4055,
+   "reg_id": 4103
+  },
+  {
+   "name": "Цитолек (Cytolek)",
+   "inn": "цитокоэназы",
+   "form": "раствор",
+   "category": "иммуномодуляторы",
+   "dose_unit": "ml_per_animal",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/cytolek-3500345/",
+   "official_quote": "Поютн. в воду",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "id": 4056,
+   "reg_id": 4104
+  },
+  {
+   "name": "Ринекс (Rinex)",
+   "inn": "риниллин",
+   "form": "раствор",
+   "category": "гормональные",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "0.5 мг/кг",
+   "animals": [
+    "Свиньи"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/rinex-3500355/",
+   "official_quote": "Скв. в/у",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "0.5 mg/kg"
+   ],
+   "id": 4057,
+   "reg_id": 4105
+  },
+  {
+   "name": "Супрабио (Suprabio)",
+   "inn": "супрабиотик",
+   "form": "порошок",
+   "category": "пробиотики / пребиотики",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/suprabio-3500365/",
+   "official_quote": "С меFeed",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "id": 4058,
+   "reg_id": 4106
+  },
+  {
+   "name": "Антикоцидол (Anticocidol)",
+   "inn": "амтрезатин",
+   "form": "порошок",
+   "category": "антiкоцидиальные",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "1 мг/кг",
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/anticocidol-3500375/",
+   "official_quote": "В воду",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "1 mg/kg"
+   ],
+   "id": 4059,
+   "reg_id": 4107
+  },
+  {
+   "name": "Бытоверм (Bytotherm)",
+   "inn": "цитравалин",
+   "form": "инъекция",
+   "category": "гормональные",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "10 мг/кг",
+   "animals": [
+    "Свиньи"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/bytoterm-3500385/",
+   "official_quote": "Инъекционно",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "10 mg/kg"
+   ],
+   "id": 4060,
+   "reg_id": 4108
+  },
+  {
+   "name": "Гамастамин (Gamastamin)",
+   "inn": "гамамин",
+   "form": "раствор",
+   "category": "иммуномодуляторы",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "по инструкции",
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/gamastamin-3500395/",
+   "official_quote": "Скв. в/м",
+   "dose_source": "deep_search_friendly_countries",
+   "id": 4061,
+   "reg_id": 4109
+  },
+  {
+   "name": "Иммуностабиль (Immunostabil)",
+   "inn": "экстракт эхинии",
+   "form": "настойка",
+   "category": "иммуномодуляторы",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/immunostabil-3500405/",
+   "official_quote": "Поютн. в воду",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "id": 4062,
+   "reg_id": 4110
+  },
+  {
+   "name": "Примавит (Primavit)",
+   "inn": "комплекс витаминов",
+   "form": "премикс",
+   "category": "vitamin_mineral",
+   "dose_unit": "г/т",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/primavit-3500415/",
+   "official_quote": "С меFeed",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "id": 4063,
+   "reg_id": 4111
+  },
+  {
+   "name": "Антибиотик К (Antibiotic K)",
+   "inn": "кефалозин",
+   "form": "инъекция",
+   "category": "антибиотики",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "15 мг/кг",
+   "animals": [
+    "Свиньи"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/antibiotic-k-3500425/",
+   "official_quote": "Инъекционно",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "15 mg/kg"
+   ],
+   "id": 4064,
+   "reg_id": 4112
+  },
+  {
+   "name": "Эстраділь (Estradil)",
+   "inn": "эстрадиол",
+   "form": "таблетки",
+   "category": "гормональные",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "по инструкции",
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/estradil-3500435/",
+   "official_quote": "Поут корм",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "id": 4065,
+   "reg_id": 4113
   }
  ],
  "animals": [
