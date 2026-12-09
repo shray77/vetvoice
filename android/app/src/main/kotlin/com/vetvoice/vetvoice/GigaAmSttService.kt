@@ -83,7 +83,10 @@ class GigaAmSttService(private val context: Context) {
         // Запись/эндпоинтинг
         private const val CHUNK_MS = 100L
         private const val MAX_RECORD_MS = 15000L
-        private const val SILENCE_STOP_MS = 1300L
+        // Task 271: 1300 мс рвали диктовку на естественной паузе между
+        // словами («...300 кг» → «на 3000 голов» терялось). 2000 мс дольше
+        // ждёт тишину, но фраза доходит целиком.
+        private const val SILENCE_STOP_MS = 2000L
         private const val MIN_SPEECH_MS = 350L
         // Task 268: порог речи адаптивный к шумовой базе микрофона.
         // Фиксированные 550 резали тихий микрофон (речь не засчитывалась,
@@ -592,8 +595,12 @@ class GigaAmSttService(private val context: Context) {
         lenInput.close()
 
         // --- жадный CTC-декод ---
+        // blank имеет индекс NUM_LABELS (33), а не CHANNELS_ACC (34):
+        // prev=-1 «кадра ещё не было», и в labels берём только реальные метки.
+        // Раньше prev стартовал с 34, первый blank-кадр проходил оба гварда
+        // и падал на labels[33] при длине 33 (index 33 out of bounds).
         val sb = StringBuilder()
-        var prev = CHANNELS_ACC // blank
+        var prev = -1
         val limit = minOf(tPrime, encodedLen)
         for (t in 0 until limit) {
             val base = t * vocab
@@ -606,7 +613,7 @@ class GigaAmSttService(private val context: Context) {
                     best = c
                 }
             }
-            if (best != prev && best != CHANNELS_ACC) {
+            if (best != prev && best < labels.size) {
                 sb.append(labels[best])
             }
             prev = best

@@ -59,12 +59,39 @@ class SpeechService {
   String? _deferredResultText;
   String _lastSpokenText = '';
 
+  // Task 271: сторож офлайн-записи. Нативный сбой (например, исключение
+  // в CTC-декоде) мог оставить состояние RECORDING навсегда — UI висел
+  // в «Слушаю...» без ошибки. Если за 35 с не пришло ни результата, ни
+  // состояния READY/ERROR, честно сбрасываем и сообщаем об ошибке.
+  Timer? _offlineWatchdog;
+
+  void _armOfflineWatchdog() {
+    _offlineWatchdog?.cancel();
+    _offlineWatchdog = Timer(const Duration(seconds: 35), () {
+      if (_disposed || !_offlineTranscribing) return;
+      debugPrint('⚠️ [GigaAM] watchdog: нет ответа за 35 с — сбрасываю состояние');
+      _offlineTranscribing = false;
+      _statusText = 'Офлайн-распознавание не ответило';
+      _onListeningStateChanged.add(false);
+      _onError.add('GigaAM не ответил за 35 секунд — попробуйте ещё раз');
+      _gigaAm.stopTranscribe();
+    });
+  }
+
+  void _cancelOfflineWatchdog() {
+    _offlineWatchdog?.cancel();
+    _offlineWatchdog = null;
+  }
+
   // Ключи отложенных рестартов (VV-014): у каждого источника свой слот,
   // повторный schedule с тем же ключом заменяет предыдущий таймер.
   // Task 268: длительность STT-сессии. pauseFor закрывает её по тишине
   // раньше, listenFor - только страховка от зависания.
   static const Duration _kListenFor = Duration(seconds: 15);
-  static const Duration _kPauseFor = Duration(seconds: 3);
+  // Task 271: 3 с обрывали фразу на естественной паузе («телка молодая
+  // амоксицилин 300кг...» → слышно только «телка 300»). 4 с — компромисс:
+  // длинная пауза ещё делит фразу, но задумчивость врача её не режет.
+  static const Duration _kPauseFor = Duration(seconds: 4);
 
   static const String _kRestartAfterTts = 'afterTts';
   static const String _kRestartAfterResult = 'afterResult';
@@ -356,6 +383,7 @@ class SpeechService {
     // микрофона, и отложенный рестарт/результат мог запросить запись,
     // пока нативный AudioRecord ещё активен.
     if (_offlineTranscribing) {
+      _cancelOfflineWatchdog();
       await _gigaAm.stopTranscribe();
       _offlineTranscribing = false;
       _statusText = 'Готово';
@@ -385,6 +413,7 @@ class SpeechService {
           _statusText = 'Распознаю...';
           break;
         case GigaAmService.stateReady:
+          _cancelOfflineWatchdog();
           // Запись завершилась — снимаем флаг «слушаю»
           if (_offlineTranscribing) {
             _offlineTranscribing = false;
@@ -392,6 +421,7 @@ class SpeechService {
           }
           break;
         case GigaAmService.stateError:
+          _cancelOfflineWatchdog();
           // Урок v1.16.5: при любом сбое деградируем до видимого статуса,
           // не оставляя UI в вечном «слушаю»
           if (_offlineTranscribing) {
@@ -403,6 +433,7 @@ class SpeechService {
       }
     });
     _gigaAmErrorSub ??= _gigaAm.onError.listen((msg) {
+      _cancelOfflineWatchdog();
       if (_offlineTranscribing) {
         _offlineTranscribing = false;
         _statusText = 'Ошибка офлайн-распознавания';
@@ -426,6 +457,7 @@ class SpeechService {
     _statusText = 'Слушаю... (офлайн)';
     _onListeningStateChanged.add(true);
     debugPrint('🎤 [GigaAM] Starting offline transcription');
+    _armOfflineWatchdog();
     await _gigaAm.startTranscribe();
   }
 
@@ -433,6 +465,7 @@ class SpeechService {
   /// (финальный результат): эхо-фильтр → команды → текст дозировки.
   void _handleOfflineResult(String text) {
     if (_disposed) return; // v1.20.1 (VV-014): после dispose стримы закрыты
+    _cancelOfflineWatchdog(); // Task 271: ответ пришёл
 
     // Эхо-защита v1.16.1 (та же, что у системного STT). Task 268: не
     // выбрасываем молча, а откладываем до конца TTS (см. _flushDeferredResult).
@@ -555,6 +588,7 @@ class SpeechService {
       // и распознавался как эхо. Останавливаем запись ДО озвучки.
       if (_offlineTranscribing || _gigaAm.isActive) {
         final wasTranscribing = _offlineTranscribing;
+        _cancelOfflineWatchdog();
         _offlineTranscribing = false;
         await _gigaAm.stopTranscribe();
         if (wasTranscribing) {
@@ -736,6 +770,7 @@ class SpeechService {
     // раньше Future.delayed переживал dispose и писал в закрытый
     // контроллер («Bad state: Cannot add new events after calling close»).
     _restarts.dispose();
+    _cancelOfflineWatchdog(); // Task 271
     _stt.cancel();
     // v1.26.0 (Task 260): раньше _tts.stop() был fire-and-forget без catch —
     // MissingPluginException прилетал в СЛЕДУЮЩИЙ golden-тест (07_diseases

@@ -190,6 +190,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     // когда экран уже разобран (async-gap) — setState только живому State.
     if (!mounted) return;
     debugPrint('🎯 Wake word detected!');
+    // Клавиатура не должна перекрывать диалог и распознавание.
+    _dismissKeyboard();
     
     // КРИТИЧЕСКИ ВАЖНО: сначала останавливаем Vosk чтобы освободить микрофон!
     // Без этого STT (speech_to_text) не сможет получить доступ к аудио
@@ -416,37 +418,50 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   /// Голосом распознано несколько препаратов — даём выбрать тапом,
   /// а не тупиковую подсказку «уточните название».
+  ///
+  /// Task 271: одинаковые названия (десятки форм одного МНН) группируются
+  /// в раскрывающуюся секцию — иначе «энрофлоксацин» даёт 65 плоских строк.
   Future<void> _pickVoiceCandidate(List<CalcDrug> candidates) async {
+    final groups = <String, List<CalcDrug>>{};
+    for (final drug in candidates) {
+      groups.putIfAbsent(drug.name, () => []).add(drug);
+    }
+
     final chosen = await showModalBottomSheet<CalcDrug>(
       context: context,
       showDragHandle: true,
+      isScrollControlled: true,
       builder: (ctx) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: Text('Какой препарат?',
-                  style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: AppTheme.textPrimary)),
-            ),
-            ...candidates.map((d) {
-              final subtitle = [d.form, d.inn]
-                  .where((s) => s.isNotEmpty)
-                  .join(' · ');
-              return ListTile(
-                title: Text(d.name,
-                    maxLines: 1, overflow: TextOverflow.ellipsis),
-                subtitle: subtitle.isEmpty
-                    ? null
-                    : Text(subtitle,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(ctx).size.height * 0.6,
+          ),
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                child: Text(
+                    'Какой препарат? (${candidates.length} вариантов)',
+                    style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: AppTheme.textPrimary)),
+              ),
+              for (final entry in groups.entries)
+                if (entry.value.length == 1)
+                  _candidateTile(ctx, entry.value.first)
+                else
+                  ExpansionTile(
+                    title: Text(entry.key,
                         maxLines: 1, overflow: TextOverflow.ellipsis),
-                onTap: () => Navigator.of(ctx).pop(d),
-              );
-            }),
-          ],
+                    subtitle: Text('${entry.value.length} форм'),
+                    children: [
+                      for (final drug in entry.value) _candidateTile(ctx, drug, dense: true),
+                    ],
+                  ),
+            ],
+          ),
         ),
       ),
     );
@@ -458,6 +473,28 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ? 'Препарат: ${chosen.name}'
           : '$_voiceHint, препарат: ${chosen.name}';
     });
+  }
+
+  Widget _candidateTile(BuildContext ctx, CalcDrug drug, {bool dense = false}) {
+    final subtitle = [drug.form, drug.inn]
+        .where((s) => s.isNotEmpty)
+        .join(' · ');
+    final details = [
+      if (drug.concentration > 0)
+        '${drug.concentration.toStringAsFixed(drug.concentration >= 10 ? 0 : 2)} '
+            '${drug.concentrationUnit}',
+      if (drug.doseUnit.isNotEmpty) drug.doseUnit,
+    ].join(' · ');
+    return ListTile(
+      dense: dense,
+      title: Text(drug.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Text(
+        [subtitle, details].where((s) => s.isNotEmpty).join(' · '),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+      onTap: () => Navigator.of(ctx).pop(drug),
+    );
   }
 
   void _handleVoiceInput(String text) {
@@ -550,7 +587,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
     // Обрабатываем препарат
     if (result.hasDrug && result.drugMatch != null) {
-      final candidates = _vetProvider.findDrugCandidates(result.drugMatch!.inn, limit: 8);
+      final candidates = _vetProvider.findDrugCandidates(result.drugMatch!.inn, limit: 20);
       if (candidates.length == 1) {
         _vetProvider.selectDrug(candidates.first);
         somethingChanged = true;
@@ -662,6 +699,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   void _onMicTap() {
     if (_isTransitioning) return;
+    // Клавиатура не должна висеть поверх распознавания.
+    _dismissKeyboard();
     if (_isListening) {
       _speechService.stopListening();
       // Если wake word был активен — перезапускаем его после остановки STT
@@ -871,6 +910,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       behavior: HitTestBehavior.opaque,
       child: SingleChildScrollView(
         controller: _scrollController,
+        // Свайп по контенту (в т.ч. на экране расчёта) убирает клавиатуру.
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: const EdgeInsets.all(AppTheme.paddingMedium),
         child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
