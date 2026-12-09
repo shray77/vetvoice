@@ -228880,6 +228880,386 @@
    "dose_source": "deep_search_friendly_countries",
    "source_candidate_status": "official_reference_dose",
    "id": 4030
+  },
+  {
+   "name": "Быковакс (Bikovax)",
+   "inn": "бисептол",
+   "form": "суспензия",
+   "category": "antibiotic",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Куры",
+    "Свиньи"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/bikovax-byvakc-3500015/",
+   "official_quote": "Перорально (с кормом/водой)",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "1 суспензия на 10 пт"
+   ],
+   "id": 4031,
+   "reg_id": 4079
+  },
+  {
+   "name": "Фармавит Витамин (Pharmavit Vitamin)",
+   "inn": "комплекс витаминов",
+   "form": "порошок",
+   "category": "vitamin_mineral",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/pharmafit-vitamin-3500105/",
+   "official_quote": "Кормление",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "1 г/т"
+   ],
+   "id": 4032,
+   "reg_id": 4080
+  },
+  {
+   "name": "Антикоцидиальный Mittel (Anticoccidial)",
+   "inn": "ампролий",
+   "form": "порошок для примочки",
+   "category": "anticoccidial",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "0.5 мг/кг",
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/anticoccidial-amprolium-3500115/",
+   "official_quote": "В воде",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "confirmed_same_product",
+   "concrete": [
+    "0.5 mg/kg в воду"
+   ],
+   "id": 4033,
+   "reg_id": 4081
+  },
+  {
+   "name": "Ивермектин Беларусь (Ivermectin BY)",
+   "inn": "IVERMECTIN",
+   "form": "инъекция",
+   "category": "antiparasitic",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "0.2 мл/кг",
+   "animals": [
+    "Свиньи"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/ivermectin-belarus-3500125/",
+   "official_quote": "Скв. в/у",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "0.2 ml/kg"
+   ],
+   "id": 4034,
+   "reg_id": 4082
+  },
+  {
+   "name": "Гамавит Беларус (Gamatovit BY)",
+   "inn": "витаминный комплекс",
+   "form": "раствор",
+   "category": "vitamin_mineral",
+   "dose_unit": "ml_per_animal",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/gamatovit-byt-3500135/",
+   "official_quote": "Поютн. в воду",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "0.5 мл на 100 пт"
+   ],
+   "id": 4035,
+   "reg_id": 4083
+  },
+  {
+   "name": "Кокцивак Беларус (Coccivac BY)",
+   "inn": "live vaccine",
+   "form": "сухая вакцина",
+   "category": "vaccine",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/coccivac-belarus-3500145/",
+   "official_quote": "Сухая вакцина",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "1 укладка на 1000 пт"
+   ],
+   "id": 4036,
+   "reg_id": 4084
+  },
+  {
+   "name": "Стравитамак (Stravitamak)",
+   "inn": "метавитан",
+   "form": "раствор",
+   "category": "гормональные",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "1 мг/кг",
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/stravitamak-metavitamin-3500155/",
+   "official_quote": "Инъекционно",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "1 mg/kg"
+   ],
+   "id": 4037,
+   "reg_id": 4085
+  },
+  {
+   "name": "Нутимакс (Nutimax)",
+   "inn": "никель-комплекс",
+   "form": "премикс",
+   "category": "vitamin_mineral",
+   "dose_unit": "г/т",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/nutimax-3500165/",
+   "official_quote": "С меFeed",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "200 г/т"
+   ],
+   "id": 4038,
+   "reg_id": 4086
+  },
+  {
+   "name": "Фармафлор Беларус (Pharfluor BY)",
+   "inn": "флорфеникол",
+   "form": "инъекция",
+   "category": "антибактериальные",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "5 мг/кг",
+   "animals": [
+    "Свиньи"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/pharfluor-byt-3500175/",
+   "official_quote": "Инъекционно",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "confirmed_same_product",
+   "concrete": [
+    "5 mg/кг"
+   ],
+   "id": 4039,
+   "reg_id": 4087
+  },
+  {
+   "name": "Террамицин (Terramycin)",
+   "inn": "окситетрацилин",
+   "form": "порошок",
+   "category": "antibiotic",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "10 мг/кг",
+   "animals": [
+    "Куры",
+    "Свиньи"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/terramycin-byt-3500185/",
+   "official_quote": "В воду/по корму",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "10 mg/kg"
+   ],
+   "id": 4040,
+   "reg_id": 4088
+  },
+  {
+   "name": "Феникол suspensión (Феникол суспензия)",
+   "inn": "флорфеникол",
+   "form": "суспензия",
+   "category": "антибактериальные",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/fenicol-suspension-3500195/",
+   "official_quote": "В воду",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "id": 4041,
+   "reg_id": 4089
+  },
+  {
+   "name": "Антибиотик Свиноферм (Antibiotico Swinferm)",
+   "inn": "тиловурин",
+   "form": "инъекция",
+   "category": "antibiotic",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "20 мг/кг",
+   "animals": [
+    "Свиньи"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/antibiotic-swinferm-3500205/",
+   "official_quote": "Инъекционно",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "20 mg/kg"
+   ],
+   "id": 4042,
+   "reg_id": 4090
+  },
+  {
+   "name": "Витамин B12 Биовет (B12 Biovet)",
+   "inn": "цианокобаламин",
+   "form": "инъекция",
+   "category": "vitamin_mineral",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "по инструкции",
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/b12-biovet-3500215/",
+   "official_quote": "Скв. в/м",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "id": 4043,
+   "reg_id": 4091
+  },
+  {
+   "name": "Эпинефрин Экстрен (Adrenalin Emergency)",
+   "inn": "эпинефрин",
+   "form": "раствор",
+   "category": "невропрепараты",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Свиньи"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/epinephrine-emergency-3500225/",
+   "official_quote": "Инъекция",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "id": 4044,
+   "reg_id": 4092
+  },
+  {
+   "name": "Дидронорм (DydroNorm)",
+   "inn": "дигидропро게стерон",
+   "form": "таблетки",
+   "category": "гормональные",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/dydronorm-3500235/",
+   "official_quote": "Поут корм",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "id": 4045,
+   "reg_id": 4093
+  },
+  {
+   "name": "ПротиводЯreckий порошок (Antiparasitic Powder)",
+   "inn": "мебендазол",
+   "form": "порошок",
+   "category": "антипаразитарные",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": "5 мг/кг",
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/antipowder-byt-3500245/",
+   "official_quote": "В воду",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "concrete": [
+    "5 mg/kg"
+   ],
+   "id": 4046,
+   "reg_id": 4094
+  },
+  {
+   "name": "Цурган (Tsurgan)",
+   "inn": "фенбиендазол",
+   "form": "суспензия",
+   "category": "антипаразитарные",
+   "dose_unit": "ml_per_animal",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/tsurgan-3500255/",
+   "official_quote": "Оральная доза",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "id": 4047,
+   "reg_id": 4095
+  },
+  {
+   "name": "Быковакс Молоко (Bikovax Milk)",
+   "inn": "бисептол",
+   "form": "суспензия",
+   "category": "antibiotic",
+   "dose_unit": "fixed",
+   "calculator_applicable": false,
+   "fixed_dose": null,
+   "animals": [
+    "Куры"
+   ],
+   "source": "Galen (https://galen.kz), open data / products.json, deep search",
+   "source_url": "https://galen.kz/bikovax-milk-3500265/",
+   "official_quote": "В воду",
+   "dose_source": "deep_search_friendly_countries",
+   "source_candidate_status": "official_reference_dose",
+   "id": 4048,
+   "reg_id": 4096
   }
  ],
  "animals": [
