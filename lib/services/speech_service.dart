@@ -1507,8 +1507,12 @@ class VoiceInputParser {
     }
     
     // Fallback: пол из названия животного (корова/бык/кобыла/конь и т.д.)
+    // Task 269: алиасы — по границам слов, как местоимения: подстрочный
+    // матч ловил «рогатый скот» → male через «кот» (и «окот»/«котлета»).
+    // «коровка»/«котик» с суффиксами остаются словами — границ после
+    // них достаточно.
     for (final keyword in _femaleAnimalAliases) {
-      if (lower.contains(keyword)) {
+      if (_containsWord(lower, keyword)) {
         return GenderMatch(
           gender: VoiceGender.female,
           matchedAlias: keyword,
@@ -1516,7 +1520,7 @@ class VoiceInputParser {
       }
     }
     for (final keyword in _maleAnimalAliases) {
-      if (lower.contains(keyword)) {
+      if (_containsWord(lower, keyword)) {
         return GenderMatch(
           gender: VoiceGender.male,
           matchedAlias: keyword,

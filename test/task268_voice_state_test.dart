@@ -54,6 +54,19 @@ void main() {
       expect(VoiceInputParser.findGender('жеребец')?.gender, VoiceGender.male);
     });
 
+    test('Task 269: алиасы пола — по границам слов, не подстрокой', () {
+      // «рогатый скот» — про КРС, а не «кот»: подстрочный матч
+      // ловил «кот» внутри «скот» и ставил мужской пол.
+      expect(VoiceInputParser.findGender('рогатый скот'), isNull);
+      expect(VoiceInputParser.findGender('котлета'), isNull);
+      // Но настоящие слова работают — в т.ч. с падежами.
+      expect(VoiceInputParser.findGender('кот том')?.gender, VoiceGender.male);
+      expect(
+          VoiceInputParser.findGender('прививка кота')?.gender, VoiceGender.male);
+      expect(
+          VoiceInputParser.findGender('дойная корова')?.gender, VoiceGender.female);
+    });
+
     test('поголовье из фразы', () {
       expect(VoiceInputParser.parseHerdCount('стадо 50'), 50);
       expect(VoiceInputParser.parseHerdCount('3 головы'), 3);
