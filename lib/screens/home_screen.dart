@@ -521,15 +521,23 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
     // Обрабатываем стадо/количество голов
     if (result.hasHerdCount && result.herdCount != null) {
-      if (_vetProvider.herdCount != result.herdCount) {
-        _vetProvider.setHerdCount(result.herdCount!);
-        somethingChanged = true;
-        setState(() {
-          _voiceHint = _voiceHint.isEmpty
-              ? 'Стадо: ${result.herdCount} гол.'
-              : '$_voiceHint, стадо: ${result.herdCount} гол.';
-        });
+      // Сначала запоминаем число (режим выключен — пересчёта нет), затем
+      // включаем режим: один пересчёт уже с новым поголовьем.
+      _vetProvider.setHerdCount(result.herdCount!);
+      // Task 270: голосовая команда «стадо 50» должна и ВКЛЮЧАТЬ режим.
+      // Раньше счётчик сохранялся, но herdMode оставался выключенным, и
+      // результат не менялся до ручного тумблера («первый запрос в молоко,
+      // второй уже считает»).
+      if (!_vetProvider.herdMode) {
+        _vetProvider.setHerdMode(true);
       }
+      _herdCountController.text = _vetProvider.herdCount.toString();
+      somethingChanged = true;
+      setState(() {
+        _voiceHint = _voiceHint.isEmpty
+            ? 'Стадо: ${result.herdCount} гол.'
+            : '$_voiceHint, стадо: ${result.herdCount} гол.';
+      });
     }
 
     // Обрабатываем вес
@@ -744,7 +752,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   void _resetForm() {
     _weightController.clear();
+    // Сброс формы выключает режим стада, иначе тумблер остаётся включённым
+    // с поголовьем 1 и путает следующий расчёт.
+    _vetProvider.setHerdMode(false);
     _vetProvider.setHerdCount(1);
+    _herdCountController.clear();
     _vetProvider.reset();
     _weightValidation = null;
     _voiceStatusText = '';

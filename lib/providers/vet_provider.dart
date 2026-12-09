@@ -840,6 +840,9 @@ class VetProvider {
       registryDrug: drug,
       note: drug.indications,
       contraindications: contraText.isNotEmpty ? [contraText] : [],
+      // Task 270: реестровый путь не заполнял поголовье — после любого
+      // пересчёта строка «На стадо» исчезала даже при включённом режиме.
+      herdCount: _herdMode ? _herdCount : 1,
     );
 
     if (_dosageDatabase == null) {
@@ -996,6 +999,7 @@ class VetProvider {
         contraindications: warnings,
         warning: animalDosage.notes,
         interactions: interactions,
+        herdCount: _herdMode ? _herdCount : 1,
       );
     }
 
@@ -1018,6 +1022,7 @@ class VetProvider {
       registryDrug: drug,
       note: 'Дозировка: ${animalDosage.formattedDose}\n$meHint${animalDosage.notes}\n\n${drug.indications}',
       contraindications: contraText.isNotEmpty ? [contraText] : [],
+      herdCount: _herdMode ? _herdCount : 1,
     );
   }
 
