@@ -64,7 +64,7 @@ void main() {
 
   group('HistoryEntry: единица результата', () {
     test('«шт» переживает сериализацию и показывается честно', () {
-      final entry = HistoryEntry(
+      const entry = HistoryEntry(
         timestamp: 0,
         drugId: 9,
         drugName: 'Фунгин',
