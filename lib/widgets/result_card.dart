@@ -697,6 +697,9 @@ class _ResultCardState extends State<ResultCard> {
                         weightKg: widget.weightKg ?? 0,
                         dosePerKg: widget.result.dosePerKg,
                         volumeMl: widget.result.volume,
+                        // Task 268: «шт»/«г» сохраняются своей единицей,
+                        // иначе история показывала «0.25 мл» вместо «0.25 шт».
+                        unit: widget.result.unit,
                         method: widget.result.selectedMethodName.isNotEmpty
                             ? widget.result.selectedMethodName
                             : widget.result.method,

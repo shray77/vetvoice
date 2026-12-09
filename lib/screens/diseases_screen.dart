@@ -295,7 +295,9 @@ class _DiseasesScreenState extends State<DiseasesScreen> {
           // Протокол лечения
           if (hasProtocol) ...[
             const SizedBox(height: 12),
-            _buildProtocolSection(protocol),
+            // hasProtocol - отдельный bool: Dart не делает promotion через
+            // него, поэтому ! нужен (убранный в codex-ветке не компилируется).
+            _buildProtocolSection(protocol!),
           ] else ...[
             const SizedBox(height: 4),
             Text(

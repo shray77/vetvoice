@@ -414,6 +414,52 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     }
   }
 
+  /// Голосом распознано несколько препаратов — даём выбрать тапом,
+  /// а не тупиковую подсказку «уточните название».
+  Future<void> _pickVoiceCandidate(List<CalcDrug> candidates) async {
+    final chosen = await showModalBottomSheet<CalcDrug>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: Text('Какой препарат?',
+                  style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: AppTheme.textPrimary)),
+            ),
+            ...candidates.map((d) {
+              final subtitle = [d.form, d.inn]
+                  .where((s) => s.isNotEmpty)
+                  .join(' · ');
+              return ListTile(
+                title: Text(d.name,
+                    maxLines: 1, overflow: TextOverflow.ellipsis),
+                subtitle: subtitle.isEmpty
+                    ? null
+                    : Text(subtitle,
+                        maxLines: 1, overflow: TextOverflow.ellipsis),
+                onTap: () => Navigator.of(ctx).pop(d),
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || chosen == null) return;
+    _vetProvider.selectDrug(chosen);
+    setState(() {
+      _voiceStatusText = 'Выбран ${chosen.name}';
+      _voiceHint = _voiceHint.isEmpty
+          ? 'Препарат: ${chosen.name}'
+          : '$_voiceHint, препарат: ${chosen.name}';
+    });
+  }
+
   void _handleVoiceInput(String text) {
     if (!mounted) return; // Task 264, ревью п.17: async-gap события стрима
     setState(() {
@@ -506,13 +552,15 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               : '$_voiceHint, препарат: ${candidates.first.name}';
         });
       } else if (candidates.length > 1) {
-        final names = candidates.take(5).map((d) => d.name).join(', ');
         setState(() {
-          _voiceStatusText = 'Найдено несколько препаратов: $names. Уточните название.';
+          _voiceStatusText = 'Найдено несколько препаратов (${candidates.length}) — выберите';
           _voiceHint = _voiceHint.isEmpty
               ? 'Уточните препарат'
               : '$_voiceHint, уточните препарат';
         });
+        // Текст «уточните» без возможности уточнить — тупик: показываем
+        // тапабельный список. Не угадываем за пользователя.
+        unawaited(_pickVoiceCandidate(candidates));
       } else {
         setState(() {
           _voiceStatusText = 'Препарат "${result.drugMatch!.matchedAlias}" не найден';
