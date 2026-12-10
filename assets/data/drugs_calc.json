@@ -232833,6 +232833,80 @@
    "source_candidate_status": "admin_or_packaging_official",
    "source_candidate_confidence": "none",
    "derived_ml_per_dose": null
+  },
+  {
+   "id": 4134,
+   "name": "Меквиндоксфарм 5% для инъекций",
+   "inn": "меквиндокс",
+   "form": "Раствор для инъекций",
+   "form_type": "injection",
+   "concentration": 50.0,
+   "concentration_unit": "мг/мл",
+   "concentration_me": 0,
+   "unit": "мл",
+   "dose_per_kg": 0,
+   "dose_min": 0.04,
+   "dose_max": 0.1,
+   "dose_unit": "мл/кг",
+   "animals": [
+    "КРС",
+    "Свиньи"
+   ],
+   "method": "внутримышечно",
+   "frequency": "2 раза в день",
+   "course_days": "3-5 дней",
+   "withdrawal_days": 28,
+   "fixed_dose": null,
+   "calculator_applicable": true,
+   "contraindications": {
+    "warnings": [
+     "Не применять препарат животным с повышенной чувствительностью к производным хиноксалина.",
+     "Противопоказано совместное применение препарата с антибиотиками групп тетрациклина, макролидов, амфениколами.",
+     "Следует избегать одновременного применения с другими препаратами, которые потенциально нефро- и/или ототоксичны."
+    ],
+    "pregnancy": false,
+    "lactation": false,
+    "young": false,
+    "old": false
+   },
+   "side_effects": [],
+   "category": "Антибактериальные",
+   "indications": "Применяют крупному рогатому скоту, свиньям при колибактериозе, пастереллезе, клостридиозе, дизентерии свиней, и других заболеваниях, вызванных чувствительной микрофлорой.",
+   "animal_specific": {
+    "КРС": {
+     "dose_per_kg": 0,
+     "dose_min": 0.04,
+     "dose_max": 0.1,
+     "dose_unit": "мл/кг",
+     "method": "внутримышечно",
+     "frequency": "2 раза в день",
+     "course_days": "3-5 дней",
+     "notes": "0,04-0,1 см3/кг массы тела (2-5 мг/кг массы тела по действующему веществу); сроки ожидания: мясо 28 суток, молоко 7 дней"
+    },
+    "Свиньи": {
+     "dose_per_kg": 0,
+     "dose_min": 0.04,
+     "dose_max": 0.1,
+     "dose_unit": "мл/кг",
+     "method": "внутримышечно",
+     "frequency": "2 раза в день",
+     "course_days": "3-5 дней",
+     "notes": "0,04-0,1 см3/кг массы тела (2-5 мг/кг массы тела по действующему веществу); сроки ожидания: мясо 28 суток, молоко 7 дней"
+    }
+   },
+   "source": "Vetsnab.info - Реестр зарегистрированных ветеринарных препаратов РФ + официальная инструкция",
+   "source_url": "https://vetsnab.info/vetpreparaty/mekvindoksfarm-5-dlya-inekczij/",
+   "registration_number": "7299-10-20 ЗА",
+   "official_quote": "Препарат вводят внутримышечно два раза в день в течение 3-5 дней в следующих дозах: свиньям: 0,04-0,1 см3/кг массы тела (2-5 мг/кг массы тела по действующему веществу); крупный рогатый скот: 0,04-0,1 см3/кг массы тела (2-5 мг/кг массы тела по действующему веществу).",
+   "dose_source": "Официальная инструкция по применению, раздел «ПОРЯДОК ПРИМЕНЕНИЯ ВЕТЕРИНАРНОГО ПРЕПАРАТА», п. 3.1-3.3; регистрация Belarus (Республика Беларусь); источник retained",
+   "dose_source_url": "https://vetsnab.info/vetpreparaty/mekvindoksfarm-5-dlya-inekczij/",
+   "source_candidate_url": "https://vetsnab.info/vetpreparaty/mekvindoksfarm-5-dlya-inekczij/",
+   "source_candidate_instruction_pdf": null,
+   "source_candidate_ru_name": "Меквиндоксфарм 5% для инъекций",
+   "source_candidate_status": "official_reference_dose",
+   "source_candidate_confidence": "high",
+   "derived_ml_per_dose": null,
+   "withdrawal_text": "Убой животных на мясо, которым применяли препарат, разрешен не ранее чем через 28 суток после последнего введения препарата. Молоко для пищевых целей разрешается использовать не ранее чем через 7 дней после последнего введения препарата."
   }
  ],
  "animals": [
