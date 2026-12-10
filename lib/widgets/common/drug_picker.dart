@@ -46,13 +46,9 @@ class _DrugPickerState extends State<DrugPicker> {
 
   List<CalcDrug> get _source {
     if (widget.drugs != null) return widget.drugs!;
-    final db = VetProvider().calcDatabase;
-    if (db == null) return const [];
-    // Как и home: шампуни/ошейники в расчётном подборе не показываем.
-    // VV-071: записи с фиксированной дозой тоже показываем — не в x/кг.
-    return db.drugs
-        .where((d) => d.calculatorApplicable || (d.fixedDose?.isNotEmpty ?? false))
-        .toList();
+    // Task 274: мемоизированный список провайдера вместо фильтрации всей
+    // базы на каждый build пикера.
+    return VetProvider().calculatorDrugs;
   }
 
   /// Только буквы/цифры — тот же «loose-ключ», что в VetProvider._looseKey:

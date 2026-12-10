@@ -247,11 +247,15 @@ class VetProvider {
     _invalidateAvailableCache();
   }
 
-  /// Task 271: сброс кешей производных списков после смены баз.
+  /// Task 271/274: сброс кешей производных списков после смены баз.
   void _invalidateAvailableCache() {
     _availableCache = null;
     _availableCacheKey = null;
-    _hasDosageMemo.clear();
+    _allDrugsCache = null;
+    _allDrugsCacheKey = null;
+    _dosageLowerEntries = null;
+    _registryDosageCache.clear();
+    _calculatorDrugsCache = null;
   }
 
   // VV-034: прежний bool-гард _initialized заменён мемоизацией in-flight
@@ -303,7 +307,14 @@ class VetProvider {
   // выборе. Кеш по ключу (вид + поиск + загруженность баз).
   List<dynamic>? _availableCache;
   String? _availableCacheKey;
-  final Map<String, bool> _hasDosageMemo = {};
+  // Task 274: тяжёлые производные списки мемоизируются и по базе, и по данным.
+  List<dynamic>? _allDrugsCache;
+  String? _allDrugsCacheKey;
+  // Поиск по дозировкам: ключи в нижнем регистре считаются ОДИН раз, а
+  // результат по каждому реестровому препарату не зависит от вида животного
+  // (вид применяется уже к найденной записи).
+  List<MapEntry<String, ActiveSubstanceDosage>>? _dosageLowerEntries;
+  final Map<int, ActiveSubstanceDosage?> _registryDosageCache = {};
 
   // === Расчёт на стадо (акселератор, 26.11.2026): режим + поголовье ===
   bool _herdMode = false;
@@ -383,8 +394,46 @@ class VetProvider {
 
   List<Animal> get animals => _calcDatabase?.animals ?? [];
 
-  /// Все препараты (для поиска)
+  /// Только калькуляторные препараты (и записи с фиксированной дозой).
+  /// Task 274: мемоизируется — DrugPicker фильтрует этот список на каждый
+  /// build, перебирая всю базу.
+  List<CalcDrug>? _calculatorDrugsCache;
+  List<CalcDrug> get calculatorDrugs {
+    final db = _calcDatabase;
+    if (db == null) return const [];
+    return _calculatorDrugsCache ??= db.drugs
+        .where((d) => d.calculatorApplicable || (d.fixedDose?.isNotEmpty ?? false))
+        .toList();
+  }
+
+  /// Все препараты (для поиска).
+  /// Task 274: база мемоизируется — геттер вызывается из build почти каждого
+  /// экрана и пересобирал список из 7000+ записей на каждый кадр.
   List<dynamic> get allDrugs {
+    final base = _allDrugsBase();
+
+    if (_searchQuery.isNotEmpty) {
+      final q = normalizeForSearch(_searchQuery);
+      final loose = _looseKey(_searchQuery);
+      return base.where((d) {
+        if (d is CalcDrug) {
+          return _matchesSearchQuery(name: d.name, inn: d.inn, query: q, looseQuery: loose);
+        }
+        if (d is RegistryDrug) {
+          return _matchesSearchQuery(name: d.tradeName, inn: d.inn, query: q, looseQuery: loose);
+        }
+        return false;
+      }).toList();
+    }
+
+    return base;
+  }
+
+  List<dynamic> _allDrugsBase() {
+    final key = '${_calcDatabase != null}|${_registry != null}';
+    final cached = _allDrugsCache;
+    if (cached != null && _allDrugsCacheKey == key) return cached;
+
     final List<dynamic> all = [];
     
     if (_calcDatabase != null) {
@@ -408,20 +457,8 @@ class VetProvider {
       }
     }
     
-    if (_searchQuery.isNotEmpty) {
-      final q = normalizeForSearch(_searchQuery);
-      final loose = _looseKey(_searchQuery);
-      return all.where((d) {
-        if (d is CalcDrug) {
-          return _matchesSearchQuery(name: d.name, inn: d.inn, query: q, looseQuery: loose);
-        }
-        if (d is RegistryDrug) {
-          return _matchesSearchQuery(name: d.tradeName, inn: d.inn, query: q, looseQuery: loose);
-        }
-        return false;
-      }).toList();
-    }
-
+    _allDrugsCache = all;
+    _allDrugsCacheKey = key;
     return all;
   }
 
@@ -560,29 +597,59 @@ class VetProvider {
     return filtered;
   }
 
-  bool _hasDosageInDatabase(RegistryDrug drug, String animalName) {
-    if (_dosageDatabase == null) return false;
+  /// Task 274: точная копия `DosageDatabase.findByInn` по смыслу (прямой ключ,
+  /// затем первый contains в порядке базы), но ключи в нижнем регистре
+  /// посчитаны один раз. Раньше на каждую реестровую запись заново делались
+  /// 671 toLowerCase + contains.
+  ActiveSubstanceDosage? _findByInnFast(String inn) {
+    final db = _dosageDatabase;
+    if (db == null) return null;
+    final lower = inn.toLowerCase().trim();
+    final direct = db.dosages[lower];
+    if (direct != null) return direct;
 
-    // Task 271: результат по (препарат, вид) не меняется в течение сессии,
-    // а вызов дорогой (поиск по 671 МНН) и повторялся для каждой
-    // реестровой записи на каждый вызов availableDrugs.
-    final memoKey = '${drug.id}|$animalName';
-    final memo = _hasDosageMemo[memoKey];
-    if (memo != null) return memo;
+    final entries = _dosageLowerEntries ??= db.dosages.entries
+        .map((e) => MapEntry(e.key.toLowerCase(), e.value))
+        .toList(growable: false);
+    for (final entry in entries) {
+      if (entry.key == lower ||
+          entry.key.contains(lower) ||
+          lower.contains(entry.key)) {
+        return entry.value;
+      }
+    }
+    return null;
+  }
 
+  /// МНН-поиск не зависит от вида животного: считаем один раз на препарат,
+  /// вид применяем к уже найденной записи. Иначе каждый из 10 видов заново
+  /// сканировал всю базу дозировок.
+  ActiveSubstanceDosage? _dosageForRegistry(RegistryDrug drug) {
+    if (_registryDosageCache.containsKey(drug.id)) {
+      return _registryDosageCache[drug.id];
+    }
     final innList = drug.inn
         .split(RegExp('[,;]'))
         .map((s) => s.trim().toLowerCase().replaceAll('ё', 'е'))
         .where((s) => s.isNotEmpty)
         .toList();
 
-    if (innList.isEmpty) return _hasDosageMemo[memoKey] = false;
+    ActiveSubstanceDosage? found;
+    for (final inn in innList) {
+      found = _findByInnFast(inn);
+      if (found != null) break;
+    }
+    return _registryDosageCache[drug.id] = found;
+  }
 
-    final substanceDosage = _dosageDatabase!.findByInnList(innList);
-    if (substanceDosage == null) return _hasDosageMemo[memoKey] = false;
+  bool _hasDosageInDatabase(RegistryDrug drug, String animalName) {
+    if (_dosageDatabase == null) return false;
+
+    final substanceDosage = _dosageForRegistry(drug);
+    if (substanceDosage == null) return false;
 
     final animalDosage = substanceDosage.getForAnimal(animalName);
-    return _hasDosageMemo[memoKey] = animalDosage != null && animalDosage.hasDosage;
+    return animalDosage != null && animalDosage.hasDosage;
   }
 
   /// Инициализация (v1.16.3: двухстадийная).
