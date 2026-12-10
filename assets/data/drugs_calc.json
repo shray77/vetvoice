@@ -228933,7 +228933,9 @@
       "category": "anticoccidial",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "0.5 мг/кг",
+      "fixed_dose": {
+        "Куры": "0.5 мг/кг"
+      },
       "animals": [
         "Куры"
       ],
@@ -228955,7 +228957,9 @@
       "category": "antiparasitic",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "0.2 мл/кг",
+      "fixed_dose": {
+        "Свиньи": "0.2 мл/кг"
+      },
       "animals": [
         "Свиньи"
       ],
@@ -229021,7 +229025,9 @@
       "category": "гормональные",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "1 мг/кг",
+      "fixed_dose": {
+        "Куры": "1 мг/кг"
+      },
       "animals": [
         "Куры"
       ],
@@ -229065,7 +229071,9 @@
       "category": "антибактериальные",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "5 мг/кг",
+      "fixed_dose": {
+        "Свиньи": "5 мг/кг"
+      },
       "animals": [
         "Свиньи"
       ],
@@ -229087,7 +229095,10 @@
       "category": "antibiotic",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "10 мг/кг",
+      "fixed_dose": {
+        "Куры": "10 мг/кг",
+        "Свиньи": "10 мг/кг"
+      },
       "animals": [
         "Куры",
         "Свиньи"
@@ -229129,7 +229140,9 @@
       "category": "antibiotic",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "20 мг/кг",
+      "fixed_dose": {
+        "Свиньи": "20 мг/кг"
+      },
       "animals": [
         "Свиньи"
       ],
@@ -229151,7 +229164,9 @@
       "category": "vitamin_mineral",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "по инструкции",
+      "fixed_dose": {
+        "Куры": "по инструкции"
+      },
       "animals": [
         "Куры"
       ],
@@ -229208,7 +229223,9 @@
       "category": "антипаразитарные",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "5 мг/кг",
+      "fixed_dose": {
+        "Куры": "5 мг/кг"
+      },
       "animals": [
         "Куры"
       ],
@@ -229290,7 +229307,9 @@
       "category": "антипаразитарные",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "5 мг/кг",
+      "fixed_dose": {
+        "Свиньи": "5 мг/кг"
+      },
       "animals": [
         "Свиньи"
       ],
@@ -229312,7 +229331,9 @@
       "category": "антибиотики",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "10 мг/кг",
+      "fixed_dose": {
+        "Куры": "10 мг/кг"
+      },
       "animals": [
         "Куры"
       ],
@@ -229334,7 +229355,9 @@
       "category": "vitamin_mineral",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "по инструкции",
+      "fixed_dose": {
+        "Куры": "по инструкции"
+      },
       "animals": [
         "Куры"
       ],
@@ -229353,7 +229376,9 @@
       "category": "невропрепараты",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "2 мг/кг",
+      "fixed_dose": {
+        "Свиньи": "2 мг/кг"
+      },
       "animals": [
         "Свиньи"
       ],
@@ -229394,7 +229419,9 @@
       "category": "антипаразитарные",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "7.5 мг/кг",
+      "fixed_dose": {
+        "Куры": "7.5 мг/кг"
+      },
       "animals": [
         "Куры"
       ],
@@ -229435,7 +229462,9 @@
       "category": "гормональные",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "0.5 мг/кг",
+      "fixed_dose": {
+        "Свиньи": "0.5 мг/кг"
+      },
       "animals": [
         "Свиньи"
       ],
@@ -229476,7 +229505,9 @@
       "category": "антiкоцидиальные",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "1 мг/кг",
+      "fixed_dose": {
+        "Куры": "1 мг/кг"
+      },
       "animals": [
         "Куры"
       ],
@@ -229498,7 +229529,9 @@
       "category": "гормональные",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "10 мг/кг",
+      "fixed_dose": {
+        "Свиньи": "10 мг/кг"
+      },
       "animals": [
         "Свиньи"
       ],
@@ -229520,7 +229553,9 @@
       "category": "иммуномодуляторы",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "по инструкции",
+      "fixed_dose": {
+        "Куры": "по инструкции"
+      },
       "animals": [
         "Куры"
       ],
@@ -229576,7 +229611,9 @@
       "category": "антибиотики",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "15 мг/кг",
+      "fixed_dose": {
+        "Свиньи": "15 мг/кг"
+      },
       "animals": [
         "Свиньи"
       ],
@@ -229598,7 +229635,9 @@
       "category": "гормональные",
       "dose_unit": "fixed",
       "calculator_applicable": false,
-      "fixed_dose": "по инструкции",
+      "fixed_dose": {
+        "Куры": "по инструкции"
+      },
       "animals": [
         "Куры"
       ],
