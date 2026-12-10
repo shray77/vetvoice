@@ -244,7 +244,14 @@ class VetProvider {
     _calcDatabase = calcDatabase;
     _registry = registry;
     _dosageDatabase = dosageDatabase;
+    _resetRegistryDosageIndex();
     _invalidateAvailableCache();
+  }
+
+  /// Task 275: индекс привязан к конкретным базам — при их смене сбрасывается.
+  void _resetRegistryDosageIndex() {
+    _registryDosageIndex = null;
+    _registryDosageIndexFuture = null;
   }
 
   /// Task 271/274: сброс кешей производных списков после смены баз.
@@ -315,6 +322,12 @@ class VetProvider {
   // (вид применяется уже к найденной записи).
   List<MapEntry<String, ActiveSubstanceDosage>>? _dosageLowerEntries;
   final Map<int, ActiveSubstanceDosage?> _registryDosageCache = {};
+
+  // Task 275: «реестровый препарат -> виды с дозировкой» строится в фоновом
+  // изоляте. Первичный полный скан (3886 препаратов × 671 ключ) на UI-изоляте
+  // давал секундный фриз при первом выборе животного.
+  Map<int, List<String>>? _registryDosageIndex;
+  Future<void>? _registryDosageIndexFuture;
 
   // === Расчёт на стадо (акселератор, 26.11.2026): режим + поголовье ===
   bool _herdMode = false;
@@ -642,8 +655,62 @@ class VetProvider {
     return _registryDosageCache[drug.id] = found;
   }
 
+  /// Task 275: запуск фонового построения индекса после загрузки ядра.
+  void _scheduleRegistryDosageIndex() {
+    final dosage = _dosageDatabase;
+    if (dosage == null ||
+        _registry == null ||
+        _registryDosageIndexFuture != null) {
+      return;
+    }
+
+    final animalNames = animals.map((a) => a.name).toList();
+    final keys = <String>[];
+    final animalsPerKey = <List<String>>[];
+    for (final entry in dosage.dosages.entries) {
+      keys.add(entry.key.toLowerCase());
+      final available = <String>[];
+      for (final animalName in animalNames) {
+        final animalDosage = entry.value.getForAnimal(animalName);
+        if (animalDosage != null && animalDosage.hasDosage) {
+          available.add(animalName);
+        }
+      }
+      animalsPerKey.add(available);
+    }
+
+    final registry = <(int, List<String>)>[];
+    for (final drug in _registry!.drugs) {
+      final inns = drug.inn
+          .split(RegExp('[,;]'))
+          .map((s) => s.trim().toLowerCase().replaceAll('ё', 'е'))
+          .where((s) => s.isNotEmpty)
+          .toList();
+      if (inns.isNotEmpty) registry.add((drug.id, inns));
+    }
+
+    _registryDosageIndexFuture = compute(
+      _buildRegistryDosageIndex,
+      (keys, animalsPerKey, registry),
+    ).then((index) {
+      _registryDosageIndex = index;
+      // Индекс готов: следующий rebuild пересчитает список без скана.
+      _invalidateAvailableCache();
+      debugPrint('📊 Registry dosage index ready: ${index.length} drugs');
+    }).catchError((Object e) {
+      debugPrint('⚠️ Registry dosage index failed: $e');
+      _registryDosageIndexFuture = null; // дать шанс повтору
+    });
+  }
+
   bool _hasDosageInDatabase(RegistryDrug drug, String animalName) {
     if (_dosageDatabase == null) return false;
+
+    // Готовый фоновый индекс: без скана по базе.
+    final index = _registryDosageIndex;
+    if (index != null) {
+      return index[drug.id]?.contains(animalName) ?? false;
+    }
 
     final substanceDosage = _dosageForRegistry(drug);
     if (substanceDosage == null) return false;
@@ -713,7 +780,9 @@ class VetProvider {
       _calcDatabase = loadResult.calcDatabase;
       _registry = loadResult.registry;
       _dosageDatabase = loadResult.dosageDatabase;
+      _resetRegistryDosageIndex();
       _invalidateAvailableCache();
+      _scheduleRegistryDosageIndex(); // Task 275: тяжёлый скан — в изолят
       await _loadGalenDoseRules();
       _interactionDatabase = loadResult.interactionDatabase;
       _isOnline = loadResult.fromNetwork;
@@ -1698,4 +1767,39 @@ class VetProvider {
     
     return buffer.toString();
   }
+}
+
+/// Задача для compute(): реестровый препарат -> виды, для которых у его МНН
+/// есть дозировка.
+///
+/// Точная копия семантики DosageDatabase.findByInn + getForAnimal, но на
+/// простых строках (объекты моделей между изолятами не передаются):
+/// точное совпадение ключа ищется по всей базе ПЕРВЫМ, затем первый
+/// contains в порядке базы. Всё это без объектов и без повторного
+/// toLowerCase.
+Map<int, List<String>> _buildRegistryDosageIndex(
+  (List<String>, List<List<String>>, List<(int, List<String>)>) input,
+) {
+  final (keys, animalsPerKey, registry) = input;
+  final result = <int, List<String>>{};
+
+  for (final (id, inns) in registry) {
+    for (final inn in inns) {
+      var found = keys.indexOf(inn);
+      if (found < 0) {
+        for (var i = 0; i < keys.length; i++) {
+          final key = keys[i];
+          if (key.contains(inn) || inn.contains(key)) {
+            found = i;
+            break;
+          }
+        }
+      }
+      if (found >= 0) {
+        result[id] = animalsPerKey[found];
+        break;
+      }
+    }
+  }
+  return result;
 }
