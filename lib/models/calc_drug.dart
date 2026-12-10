@@ -198,9 +198,22 @@ class CalcDrug {
       ).hasMatch(unit);
 
   factory CalcDrug.fromJson(Map<String, dynamic> json) {
+    // Task 273: fixed_dose в реестре бывает СТРОКОЙ («0.5 мл/кг»), а жёсткий
+    // каст `as Map` глотал запись целиком (per-item catch) — 19 белорусских
+    // препаратов молча исчезали из калькулятора (4113 вместо 4132).
+    // Строку привязываем к видам животного, а если их нет — к ключу «все».
     Map<String, String>? fixedDose;
-    if (json['fixed_dose'] != null) {
-      fixedDose = Map<String, String>.from(json['fixed_dose'] as Map);
+    final fixedDoseRaw = json['fixed_dose'];
+    if (fixedDoseRaw is Map) {
+      fixedDose = Map<String, String>.from(fixedDoseRaw);
+    } else if (fixedDoseRaw is String && fixedDoseRaw.trim().isNotEmpty) {
+      final animalsRaw = (json['animals'] as List<dynamic>?)
+              ?.map((e) => e.toString())
+              .toList() ??
+          const <String>[];
+      fixedDose = animalsRaw.isEmpty
+          ? {'все': fixedDoseRaw}
+          : {for (final animal in animalsRaw) animal: fixedDoseRaw};
     }
 
     // Парсим animal_specific дозы
@@ -334,11 +347,12 @@ class CalcDrug {
       );
     }
 
-    // Если есть фиксированная доза для животного
-    if (fixedDose != null && fixedDose!.containsKey(animalName)) {
+    // Если есть фиксированная доза для животного (или общая «все»).
+    final fixedText = fixedDose?[animalName] ?? fixedDose?['все'];
+    if (fixedText != null) {
       return DoseCalculation(
         type: DoseType.fixed,
-        displayText: fixedDose![animalName]!,
+        displayText: fixedText,
         volumeMl: 0,
         note: 'Фиксированная доза',
       );
