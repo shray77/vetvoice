@@ -1,8 +1,8 @@
 {
  "total": 2161,
  "counts": {
-  "blocked": 1768,
-  "calc_ready_candidate": 384,
+  "blocked": 1766,
+  "calc_ready_candidate": 386,
   "registry_only": 9
  },
  "items": [
@@ -11199,7 +11199,7 @@
   },
   {
    "name": "Интерферон бычий рекомбинантный \"ИБР\"",
-   "status": "blocked",
+   "status": "calc_ready_candidate",
    "official_register": {
     "source": "http://www.dvpn.gov.by/uploads/files/restry/Preparaty/vp-08.12.2026.xlsx",
     "register_name": "Интерферон бычий рекомбинантный \"ИБР\"",
@@ -11214,7 +11214,7 @@
     "registration_status": "Действующая регистрация",
     "registration_date": "2021-11-05 00:00:00"
    },
-   "what_needed": "official instruction with per-kg/per-l dose, route, species, frequency, withdrawal quote"
+   "what_needed": ""
   },
   {
    "name": "Интраклокс DC",
@@ -12947,7 +12947,7 @@
   },
   {
    "name": "Кетопрофен 10% раствор",
-   "status": "blocked",
+   "status": "calc_ready_candidate",
    "official_register": {
     "source": "http://www.dvpn.gov.by/uploads/files/restry/Preparaty/vp-08.12.2026.xlsx",
     "register_name": "Кетопрофен 10% раствор",
@@ -12962,7 +12962,7 @@
     "registration_status": "Действующая регистрация",
     "registration_date": "2019-06-06 00:00:00"
    },
-   "what_needed": "official instruction with per-kg/per-l dose, route, species, frequency, withdrawal quote"
+   "what_needed": ""
   },
   {
    "name": "Кетопрофен 10-ТРВ",
