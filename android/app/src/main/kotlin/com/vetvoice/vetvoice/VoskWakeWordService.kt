@@ -93,13 +93,20 @@ class VoskWakeWordService(private val context: Context) {
     // (OOV-слово, старый Vosk) откатывает на полный распознаватель.
     private fun createRecognizer(model: Model): Recognizer {
         return try {
-            val phrases = (wakeWordPatterns + listOf("[unk]"))
-                .joinToString(", ") { "\"${it.replace("\"", "")}\"" }
-            Recognizer(model, SAMPLE_RATE, Grammar("[$phrases]")).also {
-                Log.i(TAG, "Wake recognizer with grammar (${wakeWordPatterns.size} phrases)")
+            // Собираем JSON-массив без строковых шаблонов: kotlin_lint
+            // считает фигурные скобки и внутри строк.
+            val grammarJson = StringBuilder("[")
+            val phrases = wakeWordPatterns + "[unk]"
+            for (i in phrases.indices) {
+                if (i > 0) grammarJson.append(", ")
+                grammarJson.append('"').append(phrases[i]).append('"')
+            }
+            grammarJson.append("]")
+            Recognizer(model, SAMPLE_RATE, Grammar(grammarJson.toString())).also {
+                Log.i(TAG, "Wake recognizer with grammar")
             }
         } catch (e: Throwable) {
-            Log.w(TAG, "Grammar recognizer failed, fallback to full: ${e.message}")
+            Log.w(TAG, "Grammar recognizer failed, fallback to full: " + e.message)
             Recognizer(model, SAMPLE_RATE)
         }
     }
