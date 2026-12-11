@@ -32,6 +32,39 @@ void main() {
       expect(VoiceInputParser.parse('кошка 2 кг').weight, 2);
     });
 
+    test('дроби: точка/запятая/целых', () {
+      expect(
+          VoiceInputParser.parse('собака пятнадцать точка пять килограмм').weight,
+          15.5);
+      expect(VoiceInputParser.parse('собака 15 запятая 5 кг').weight, 15.5);
+      expect(VoiceInputParser.parse('собака 15 целых 5 кг').weight, 15.5);
+    });
+
+    test('дроби: половина и четверть', () {
+      expect(
+          VoiceInputParser.parse('кошка двенадцать с половиной килограмм').weight,
+          12.5);
+      expect(VoiceInputParser.parse('кошка пять с четвертью кг').weight, 5.25);
+      expect(VoiceInputParser.parse('кошка 5 и четверть кг').weight, 5.25);
+    });
+
+    test('дроби: «N и M» и «N M»', () {
+      expect(VoiceInputParser.parse('собака семнадцать и один').weight, 17.1);
+      expect(VoiceInputParser.parse('собака 15 5 кг').weight, 15.5);
+      expect(VoiceInputParser.parse('собака 15 5').weight, 15.5);
+    });
+
+    test('дроби: десятые и сотые', () {
+      expect(VoiceInputParser.parse('собака 15 и 5 десятых кг').weight, 15.5);
+      expect(VoiceInputParser.parse('собака 15 и 25 сотых кг').weight, 15.25);
+    });
+
+    test('счётные слова не склеиваются в дробь', () {
+      final r = VoiceInputParser.parse('триста килограмм на 10 и 5 голов');
+      expect(r.weight, 300);
+      expect(r.herdCount, 5);
+    });
+
     test('обычный текст без числительных не меняется', () {
       final r = VoiceInputParser.parse('собака амоксициллин');
       expect(r.weight, isNull);

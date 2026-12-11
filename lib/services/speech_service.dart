@@ -1825,19 +1825,76 @@ class VoiceInputParser {
     return _normalizeSpokenDecimals(out.join(' '));
   }
 
-  /// Task 277: дробные числа словами: «15 точка 2» / «15 запятая 2» →
-  /// «15.2», «2 с половиной» → «2.5». После нормализации числительных
-  /// это уже цифры, поэтому достаточно простых паттернов.
+  /// Task 277: дробные числа словами на все бытовые формы врача.
+  /// После нормализации числительных здесь уже цифры:
+  ///   «15 точка 5», «15 запятая 5», «15 целых 5» → 15.5
+  ///   «15 и 5 десятых» → 15.5, «15 и 25 сотых» → 15.25
+  ///   «12 с половиной» → 12.5, «12 с четвертью» → 12.25
+  ///   «полтора» → 1.5, «полкило» → 0.5 кило
+  ///   «15 5 кг» / «15 и 5 кг» → 15.5 кг
+  ///   «17 и 1» → 17.1 (кроме счётных слов: голов, штук, таблеток…)
   static String _normalizeSpokenDecimals(String text) {
-    var result = text.replaceAllMapped(
-      RegExp(r'(\d+)\s+(?:точка|запятая)\s+(\d+)'),
-      (m) => '${m.group(1)}.${m.group(2)}',
-    );
-    result = result.replaceAllMapped(
-      RegExp(r'(\d+)\s+с\s+половиной'),
-      (m) => '${m.group(1)}.5',
-    );
-    return result;
+    var s = text;
+
+    s = s.replaceAllMapped(
+        RegExp(r'(\d+)\s+и\s+(\d+)\s+десятых\b'), (m) => '${m[1]}.${m[2]}');
+    s = s.replaceAllMapped(RegExp(r'(\d+)\s+и\s+(\d+)\s+сотых\b'),
+        (m) => '${m[1]}.${m[2]!.padLeft(2, '0')}');
+
+    s = s.replaceAllMapped(
+        RegExp(r'(\d+)\s+(?:точка|запятая|целых)\s+(\d+)'),
+        (m) => '${m[1]}.${m[2]}');
+
+    s = s.replaceAllMapped(
+        RegExp(r'(\d+)\s+с\s+половиной\b'), (m) => '${m[1]}.5');
+    s = s.replaceAllMapped(
+        RegExp(r'(\d+)\s+(?:с|и)\s+четвертью\b'), (m) => '${m[1]}.25');
+    s = s.replaceAllMapped(
+        RegExp(r'(\d+)\s+и\s+четверть\b'), (m) => '${m[1]}.25');
+
+    s = s.replaceAll(RegExp(r'\bполтора\b'), '1.5');
+    s = s.replaceAll(RegExp(r'\bполкило\b'), '0.5 кило');
+    s = s.replaceAll(
+        RegExp(r'\bпол\s*кило(?:грамма|грамм|)\b'), '0.5 кило');
+    s = s.replaceAll(
+        RegExp(r'\bчетверть\s+кило(?:грамма|грамм)?\b'), '0.25 кило');
+
+    // «15 5 кг» / «15 и 5 кг»: два числа перед весовой единицей.
+    const weightUnit =
+        r'(?:кг|кило(?:грамм(?:а|ов)?)?|г|грамм(?:а|ов)?|тонн(?:ы|а)?)';
+    s = s.replaceAllMapped(
+        RegExp('(\\d+)\\s+(?:и\\s+)?(\\d)\\s*($weightUnit)\\b'),
+        (m) => '${m[1]}.${m[2]} ${m[3]}');
+
+    // «17 и 1» -> 17.1, но НЕ «10 и 5 голов/штук/таблеток».
+    s = s.replaceAllMapped(
+        RegExp(r'(\d+)\s+и\s+(\d)(?!\d)(?!\s*(?:голов|голов\w*|штук\w*|'
+            r'таблет\w*|капсул\w*|доз\w*|раз\w*|дн\w*|недел\w*|'
+            r'месяц\w*|лет))'),
+        (m) => '${m[1]}.${m[2]}');
+
+    // «15 5» без единицы и «и»: сливаем только при явном весовом контексте
+    // (животное или слово вес/масса), чтобы не портить счётные фразы.
+    if (_hasWeightContext(s)) {
+      s = s.replaceAllMapped(
+          RegExp(r'(\d+)\s+(\d)(?!\d)(?!\s*(?:голов\w*|штук\w*|таблет\w*|'
+              r'капсул\w*|доз\w*|раз\w*))'),
+          (m) => '${m[1]}.${m[2]}');
+    }
+
+    return s;
+  }
+
+  /// Есть ли в фразе весовой контекст для склейки «15 5».
+  static bool _hasWeightContext(String text) {
+    final lower = text.toLowerCase();
+    if (RegExp(r'вес|масс|кг|кило|грамм').hasMatch(lower)) return true;
+    for (final aliases in _animalKeywords.values) {
+      for (final alias in aliases) {
+        if (lower.contains(alias)) return true;
+      }
+    }
+    return false;
   }
 
   static double? parseWeight(String input) {
