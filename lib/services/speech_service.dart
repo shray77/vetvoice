@@ -1836,9 +1836,12 @@ class VoiceInputParser {
   static String _normalizeSpokenDecimals(String text) {
     var s = text;
 
-    s = s.replaceAllMapped(
-        RegExp(r'(\d+)\s+и\s+(\d+)\s+десятых\b'), (m) => '${m[1]}.${m[2]}');
-    s = s.replaceAllMapped(RegExp(r'(\d+)\s+и\s+(\d+)\s+сотых\b'),
+    // ⚠ В Dart \b ASCII-зависим и после кириллицы НЕ срабатывает (та же
+    // ловушка, что VV-038 в concentration_parser) — вместо \b используем
+    // явный (?![а-яё]).
+    s = s.replaceAllMapped(RegExp(r'(\d+)\s+и\s+(\d+)\s+десятых(?![а-яё])'),
+        (m) => '${m[1]}.${m[2]}');
+    s = s.replaceAllMapped(RegExp(r'(\d+)\s+и\s+(\d+)\s+сотых(?![а-яё])'),
         (m) => '${m[1]}.${m[2]!.padLeft(2, '0')}');
 
     s = s.replaceAllMapped(
@@ -1846,39 +1849,37 @@ class VoiceInputParser {
         (m) => '${m[1]}.${m[2]}');
 
     s = s.replaceAllMapped(
-        RegExp(r'(\d+)\s+с\s+половиной\b'), (m) => '${m[1]}.5');
+        RegExp(r'(\d+)\s+с\s+половиной(?![а-яё])'), (m) => '${m[1]}.5');
     s = s.replaceAllMapped(
-        RegExp(r'(\d+)\s+(?:с|и)\s+четвертью\b'), (m) => '${m[1]}.25');
+        RegExp(r'(\d+)\s+(?:с|и)\s+четвертью(?![а-яё])'),
+        (m) => '${m[1]}.25');
     s = s.replaceAllMapped(
-        RegExp(r'(\d+)\s+и\s+четверть\b'), (m) => '${m[1]}.25');
+        RegExp(r'(\d+)\s+и\s+четверть(?![а-яё])'), (m) => '${m[1]}.25');
 
-    s = s.replaceAll(RegExp(r'\bполтора\b'), '1.5');
-    s = s.replaceAll(RegExp(r'\bполкило\b'), '0.5 кило');
+    s = s.replaceAll('полтора', '1.5');
+    s = s.replaceAll('полкило', '0.5 кило');
+    s = s.replaceAll(RegExp(r'пол\s*кило(?:грамма|грамм)?'), '0.5 кило');
     s = s.replaceAll(
-        RegExp(r'\bпол\s*кило(?:грамма|грамм|)\b'), '0.5 кило');
-    s = s.replaceAll(
-        RegExp(r'\bчетверть\s+кило(?:грамма|грамм)?\b'), '0.25 кило');
+        RegExp(r'четверть\s+кило(?:грамма|грамм)?'), '0.25 кило');
 
     // «15 5 кг» / «15 и 5 кг»: два числа перед весовой единицей.
     const weightUnit =
         r'(?:кг|кило(?:грамм(?:а|ов)?)?|г|грамм(?:а|ов)?|тонн(?:ы|а)?)';
     s = s.replaceAllMapped(
-        RegExp('(\\d+)\\s+(?:и\\s+)?(\\d)\\s*($weightUnit)\\b'),
+        RegExp('(\\d+)\\s+(?:и\\s+)?(\\d)\\s*($weightUnit)(?![а-яё])'),
         (m) => '${m[1]}.${m[2]} ${m[3]}');
 
     // «17 и 1» -> 17.1, но НЕ «10 и 5 голов/штук/таблеток».
     s = s.replaceAllMapped(
-        RegExp(r'(\d+)\s+и\s+(\d)(?!\d)(?!\s*(?:голов|голов\w*|штук\w*|'
-            r'таблет\w*|капсул\w*|доз\w*|раз\w*|дн\w*|недел\w*|'
-            r'месяц\w*|лет))'),
+        RegExp(r'(\d+)\s+и\s+(\d)(?!\d)(?!\s*(?:голов|штук|таблет|капсул|'
+            r'доз|раз|дн|недел|месяц|лет))'),
         (m) => '${m[1]}.${m[2]}');
 
     // «15 5» без единицы и «и»: сливаем только при явном весовом контексте
     // (животное или слово вес/масса), чтобы не портить счётные фразы.
     if (_hasWeightContext(s)) {
       s = s.replaceAllMapped(
-          RegExp(r'(\d+)\s+(\d)(?!\d)(?!\s*(?:голов\w*|штук\w*|таблет\w*|'
-              r'капсул\w*|доз\w*|раз\w*))'),
+          RegExp(r'(\d+)\s+(\d)(?!\d)(?!\s*(?:голов|штук|таблет|капсул|доз|раз))'),
           (m) => '${m[1]}.${m[2]}');
     }
 
