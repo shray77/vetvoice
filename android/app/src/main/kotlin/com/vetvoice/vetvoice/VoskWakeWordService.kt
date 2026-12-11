@@ -8,6 +8,7 @@ import android.util.Log
 import kotlinx.coroutines.*
 import kotlin.coroutines.coroutineContext
 import org.json.JSONObject
+import org.vosk.Grammar
 import org.vosk.Model
 import org.vosk.Recognizer
 import org.vosk.android.RecognitionListener
@@ -85,6 +86,23 @@ class VoskWakeWordService(private val context: Context) {
         "вет голос", "вета голос", "вэт войс", "вэт войз",
         "ветпомощь", "вет помощь", "ветеринар",
     )
+
+    // Task 277: грамматика ограничивает словарь распознавателя фразами
+    // wake word (+ [unk] для всего остального) — small-модель перестаёт
+    // «размазывать» тихую фразу по тысячам слов. Любая ошибка создания
+    // (OOV-слово, старый Vosk) откатывает на полный распознаватель.
+    private fun createRecognizer(model: Model): Recognizer {
+        return try {
+            val phrases = (wakeWordPatterns + listOf("[unk]"))
+                .joinToString(", ") { "\"${it.replace("\"", "")}\"" }
+            Recognizer(model, SAMPLE_RATE, Grammar("[$phrases]")).also {
+                Log.i(TAG, "Wake recognizer with grammar (${wakeWordPatterns.size} phrases)")
+            }
+        } catch (e: Throwable) {
+            Log.w(TAG, "Grammar recognizer failed, fallback to full: ${e.message}")
+            Recognizer(model, SAMPLE_RATE)
+        }
+    }
 
     private val recognitionListener = object : RecognitionListener {
         override fun onPartialResult(hypothesis: String?) {
@@ -164,7 +182,7 @@ class VoskWakeWordService(private val context: Context) {
         voskRecognizer = null
         // Создаём новые экземпляры и стартуем
         try {
-            voskRecognizer = Recognizer(model, SAMPLE_RATE)
+            voskRecognizer = createRecognizer(model)
             speechService = SpeechService(voskRecognizer!!, SAMPLE_RATE)
             speechService?.startListening(recognitionListener)
             setState(State.LISTENING, "Слушаю... (рестарт)")
@@ -248,7 +266,7 @@ class VoskWakeWordService(private val context: Context) {
             return
         }
         try {
-            voskRecognizer = Recognizer(model, SAMPLE_RATE)
+            voskRecognizer = createRecognizer(model)
             speechService = SpeechService(voskRecognizer!!, SAMPLE_RATE)
             speechService?.startListening(recognitionListener)
             setState(State.LISTENING, "Слушаю...")

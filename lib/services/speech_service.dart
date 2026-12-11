@@ -1822,7 +1822,22 @@ class VoiceInputParser {
       out.add(words[i]);
       i++;
     }
-    return out.join(' ');
+    return _normalizeSpokenDecimals(out.join(' '));
+  }
+
+  /// Task 277: дробные числа словами: «15 точка 2» / «15 запятая 2» →
+  /// «15.2», «2 с половиной» → «2.5». После нормализации числительных
+  /// это уже цифры, поэтому достаточно простых паттернов.
+  static String _normalizeSpokenDecimals(String text) {
+    var result = text.replaceAllMapped(
+      RegExp(r'(\d+)\s+(?:точка|запятая)\s+(\d+)'),
+      (m) => '${m.group(1)}.${m.group(2)}',
+    );
+    result = result.replaceAllMapped(
+      RegExp(r'(\d+)\s+с\s+половиной'),
+      (m) => '${m.group(1)}.5',
+    );
+    return result;
   }
 
   static double? parseWeight(String input) {
