@@ -62,6 +62,12 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   bool _wakeWordEnabled = false;
   bool _wasWakeWordManuallyEnabled = false; // Пользователь вручную включил wake word
   String _wakeWordHeard = ''; // Что услышал wake word сервис
+
+  // Task 279: одна фраза приходит и partial, и final результатом (2-3
+  // события) — каждое запускало «Слушаю» и старт STT заново. Пока сессия
+  // команды активна, повторные события и перезапуск Vosk игнорируются.
+  bool _wakeWordSessionActive = false;
+  Timer? _wakeSessionTimer;
   
   // Автоозвучивание результатов
   bool _autoSpeakResult = true;
@@ -110,6 +116,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       setState(() => _isListening = isListening);
       // Когда STT остановился — перезапускаем Vosk если нужно
       if (wasListening && !isListening) {
+        // Task 279: сессия команды завершилась — снимаем блокировку и
+        // возвращаем wake word.
+        _wakeWordSessionActive = false;
+        _wakeSessionTimer?.cancel();
         _restartWakeWordIfNeeded();
       }
     });
@@ -189,6 +199,18 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     // Task 264, ревью п.17: события singleton-сервиса могут прилететь,
     // когда экран уже разобран (async-gap) — setState только живому State.
     if (!mounted) return;
+    // Task 279: partial и final одной фразы приходят отдельными событиями.
+    if (_wakeWordSessionActive) {
+      debugPrint('🎯 Wake word duplicate ignored (session active)');
+      return;
+    }
+    _wakeWordSessionActive = true;
+    // Страховка: если STT так и не пришлёт конец сессии, не залипаем навсегда.
+    _wakeSessionTimer?.cancel();
+    _wakeSessionTimer = Timer(const Duration(seconds: 25), () {
+      _wakeWordSessionActive = false;
+    });
+
     debugPrint('🎯 Wake word detected!');
     // Клавиатура не должна перекрывать диалог и распознавание.
     _dismissKeyboard();
@@ -204,7 +226,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     // НЕ сбрасываем _wasWakeWordManuallyEnabled — он нужен для перезапуска
     
     // Используем callback вместо hardcoded delay — ждём реального освобождения микрофона
+    var micHandled = false; // нативный слой может вызвать callback несколько раз
     _wakeWordService.setMicReleaseCallback(() async {
+      if (micHandled) return;
+      micHandled = true;
       _wakeWordService.clearMicReleaseCallback();
       // ⚠️ Фикс B-2: ранее использовался Future.delayed(500мс), которого
       // недостаточно для произнесения слова «Слушаю». TTS с awaitSpeakCompletion(true)
@@ -244,6 +269,15 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     _isTransitioning = true;
 
     try {
+      if (_wakeWordSessionActive) {
+        // Нажали кнопку во время wake-сессии (она показывает «выкл»):
+        // отменяем ожидающий старт STT и возвращаем обычный тумблер.
+        _wakeWordSessionActive = false;
+        _wakeSessionTimer?.cancel();
+        _wakeWordService.clearMicReleaseCallback();
+        await _speechService.stopListening();
+        if (!mounted) return;
+      }
       _wakeWordEnabled = !_wakeWordEnabled;
       _wasWakeWordManuallyEnabled = _wakeWordEnabled; // Запоминаем ручное включение
       
@@ -693,6 +727,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   /// Перезапускает wake word (Vosk) если пользователь ранее его включил
   /// Вызывается после завершения STT сессии
   void _restartWakeWordIfNeeded() {
+    // Task 279: пока идёт wake-сессия команды, Vosk не перезапускаем.
+    if (_wakeWordSessionActive) return;
     if (!_wasWakeWordManuallyEnabled) return;
     if (_isListening) return; // STT ещё слушает
     if (_handsFreeMode) return; // Hands-free режим активен
@@ -883,6 +919,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
     // Отменяем отложенные таймеры
     _wakeWordRestartTimer?.cancel();
+    _wakeSessionTimer?.cancel(); // Task 279
     // Task 264, ревью п.10: отложенные колбэки озвучки/автоскролла
     // умирают вместе с экраном
     _autoSpeakTimer?.cancel();

@@ -111,6 +111,23 @@ class VoskWakeWordService(private val context: Context) {
         }
     }
 
+    // Task 279: partial/result/final одной фразы приходили отдельными
+    // событиями (2-3 запуска «Слушаю» и STT на одну фразу). Дедуп по времени.
+    private var lastWakeSentAt = 0L
+
+    private fun sendWakeWordDetected(logMessage: String) {
+        val now = System.currentTimeMillis()
+        if (now - lastWakeSentAt < 2000L) {
+            Log.d(TAG, "Wake duplicate suppressed: $logMessage")
+            return
+        }
+        lastWakeSentAt = now
+        mainHandler.post {
+            Log.i(TAG, logMessage)
+            onWakeWordDetected?.invoke()
+        }
+    }
+
     private val recognitionListener = object : RecognitionListener {
         override fun onPartialResult(hypothesis: String?) {
             val text = parseJsonField(hypothesis, "text") ?: hypothesis ?: ""
@@ -118,28 +135,19 @@ class VoskWakeWordService(private val context: Context) {
                 mainHandler.post { onPartialResult?.invoke(text) }
             }
             if (hypothesis != null && containsWakeWord(hypothesis)) {
-                mainHandler.post {
-                    Log.i(TAG, "Wake word detected in partial: $hypothesis")
-                    onWakeWordDetected?.invoke()
-                }
+                sendWakeWordDetected("Wake word detected in partial: $hypothesis")
             }
         }
 
         override fun onResult(hypothesis: String?) {
             if (hypothesis != null && containsWakeWord(hypothesis)) {
-                mainHandler.post {
-                    Log.i(TAG, "Wake word detected in result: $hypothesis")
-                    onWakeWordDetected?.invoke()
-                }
+                sendWakeWordDetected("Wake word detected in result: $hypothesis")
             }
         }
 
         override fun onFinalResult(hypothesis: String?) {
             if (hypothesis != null && containsWakeWord(hypothesis)) {
-                mainHandler.post {
-                    Log.i(TAG, "Wake word detected in final: $hypothesis")
-                    onWakeWordDetected?.invoke()
-                }
+                sendWakeWordDetected("Wake word detected in final: $hypothesis")
             }
         }
 
