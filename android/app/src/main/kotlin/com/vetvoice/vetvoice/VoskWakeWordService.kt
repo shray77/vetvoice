@@ -8,7 +8,6 @@ import android.util.Log
 import kotlinx.coroutines.*
 import kotlin.coroutines.coroutineContext
 import org.json.JSONObject
-import org.vosk.Grammar
 import org.vosk.Model
 import org.vosk.Recognizer
 import org.vosk.android.RecognitionListener
@@ -102,7 +101,8 @@ class VoskWakeWordService(private val context: Context) {
                 grammarJson.append('"').append(phrases[i]).append('"')
             }
             grammarJson.append("]")
-            Recognizer(model, SAMPLE_RATE, Grammar(grammarJson.toString())).also {
+            // API Vosk: грамматика - JSON-строка, а не отдельный класс.
+            Recognizer(model, SAMPLE_RATE, grammarJson.toString()).also {
                 Log.i(TAG, "Wake recognizer with grammar")
             }
         } catch (e: Throwable) {
