@@ -2,8 +2,8 @@
  "total": 2161,
  "counts": {
   "blocked": 1766,
-  "calc_ready_candidate": 386,
-  "registry_only": 9
+  "calc_ready_candidate": 393,
+  "registry_only": 2
  },
  "items": [
   {
@@ -10819,7 +10819,7 @@
   },
   {
    "name": "ИзоНик",
-   "status": "registry_only",
+   "status": "calc_ready_candidate",
    "official_register": {
     "source": "http://www.dvpn.gov.by/uploads/files/restry/Preparaty/vp-08.12.2026.xlsx",
     "register_name": "ИзоНик",
@@ -17526,7 +17526,7 @@
   },
   {
    "name": "Марбосан-100",
-   "status": "registry_only",
+   "status": "calc_ready_candidate",
    "official_register": {
     "source": "http://www.dvpn.gov.by/uploads/files/restry/Preparaty/vp-08.12.2026.xlsx",
     "register_name": "Марбосан-100",
@@ -26095,7 +26095,7 @@
   },
   {
    "name": "Салиномицин 12-ТРВ",
-   "status": "registry_only",
+   "status": "calc_ready_candidate",
    "official_register": {
     "source": "http://www.dvpn.gov.by/uploads/files/restry/Preparaty/vp-08.12.2026.xlsx",
     "register_name": "Салиномицин 12-ТРВ",
@@ -27938,7 +27938,7 @@
   },
   {
    "name": "Стрептовик",
-   "status": "registry_only",
+   "status": "calc_ready_candidate",
    "official_register": {
     "source": "http://www.dvpn.gov.by/uploads/files/restry/Preparaty/vp-08.12.2026.xlsx",
     "register_name": "Стрептовик",
@@ -31263,7 +31263,7 @@
   },
   {
    "name": "Тилмиксол",
-   "status": "registry_only",
+   "status": "calc_ready_candidate",
    "official_register": {
     "source": "http://www.dvpn.gov.by/uploads/files/restry/Preparaty/vp-08.12.2026.xlsx",
     "register_name": "Тилмиксол",
@@ -35956,7 +35956,7 @@
   },
   {
    "name": "Фостил",
-   "status": "registry_only",
+   "status": "calc_ready_candidate",
    "official_register": {
     "source": "http://www.dvpn.gov.by/uploads/files/restry/Preparaty/vp-08.12.2026.xlsx",
     "register_name": "Фостил",
@@ -38445,7 +38445,7 @@
   },
   {
    "name": "Эверодокс WSP",
-   "status": "registry_only",
+   "status": "calc_ready_candidate",
    "official_register": {
     "source": "http://www.dvpn.gov.by/uploads/files/restry/Preparaty/vp-08.12.2026.xlsx",
     "register_name": "Эверодокс WSP",
