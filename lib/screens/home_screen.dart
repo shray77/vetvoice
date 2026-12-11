@@ -662,10 +662,33 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
     // Обрабатываем вес
     if (result.hasWeight) {
-      _weightController.text = result.weight!.toInt().toString();
-      _vetProvider.setWeight(result.weight!);
-      _validateWeight(result.weight!);
+      // toInt() терял дробную часть: «сто с половиной» показывалось как 100,
+      // хотя в расчёт уходило 100.5.
+      final weight = result.weight!;
+      _weightController.text = weight == weight.roundToDouble()
+          ? weight.toInt().toString()
+          : weight.toString();
+      _vetProvider.setWeight(weight);
+      _validateWeight(weight);
       somethingChanged = true;
+    }
+
+    // Обрабатываем беременность/лактацию
+    if (result.pregnancy != null) {
+      _vetProvider.setPregnancyPeriod(result.pregnancy!);
+      somethingChanged = true;
+      final label = switch (result.pregnancy!) {
+        PregnancyPeriod.early => 'беременность (1/3)',
+        PregnancyPeriod.mid => 'беременность (2/3)',
+        PregnancyPeriod.late => 'беременность (3/3)',
+        PregnancyPeriod.lactating => 'лактация',
+        PregnancyPeriod.notPregnant => 'не беременна',
+      };
+      setState(() {
+        _voiceHint = _voiceHint.isEmpty
+            ? 'Период: $label'
+            : '$_voiceHint, период: $label';
+      });
     }
 
     // Обрабатываем препарат
@@ -705,6 +728,12 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     }
 
     setState(() {});
+
+    // Task 280: после голосового расчёта прокручиваем к карточке результата,
+    // чтобы её не пришлось искать вручную.
+    if (somethingChanged && _vetProvider.result.hasResult) {
+      _scrollToResult();
+    }
 
     // Если что-то изменилось и есть результат - озвучиваем
     if (somethingChanged && _vetProvider.result.hasResult && _autoSpeakResult) {
@@ -1639,7 +1668,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             ),
           ),
           onChanged: _onWeightChanged,
-          onSubmitted: (_) => _dismissKeyboard(),
+          onSubmitted: (_) {
+            _dismissKeyboard();
+            // Task 280: «готово» в поле веса — сразу к результату.
+            if (_vetProvider.result.hasResult) _scrollToResult();
+          },
         ),
         
         // Быстрые кнопки веса для животного

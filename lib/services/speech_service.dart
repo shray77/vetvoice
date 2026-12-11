@@ -5,6 +5,7 @@ import 'package:speech_to_text/speech_to_text.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_recognition_error.dart';
 import 'gigaam_service.dart';
+import '../models/drug.dart' show PregnancyPeriod;
 
 /// Сервис для работы с голосом (Speech-to-Text и Text-to-Speech)
 /// Оптимизирован для hands-free использования ветеринарами
@@ -89,10 +90,10 @@ class SpeechService {
   // раньше, listenFor - только страховка от зависания. Диктовать можно без
   // пауз между фразами: одна сессия держит до 15 с непрерывной речи.
   static const Duration _kListenFor = Duration(seconds: 15);
-  // Task 271: 3 с обрывали фразу на естественной паузе («телка молодая
-  // амоксицилин 300кг...» → слышно только «телка 300»). 4 с — компромисс:
-  // длинная пауза ещё делит фразу, но задумчивость врача её не режет.
-  static const Duration _kPauseFor = Duration(seconds: 4);
+  // Task 271/280: 3 с обрывали фразу на естественной паузе («телка молодая
+  // амоксицилин 300кг...» → слышно только «телка 300»). 5 с даёт договорить,
+  // а потолок listenFor (15 с) не даёт сессии висеть.
+  static const Duration _kPauseFor = Duration(seconds: 5);
 
   static const String _kRestartAfterTts = 'afterTts';
   static const String _kRestartAfterResult = 'afterResult';
@@ -1369,8 +1370,15 @@ class VoiceInputParser {
           .where((w) => w.length >= 4)  // короткие слова (предлоги) пропускаем
           .toList();
 
+      // Task 280: раньше выбирался первый препарат с минимальной дистанцией
+      // ОДНОГО слова. Общее слово («макс», «форте», «плюс») давало dist=0 и
+      // перебивало точное длинное совпадение: «гранула макс» → «Энростин макс»,
+      // «амоксицилин» мог уступить созвучной вакцине. Теперь счёт =
+      // длина совпавшего слова − штраф за расстояние: длинное точное
+      // совпадение всегда сильнее короткого.
       String? bestDrug;
-      int bestDistance = 999;
+      int bestScore = 0;
+      String bestWord = '';
       for (final drug in availableDrugs) {
         final drugLower = drug.toLowerCase();
         // Берём первое слово из названия препарата (без ®, цифр, скобок)
@@ -1383,19 +1391,32 @@ class VoiceInputParser {
 
         for (final drugWord in drugWords) {
           for (final inputWord in words) {
-            final dist = _levenshtein(drugWord, inputWord);
-            // Допускаем 1-2 опечатки для коротких, 2-3 для длинных
+            var dist = _levenshtein(drugWord, inputWord);
+            // Опечатка допустима по длине слова…
             final threshold = drugWord.length >= 8 ? 3 : 2;
-            if (dist <= threshold && dist < bestDistance) {
-              bestDistance = dist;
+            // …а префикс (гранула ⊂ грануламакс) считается точным.
+            if ((drugWord.length >= 5 && inputWord.length >= 5) &&
+                (drugWord.startsWith(inputWord) ||
+                    inputWord.startsWith(drugWord))) {
+              dist = 0;
+            } else if (dist > threshold) {
+              continue;
+            }
+            final matched = drugWord.length < inputWord.length
+                ? drugWord.length
+                : inputWord.length;
+            final score = matched * 10 - dist * 15;
+            if (score > bestScore) {
+              bestScore = score;
               bestDrug = drug;
+              bestWord = drugWord;
             }
           }
         }
       }
 
       if (bestDrug != null) {
-        debugPrint('🎤 Fuzzy match: "$bestDrug" (distance=$bestDistance) для ввода "$input"');
+        debugPrint('🎤 Fuzzy match: "$bestDrug" (слово «$bestWord», score=$bestScore) для ввода "$input"');
         return DrugMatch(
           inn: bestDrug,
           matchedAlias: bestDrug,
@@ -1761,6 +1782,38 @@ class VoiceInputParser {
   }
 
   /// Парсит вес из голосового ввода
+  /// Task 280: беременность/лактация из фразы. Срок в трети беременности
+  /// понимается только при явном указании, иначе середина (флаг
+  /// «беременна» от этого не зависит).
+  static PregnancyPeriod? findPregnancyPeriod(String input) {
+    final lower = input.toLowerCase();
+    bool has(List<String> words) => words.any(lower.contains);
+
+    if (has(['не беремен', 'не стельн', 'не супорос', 'пустая'])) {
+      return PregnancyPeriod.notPregnant;
+    }
+    if (has(['лактирующ', 'кормящ', 'подсосн', 'лактаци'])) {
+      return PregnancyPeriod.lactating;
+    }
+    if (has(['первая треть', 'первый триместр', 'ранний срок'])) {
+      return PregnancyPeriod.early;
+    }
+    if (has(['третья треть', 'третий триместр', 'поздний срок', 'на сносях', 'глубоко стельн'])) {
+      return PregnancyPeriod.late;
+    }
+    if (has(['вторая треть', 'второй триместр', 'середина'])) {
+      return PregnancyPeriod.mid;
+    }
+    // Полные основы: «жереб» поймал бы «жеребёнка», «котн» — «кот на…».
+    if (has([
+      'беремен', 'стельн', 'супорос', 'жеребая', 'жеребость', 'котная',
+      'щенная', 'суягная',
+    ])) {
+      return PregnancyPeriod.mid;
+    }
+    return null;
+  }
+
   // Task 276: GigaAM диктует числа СЛОВАМИ («четыреста килограмм»), а все
   // парсеры ждут цифры — вес «слышался, но не ставился». Числительные
   // нормализуются в цифры до разбора.
@@ -2020,6 +2073,7 @@ class VoiceInputParser {
     final gender = findGender(normalized);
     final age = findAge(normalized);
     final herdCount = parseHerdCount(normalized);
+    final pregnancy = findPregnancyPeriod(normalized);
     
     return VoiceInputResult(
       weight: weight,
@@ -2028,6 +2082,7 @@ class VoiceInputParser {
       genderMatch: gender,
       ageMatch: age,
       herdCount: herdCount,
+      pregnancy: pregnancy,
       rawText: input,
     );
   }
@@ -2104,6 +2159,7 @@ class VoiceInputResult {
   final GenderMatch? genderMatch;
   final AgeMatch? ageMatch;
   final int? herdCount;
+  final PregnancyPeriod? pregnancy;
   final String rawText;
 
   const VoiceInputResult({
@@ -2113,6 +2169,7 @@ class VoiceInputResult {
     this.genderMatch,
     this.ageMatch,
     this.herdCount,
+    this.pregnancy,
     required this.rawText,
   });
 
@@ -2122,6 +2179,7 @@ class VoiceInputResult {
   bool get hasGender => genderMatch != null;
   bool get hasAge => ageMatch != null;
   bool get hasHerdCount => herdCount != null && herdCount! > 0;
+  bool get hasPregnancy => pregnancy != null;
 
   /// Генерирует текст подсказки для пользователя
   String getHint() {
