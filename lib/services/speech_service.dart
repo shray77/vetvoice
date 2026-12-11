@@ -1761,6 +1761,70 @@ class VoiceInputParser {
   }
 
   /// Парсит вес из голосового ввода
+  // Task 276: GigaAM диктует числа СЛОВАМИ («четыреста килограмм»), а все
+  // парсеры ждут цифры — вес «слышался, но не ставился». Числительные
+  // нормализуются в цифры до разбора.
+  static const Map<String, int> _numberWords = {
+    'ноль': 0, 'нуль': 0,
+    'один': 1, 'одна': 1, 'одно': 1, 'два': 2, 'две': 2, 'три': 3,
+    'четыре': 4, 'пять': 5, 'шесть': 6, 'семь': 7, 'восемь': 8, 'девять': 9,
+    'десять': 10, 'одиннадцать': 11, 'двенадцать': 12, 'тринадцать': 13,
+    'четырнадцать': 14, 'пятнадцать': 15, 'шестнадцать': 16,
+    'семнадцать': 17, 'восемнадцать': 18, 'девятнадцать': 19,
+    'двадцать': 20, 'тридцать': 30, 'сорок': 40, 'пятьдесят': 50,
+    'шестьдесят': 60, 'семьдесят': 70, 'восемьдесят': 80, 'девяносто': 90,
+    'сто': 100, 'двести': 200, 'триста': 300, 'четыреста': 400,
+    'пятьсот': 500, 'шестьсот': 600, 'семьсот': 700, 'восемьсот': 800,
+    'девятьсот': 900,
+  };
+
+  static const Map<String, int> _numberMultipliers = {
+    'тысяча': 1000, 'тысячи': 1000, 'тысяч': 1000,
+    'миллион': 1000000, 'миллиона': 1000000, 'миллионов': 1000000,
+  };
+
+  /// Заменяет последовательности числительных словами на цифры:
+  /// «четыреста килограмм» → «400 килограмм», «три тысячи голов» →
+  /// «3000 голов», «двадцать пять» → «25».
+  static String _normalizeNumberWords(String input) {
+    final words = input.split(' ');
+    final out = <String>[];
+    var i = 0;
+    while (i < words.length) {
+      String bare(String w) =>
+          w.toLowerCase().replaceAll(RegExp(r'[^а-яё]'), '');
+      if (_numberWords.containsKey(bare(words[i])) ||
+          _numberMultipliers.containsKey(bare(words[i]))) {
+        var total = 0;
+        var current = 0;
+        var j = i;
+        while (j < words.length) {
+          final w = bare(words[j]);
+          final n = _numberWords[w];
+          final m = _numberMultipliers[w];
+          if (n != null) {
+            current += n;
+            j++;
+          } else if (m != null) {
+            total += (current == 0 ? 1 : current) * m;
+            current = 0;
+            j++;
+          } else {
+            break;
+          }
+        }
+        if (j > i) {
+          out.add('${total + current}');
+          i = j;
+          continue;
+        }
+      }
+      out.add(words[i]);
+      i++;
+    }
+    return out.join(' ');
+  }
+
   static double? parseWeight(String input) {
     final lower = input.toLowerCase();
 
@@ -1875,12 +1939,14 @@ class VoiceInputParser {
 
   /// Полный парсинг голосового ввода
   static VoiceInputResult parse(String input, {List<String>? availableDrugs}) {
-    final weight = parseWeight(input);
-    final drug = findDrug(input, availableDrugs);
-    final animal = findAnimal(input);
-    final gender = findGender(input);
-    final age = findAge(input);
-    final herdCount = parseHerdCount(input);
+    // Числительные словами → цифры (вес, возраст, поголовье).
+    final normalized = _normalizeNumberWords(input);
+    final weight = parseWeight(normalized);
+    final drug = findDrug(normalized, availableDrugs);
+    final animal = findAnimal(normalized);
+    final gender = findGender(normalized);
+    final age = findAge(normalized);
+    final herdCount = parseHerdCount(normalized);
     
     return VoiceInputResult(
       weight: weight,
