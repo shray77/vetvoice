@@ -7,10 +7,10 @@
   },
   "totals": {
     "manual_verified_calc_ready": 5,
-    "calc_ready_verified_candidate": 769,
+    "calc_ready_verified_candidate": 770,
     "registry_only": 3,
     "blocked_not_relevant": 0,
-    "total_foreign": 777
+    "total_foreign": 778
   },
   "notes": [
     "calc_ready_verified_candidate = automated check passed: official Vetsnab instruction, dosing section has per-kg/per-animal dose, route+species present, concentration present when mg/kg. Still needs human review before import.",
@@ -27195,6 +27195,32 @@
         "ld50_only": false
       },
       "notes": "Foreign (Belarus no_exact_instruction_found). Not added to main base. Dedupe checked."
+    },
+    {
+      "original_name": "Закрыть",
+      "name": "Закрыть",
+      "status": "calc_ready_verified_candidate",
+      "origin": "eaeu_vetsnab_catalog",
+      "registration_number": null,
+      "source_url": "https://vetsnab.info/vetpreparaty/fenomiks/",
+      "source": "vetsnab.info official instruction page",
+      "dose_hits": [
+        "0,5 г/кг"
+      ],
+      "dose_text_quote_verbatim": "номикс рыбам в период нереста определяет лечащий ветеринарный врач на основании оценки отношения ожидаемой пользы к возможному риску его применения.  15. Феномикс применяют в дозе 0,5 г/кг массы рыб групповым способом с кормом.  Смесь корма с препаратом готовят на комбикормовом заводе, используя любые режимы грануляции или экструзии, или в хозяйстве путем ввода в корм лекарственного препарата из расчета 25 кг/т корма и скармливают рыбам разовой дачей в количестве 2% от их массы.  Либ",
+      "withdrawal_quote": null,
+      "verification": {
+        "status": "verified",
+        "source_host": "vetsnab.info",
+        "name_match": true,
+        "dose_hits": [
+          "0,5 г/кг"
+        ],
+        "dose_quote_verbatim": "номикс рыбам в период нереста определяет лечащий ветеринарный врач на основании оценки отношения ожидаемой пользы к возможному риску его применения.  15. Феномикс применяют в дозе 0,5 г/кг массы рыб групповым способом с кормом.  Смесь корма с препаратом готовят на комбикормовом заводе, используя любые режимы грануляции или экструзии, или в хозяйстве путем ввода в корм лекарственного препарата из расчета 25 кг/т корма и скармливают рыбам разовой дачей в количестве 2% от их массы.  Либ",
+        "withdrawal_quote": null,
+        "ld50_only": false
+      },
+      "notes": "Vetsnab catalog harvest. Not in main base. Dedupe checked."
     }
   ],
   "registry_only": [
