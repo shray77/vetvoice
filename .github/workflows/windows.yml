@@ -35,6 +35,18 @@ jobs:
       - name: Download pub deps
         run: flutter pub get
 
+      - name: VS diagnostics
+        shell: pwsh
+        run: |
+          $vs = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          if (Test-Path $vs) {
+            "installs:"
+            & $vs -products * -property installationPath
+            "with C++ tools:"
+            & $vs -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationVersion
+          } else { "no vswhere" }
+          flutter doctor -v
+
       - name: Generate Windows runner
         # Добавляет только windows/ (+ .metadata); lib/ и тесты не трогает.
         run: flutter create --platforms=windows --project-name vetvoice_ai .
