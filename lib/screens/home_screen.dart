@@ -8,6 +8,7 @@ import '../services/speech_service.dart';
 import '../services/wake_word_service.dart';
 import '../utils/app_theme.dart';
 import '../utils/decimal_input.dart';
+import '../utils/platform.dart';
 import '../services/screen_keep_awake.dart';
 // Фаза 3: хаптик на значимых касаниях (wake word и избранное)
 import '../widgets/common/haptics.dart';
@@ -178,7 +179,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     // скачивание (46 МБ) идёт фоном, статус живёт в настройках. Раньше
     // await здесь блокировал старт на ~7 с (3 ретрая по 2-4 с), даже когда
     // модель в принципе не была готова — пользователь видел «загрузку баз».
-    unawaited(_wakeWordService.initialize());
+    if (isMobilePlatform) {
+      unawaited(_wakeWordService.initialize());
+    }
     // Task 265: модель GigaAM могла быть скачана в прошлой сессии — натив
     // стартует в IDLE, и без этого вызова UI показывал «не загружена» до
     // ручного нажатия «Загрузить».
@@ -1056,14 +1059,19 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         // Свайп по контенту (в т.ч. на экране расчёта) убирает клавиатуру.
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: const EdgeInsets.all(AppTheme.paddingMedium),
-        child: Column(
+        // На широких экранах (ПК/планшет) контент не растягивается на всю
+        // ширину окна: колонка по центру до 1000dp.
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1000),
+            child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildHeader(),
           const SizedBox(height: 16),
           
-          // Hands-free режим переключатель
-          _buildHandsFreeToggle(),
+          // Hands-free режим переключатель (только мобильные платформы)
+          if (isMobilePlatform) _buildHandsFreeToggle(),
           
           const SizedBox(height: 24),
           _buildAnimalSelector(),
@@ -1115,7 +1123,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           
           const SizedBox(height: 24),
         ],
-      ),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -1233,8 +1243,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             Row(
               children: [
                 // Кнопка wake word - слушает "ВетВойс" как Ok Google
-                _buildWakeWordButton(),
-                const SizedBox(width: 4),
+                // (только мобильные: Vosk-канал есть лишь в Android/iOS).
+                if (isMobilePlatform) ...[
+                  _buildWakeWordButton(),
+                  const SizedBox(width: 4),
+                ],
                 // Кнопка автоозвучивания
                 IconButton(
                   onPressed: () => setState(() => _autoSpeakResult = !_autoSpeakResult),
@@ -1598,22 +1611,37 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
         ),
         const SizedBox(height: 12),
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3,
-            crossAxisSpacing: 12,
-            mainAxisSpacing: 12,
-            childAspectRatio: 1.0,
-          ),
-          itemCount: animals.length,
-          itemBuilder: (context, index) {
-            final animal = animals[index];
-            return AnimalCard(
-              animal: animal,
-              isSelected: _vetProvider.selectedAnimalId == animal.id,
-              onTap: () => _onAnimalSelected(animal.id),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            // Телефон: ровно 3 колонки как раньше (голдены не дрейфуют).
+            // Десктоп/планшет: компактные тайлы вместо растянутых на
+            // пол-экрана карточек.
+            final delegate = constraints.maxWidth < 600
+                ? const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    childAspectRatio: 1.0,
+                  )
+                : const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: 140,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    childAspectRatio: 1.0,
+                  );
+            return GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: delegate,
+              itemCount: animals.length,
+              itemBuilder: (context, index) {
+                final animal = animals[index];
+                return AnimalCard(
+                  animal: animal,
+                  isSelected: _vetProvider.selectedAnimalId == animal.id,
+                  onTap: () => _onAnimalSelected(animal.id),
+                );
+              },
             );
           },
         ),
