@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import '../providers/vet_provider.dart';
 import '../utils/app_theme.dart';
+import '../utils/dose_rounding.dart';
 import '../theme/ds.dart';
 import 'interaction_warning.dart';
 import '../services/favorites_service.dart';  // 🆕
@@ -60,6 +62,59 @@ class _ResultCardState extends State<ResultCard> {
     if (oldWidget.result != widget.result) {
       _savedToHistory = false;
     }
+  }
+
+  /// Task 282: «Ошибка в данных?» — без серверов: собираем контекст,
+  /// копируем в буфер, врач вставляет его в issue на GitHub.
+  void _reportDataError() {
+    final result = widget.result;
+    final drug = result.calcDrug;
+    final details = <String>[
+      'Препарат: ${drug?.name ?? result.drugName}'
+          '${drug != null ? ' (id ${drug.id})' : ''}',
+      if (drug != null && drug.inn.isNotEmpty) 'МНН: ${drug.inn}',
+      'Животное: ${widget.animalName ?? '—'}',
+      'Вес: ${widget.weightKg?.toStringAsFixed(2) ?? '—'} кг',
+      'Доза в карточке: ${result.formattedVolume}',
+      if (drug != null && drug.concentration > 0)
+        'Концентрация: ${drug.concentration} ${drug.concentrationUnit}',
+      if (drug != null && drug.doseUnit.isNotEmpty) 'Единица дозы: ${drug.doseUnit}',
+      'Версия приложения: 1.30.x (см. Настройки → О приложении)',
+    ].join('\n');
+
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Ошибка в данных?'),
+        content: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                  'Скопируйте описание и приложите его к issue на GitHub '
+                  '(shray77/vetvoice): так данные можно сверить с инструкцией.'),
+              const SizedBox(height: 12),
+              SelectableText(details,
+                  style: const TextStyle(fontSize: 12, fontFamily: 'monospace')),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () async {
+              await Clipboard.setData(ClipboardData(text: details));
+              if (ctx.mounted) Navigator.of(ctx).pop();
+            },
+            child: const Text('Скопировать'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Закрыть'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -339,6 +394,23 @@ class _ResultCardState extends State<ResultCard> {
                           ),
                       ],
                     ),
+                    // Task 282: реальный инструмент под рукой.
+                    if (!widget.result.isFixedDose &&
+                        DoseRounding.hint(
+                                widget.result.volume, widget.result.unit) !=
+                            null) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        DoseRounding.hint(
+                            widget.result.volume, widget.result.unit)!,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          color: AppTheme.textSecondary,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
                     if (widget.result.note.isNotEmpty) ...[
                       const SizedBox(height: 8),
                       Text(
@@ -369,7 +441,24 @@ class _ResultCardState extends State<ResultCard> {
                   ],
                 ),
               ),
-              
+
+              // Task 282: репорт об ошибке в данных без серверов — текст
+              // копируется в буфер, его вставляют в issue на GitHub.
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  onPressed: _reportDataError,
+                  icon: Icon(Icons.flag_outlined, size: 16, color: faint),
+                  label: Text('Ошибка в данных?',
+                      style: TextStyle(fontSize: 12, color: faint)),
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    minimumSize: const Size(0, 32),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                ),
+              ),
+
               // Метод и частота
               const SizedBox(height: 12),
               Row(

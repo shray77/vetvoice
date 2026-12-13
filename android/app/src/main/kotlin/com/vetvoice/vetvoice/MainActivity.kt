@@ -14,6 +14,7 @@ class MainActivity : FlutterActivity() {
         private const val TAG = "MainActivity"
         private const val CHANNEL = "com.vetvoice.vosk"
         private const val CHANNEL_GIGAAM = "com.vetvoice.gigaam" // 🆕 v1.20.0: офлайн STT GigaAM (Сбер)
+        private const val CHANNEL_SCREEN = "com.vetvoice.vetvoice/screen" // Task 282: активный экран
         private const val PERMISSION_REQUEST_CODE = 1001
     }
 
@@ -38,6 +39,26 @@ class MainActivity : FlutterActivity() {
         }
         methodChannel = MethodChannel(engine.dartExecutor.binaryMessenger, CHANNEL)
         voskService = VoskWakeWordService(this)
+
+        // Task 282: «активный экран» на время голосового ввода / wake word.
+        // FLAG_KEEP_SCREEN_ON снимается сам при уходе приложения в фон.
+        MethodChannel(engine.dartExecutor.binaryMessenger, CHANNEL_SCREEN)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "setKeepScreenOn" -> {
+                        val on = call.arguments as? Boolean ?: false
+                        runOnUiThread {
+                            if (on) {
+                                window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                            } else {
+                                window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                            }
+                        }
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
 
         methodChannel?.setMethodCallHandler { call, result ->
             when (call.method) {

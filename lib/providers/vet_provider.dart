@@ -966,6 +966,12 @@ class VetProvider {
     
     final doseResult = _calculateFromRegistry(drug);
     _result = doseResult;
+    // Task 282: те же корректировки для реестрового пути.
+    final adjustments = _doseAdjustmentNotes(drug.inn);
+    if (adjustments.isNotEmpty) {
+      _result = _result.copyWith(
+          contraindications: [..._result.contraindications, ...adjustments]);
+    }
   }
 
   /// === НОВОЕ: Проверяет взаимодействия для выбранных препаратов ===
@@ -1391,6 +1397,44 @@ class VetProvider {
     return fixedDose.entries.map((e) => '${e.key}: ${e.value}').join('\n');
   }
 
+  /// Task 282: корректировки доз (беременность/лактация/возраст) как
+  /// предупреждения, а НЕ молчаливая правка числа: в базе текстовые факторы
+  /// («0.5–0.75»), а не машинные коэффициенты, и менять дозу без явного
+  /// решения врача опаснее, чем показать совет. Почки/печень/сердце требуют
+  /// лабораторных данных, которых в форме нет.
+  List<String> _doseAdjustmentNotes(String inn) {
+    final db = _doseAdjustmentDatabase;
+    if (db == null || inn.isEmpty) return const [];
+    final notes = <String>[];
+
+    if (_gender == Gender.female && _pregnancyPeriod.isPregnant) {
+      final status = db.pregnancy?.checkPregnancy(inn);
+      if (status != null) notes.add('⚖ Беременность: $status');
+    }
+    if (_gender == Gender.female &&
+        _pregnancyPeriod == PregnancyPeriod.lactating) {
+      final lactation = db.pregnancy?.lactationNotes;
+      if (lactation != null && lactation.isNotEmpty) {
+        notes.add('⚖ Лактация: ${lactation.first}');
+      }
+    }
+    final age = db.age;
+    if (age != null) {
+      final group = _ageMonths <= 2
+          ? age.neonates
+          : _ageMonths <= 6
+              ? age.pediatric
+              : _ageMonths >= 96
+                  ? age.geriatric
+                  : null;
+      if (group != null) {
+        final text = (group.doseAdjustment ?? group.description).trim();
+        if (text.isNotEmpty) notes.add('⚖ Возраст: $text');
+      }
+    }
+    return notes;
+  }
+
   void _recalculate() {
     final drug = _selectedCalcDrug;
     final animal = selectedAnimal;
@@ -1500,7 +1544,10 @@ class VetProvider {
       withdrawalDays: drug.withdrawalDays,
       withdrawalText: drug.withdrawalText,
       warning: _weightValidation?.warning ?? '',
-      contraindications: contraResult.warnings,
+      contraindications: [
+        ...contraResult.warnings,
+        ..._doseAdjustmentNotes(drug.inn),
+      ],
       riskWarnings: contraResult.riskWarnings,
       sideEffects: allSideEffects,
       hasDosage: doseCalc.hasCalculation,

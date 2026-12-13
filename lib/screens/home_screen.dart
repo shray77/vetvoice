@@ -8,6 +8,7 @@ import '../services/speech_service.dart';
 import '../services/wake_word_service.dart';
 import '../utils/app_theme.dart';
 import '../utils/decimal_input.dart';
+import '../services/screen_keep_awake.dart';
 // Фаза 3: хаптик на значимых касаниях (wake word и избранное)
 import '../widgets/common/haptics.dart';
 import '../widgets/animal_card.dart';
@@ -114,6 +115,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       // может выстрелить событием уже после dispose виджета.
       if (!mounted) return;
       setState(() => _isListening = isListening);
+      _syncKeepAwake();
       // Когда STT остановился — перезапускаем Vosk если нужно
       if (wasListening && !isListening) {
         // Task 279: сессия команды завершилась — снимаем блокировку и
@@ -141,6 +143,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       // после dispose виджета.
       if (!mounted) return;
       setState(() {});
+      _syncKeepAwake();
     });
     _onWakeWordErrorSub = _wakeWordService.onError.listen(_handleWakeWordError);
     _onWakeWordPartialSub = _wakeWordService.onPartialResult.listen(_handleWakeWordPartial);
@@ -223,6 +226,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       _wakeWordAnimationController.stop();
       _wakeWordAnimationController.reset();
     });
+    _syncKeepAwake(); // Task 282: идёт сессия команды
     // НЕ сбрасываем _wasWakeWordManuallyEnabled — он нужен для перезапуска
     
     // Используем callback вместо hardcoded delay — ждём реального освобождения микрофона
@@ -327,6 +331,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       setState(() {});
     } finally {
       _isTransitioning = false;
+      _syncKeepAwake(); // Task 282: экран активен, пока идёт голосовой режим
     }
   }
 
@@ -430,6 +435,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       setState(() {});
     } finally {
       _isTransitioning = false;
+      _syncKeepAwake(); // Task 282: экран активен, пока идёт голосовой режим
     }
   }
 
@@ -792,6 +798,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             _wakeWordEnabled = true;
             _wakeWordAnimationController.repeat();
           });
+          _syncKeepAwake();
         }
       });
     });
@@ -849,6 +856,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         _speechService.startListening();
       }
     }
+    _syncKeepAwake(); // Task 282
   }
 
   void _onAnimalSelected(String animalId) {
@@ -962,6 +970,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     _wakeWordService.dispose(); // Не убивает — только стопит
     _handsFreeController.dispose();
     _wakeWordAnimationController.dispose();
+    ScreenKeepAwake.set(false); // Task 282: флаг не должен пережить экран
     super.dispose();
   }
 
@@ -1029,6 +1038,13 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   void _dismissKeyboard() {
     _weightFocusNode.unfocus();
     FocusScope.of(context).unfocus();
+  }
+
+  /// Task 282: держать экран включённым, пока идёт голосовой ввод
+  /// (wake word / STT / hands-free).
+  void _syncKeepAwake() {
+    ScreenKeepAwake.set(
+        _wakeWordEnabled || _isListening || _handsFreeMode || _wakeWordSessionActive);
   }
 
   Widget _buildMainContent() {
