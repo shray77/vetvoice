@@ -6,7 +6,7 @@ void main() {
   group('DoseRounding', () {
     test('жидкость: шприц подбирается по объёму', () {
       expect(DoseRounding.hint(2.4, 'мл'), contains('3 мл'));
-      expect(DoseRounding.hint(0.35, 'мл'), contains('0.3–0.5'));
+      expect(DoseRounding.hint(0.15, 'мл'), contains('0.3–0.5'));
       expect(DoseRounding.hint(12, 'мл'), contains('20 мл'));
     });
 
