@@ -16,6 +16,8 @@ class MainActivity : FlutterActivity() {
         private const val CHANNEL_GIGAAM = "com.vetvoice.gigaam" // 🆕 v1.20.0: офлайн STT GigaAM (Сбер)
         private const val CHANNEL_SCREEN = "com.vetvoice.vetvoice/screen" // Task 282: активный экран
         private const val CHANNEL_SHARE = "com.vetvoice.vetvoice/share" // Task 285: памятка/календарь
+        private const val CHANNEL_REMINDERS = "com.vetvoice.vetvoice/reminders" // Task 286: локальные пуши
+        private const val NOTIFICATION_PERMISSION_REQUEST_CODE = 1002
         private const val PERMISSION_REQUEST_CODE = 1001
     }
 
@@ -195,6 +197,74 @@ class MainActivity : FlutterActivity() {
                 } catch (t: Throwable) {
                     Log.e(TAG, "Share/calendar intent failed", t)
                     result.error("intent_failed", t.message, null)
+                }
+            }
+
+        // Task 286: локальные напоминания (пуши) через AlarmManager.
+        MethodChannel(engine.dartExecutor.binaryMessenger, CHANNEL_REMINDERS)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "requestPermission" -> {
+                        if (android.os.Build.VERSION.SDK_INT >= 33 &&
+                            ContextCompat.checkSelfPermission(
+                                this, Manifest.permission.POST_NOTIFICATIONS
+                            ) != PackageManager.PERMISSION_GRANTED
+                        ) {
+                            ActivityCompat.requestPermissions(
+                                this,
+                                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                                NOTIFICATION_PERMISSION_REQUEST_CODE
+                            )
+                        }
+                        result.success(null)
+                    }
+                    "scheduleReminder" -> {
+                        try {
+                            val id = call.argument<Int>("id") ?: 1
+                            val title = call.argument<String>("title") ?: "ВетВойс"
+                            val body = call.argument<String>("body") ?: ""
+                            val atMillis = call.argument<Number>("atMillis")?.toLong()
+                            if (atMillis == null) {
+                                result.error("bad_args", "atMillis is required", null)
+                            } else {
+                                ReminderReceiver.ensureChannel(this)
+                                val intent = android.content.Intent(this, ReminderReceiver::class.java).apply {
+                                    putExtra(ReminderReceiver.EXTRA_ID, id)
+                                    putExtra(ReminderReceiver.EXTRA_TITLE, title)
+                                    putExtra(ReminderReceiver.EXTRA_BODY, body)
+                                }
+                                val pending = android.app.PendingIntent.getBroadcast(
+                                    this, id, intent,
+                                    android.app.PendingIntent.FLAG_UPDATE_CURRENT or
+                                        android.app.PendingIntent.FLAG_IMMUTABLE
+                                )
+                                val alarms = getSystemService(android.content.Context.ALARM_SERVICE) as android.app.AlarmManager
+                                // Неточный будильник: точные требуют спец-разрешения
+                                // (Android 12+), а для напоминания за дни это неважно.
+                                alarms.setAndAllowWhileIdle(
+                                    android.app.AlarmManager.RTC_WAKEUP, atMillis, pending
+                                )
+                                Log.i(TAG, "Reminder scheduled #$id at $atMillis")
+                                result.success(true)
+                            }
+                        } catch (t: Throwable) {
+                            Log.e(TAG, "scheduleReminder failed", t)
+                            result.error("schedule_failed", t.message, null)
+                        }
+                    }
+                    "cancelReminder" -> {
+                        val id = call.argument<Int>("id") ?: 1
+                        val intent = android.content.Intent(this, ReminderReceiver::class.java)
+                        val pending = android.app.PendingIntent.getBroadcast(
+                            this, id, intent,
+                            android.app.PendingIntent.FLAG_UPDATE_CURRENT or
+                                android.app.PendingIntent.FLAG_IMMUTABLE
+                        )
+                        (getSystemService(android.content.Context.ALARM_SERVICE) as android.app.AlarmManager)
+                            .cancel(pending)
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
                 }
             }
 

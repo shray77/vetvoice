@@ -7,6 +7,7 @@ import '../theme/ds.dart';
 import 'interaction_warning.dart';
 import '../services/favorites_service.dart';  // 🆕
 import '../services/history_service.dart';    // 🆕
+import '../services/reminders.dart';
 import '../services/system_share.dart';
 import 'vaccine_card.dart';  // 🆕
 import 'mia_plaque.dart';
@@ -39,6 +40,12 @@ class _ResultCardState extends State<ResultCard> {
   final HistoryService _histService = HistoryService();     // 🆕
   bool _savedToHistory = false;  // 🆕
 
+  // Task 287: «колхозный» калькулятор курса -- дни, кратность и объём
+  // флакона (его вводит сам пользователь: в базе объёма упаковки нет).
+  late final TextEditingController _courseDaysCtrl;
+  late final TextEditingController _courseTimesCtrl;
+  late final TextEditingController _vialCtrl;
+
   @override
   void initState() {
     super.initState();
@@ -49,6 +56,24 @@ class _ResultCardState extends State<ResultCard> {
     // мутации не дают позднему _load перезаписать себя.
     _favService.init();   // 🆕
     _histService.init();  // 🆕
+    _courseDaysCtrl =
+        TextEditingController(text: _maxDaysFrom(widget.result.courseDays).toString());
+    _courseTimesCtrl =
+        TextEditingController(text: _timesPerDayFrom(widget.result.frequency).toString());
+    _vialCtrl = TextEditingController();
+    for (final c in [_courseDaysCtrl, _courseTimesCtrl, _vialCtrl]) {
+      c.addListener(() {
+        if (mounted) setState(() {});
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _courseDaysCtrl.dispose();
+    _courseTimesCtrl.dispose();
+    _vialCtrl.dispose();
+    super.dispose();
   }
 
   @override
@@ -62,6 +87,9 @@ class _ResultCardState extends State<ResultCard> {
     // и была мертва для нового расчёта. Сброс при смене результата.
     if (oldWidget.result != widget.result) {
       _savedToHistory = false;
+      // Курс пересчитан под новый препарат.
+      _courseDaysCtrl.text = _maxDaysFrom(widget.result.courseDays).toString();
+      _courseTimesCtrl.text = _timesPerDayFrom(widget.result.frequency).toString();
     }
   }
 
@@ -212,6 +240,82 @@ class _ResultCardState extends State<ResultCard> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(ok ? 'Открыт календарь' : 'Календарь недоступен')));
+  }
+
+  /// Task 286: локальный пуш на утро даты окончания каренции.
+  Future<void> _scheduleReminder() async {
+    await Reminders.requestPermission();
+    final at = DateTime(
+        _withdrawalDate.year, _withdrawalDate.month, _withdrawalDate.day, 9);
+    final ok = await Reminders.schedule(
+      // Стабильный id на препарат: повтор заменяет прежнее напоминание.
+      id: (widget.result.calcDrug?.id ?? 0) * 100 + 7,
+      title: 'ВетВойс: каренция закончилась',
+      body: _memoText(),
+      at: at,
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(ok
+            ? 'Напомним $_withdrawalDateText в 9:00'
+            : 'Напоминание недоступно')));
+  }
+
+  /* ---------- курс и флакон (Task 287) ---------- */
+
+  static int _maxDaysFrom(String text) {
+    final numbers = RegExp(r'\d+')
+        .allMatches(text)
+        .map((m) => int.tryParse(m.group(0)!) ?? 0)
+        .toList();
+    if (numbers.isEmpty) return 1;
+    var best = numbers.first;
+    for (final n in numbers) {
+      if (n > best) best = n;
+    }
+    return best < 1 ? 1 : best;
+  }
+
+  static int _timesPerDayFrom(String text) {
+    final m = RegExp(r'(\d+)\s*(?:раз|раза|р\.)', caseSensitive: false)
+        .firstMatch(text);
+    final n = m != null ? int.tryParse(m.group(1)!) : null;
+    return (n == null || n < 1) ? 1 : n;
+  }
+
+  double get _courseTotalMl {
+    final days = int.tryParse(_courseDaysCtrl.text) ?? 0;
+    final times = int.tryParse(_courseTimesCtrl.text) ?? 0;
+    return widget.result.volume * days * times;
+  }
+
+  String get _courseSummary {
+    final total = _courseTotalMl;
+    if (total <= 0) return 'Укажите дни и кратность';
+    final totalText =
+        'Всего ${total >= 10 ? total.toStringAsFixed(1) : total.toStringAsFixed(2)} мл';
+    final vial = double.tryParse(_vialCtrl.text.replaceAll(',', '.'));
+    if (vial == null || vial <= 0) return totalText;
+    return '$totalText · флаконов: ${(total / vial).ceil()}';
+  }
+
+  Widget _miniField(TextEditingController controller, String hint,
+      {required double width}) {
+    return SizedBox(
+      width: width,
+      child: TextField(
+        controller: controller,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        style: TextStyle(fontSize: 13, color: AppTheme.textPrimary),
+        decoration: InputDecoration(
+          isDense: true,
+          hintText: hint,
+          hintStyle: TextStyle(fontSize: 10, color: AppTheme.textTertiary),
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        ),
+      ),
+    );
   }
 
   @override
@@ -432,7 +536,7 @@ class _ResultCardState extends State<ResultCard> {
                         ),
                       ),
                     ),
-                    if (widget.result.withdrawalDays > 0)
+                    if (widget.result.withdrawalDays > 0) ...[
                       IconButton(
                         icon: Icon(Icons.event_available,
                             size: 18, color: _withdrawalColor),
@@ -440,6 +544,14 @@ class _ResultCardState extends State<ResultCard> {
                         visualDensity: VisualDensity.compact,
                         onPressed: _addWithdrawalToCalendar,
                       ),
+                      IconButton(
+                        icon: Icon(Icons.notifications_active_outlined,
+                            size: 18, color: _withdrawalColor),
+                        tooltip: 'Пуш-напоминание',
+                        visualDensity: VisualDensity.compact,
+                        onPressed: _scheduleReminder,
+                      ),
+                    ],
                   ],
                 ],
               ),
@@ -577,6 +689,66 @@ class _ResultCardState extends State<ResultCard> {
                   ),
                 ],
               ),
+
+              // Task 287: курс и расход флаконов (объём флакона вводит врач).
+              if (widget.result.hasDosage && widget.result.volume > 0) ...[
+                const SizedBox(height: 4),
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: AppTheme.backgroundGray,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: AppTheme.dividerGray),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Курс и флакон',
+                          style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: AppTheme.textSecondary)),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          _miniField(_courseDaysCtrl, 'дней', width: 56),
+                          const SizedBox(width: 6),
+                          Text('×',
+                              style:
+                                  TextStyle(color: AppTheme.textTertiary)),
+                          const SizedBox(width: 6),
+                          _miniField(_courseTimesCtrl, 'раз/день', width: 64),
+                          const SizedBox(width: 6),
+                          Text('×',
+                              style:
+                                  TextStyle(color: AppTheme.textTertiary)),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(widget.result.formattedVolume,
+                                style: TextStyle(
+                                    fontSize: 12,
+                                    color: AppTheme.textPrimary)),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          _miniField(_vialCtrl, 'флакон, мл', width: 84),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(_courseSummary,
+                                style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppTheme.textPrimary)),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
 
               // Метод и частота
               const SizedBox(height: 12),
