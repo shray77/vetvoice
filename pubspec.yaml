@@ -28,6 +28,9 @@ dependencies:
   # 🆕 Local storage для избранного, истории, настроек темы
   shared_preferences: ^2.2.2
 
+  # 🆕 v1.32.0: SVG-иконки животных и бренда
+  flutter_svg: ^2.0.10
+
   # 🆕 v1.19.0: русская локаль (календарь каренции, системные диалоги)
   flutter_localizations:
     sdk: flutter
@@ -43,6 +46,8 @@ flutter:
   assets:
     - assets/data/
     - assets/data/advanced/
+    - assets/icons/
+    - assets/icons/animals/
 
   # vet-ds v2.4.1 (голос A «Научная периодика»): Inter — текст и цифры
   # данных (tabular-nums, конвенция .ds-body ядра), Prata — дисплей-

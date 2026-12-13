@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../models/drug.dart';
 import '../utils/app_theme.dart';
 
@@ -45,11 +46,13 @@ class AnimalCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
               ),
               child: Center(
-                child: Text(
-                  _getAnimalEmoji(animal.id),
-                  style: TextStyle(
-                    fontSize: 30,
-                    height: 1.0,
+                child: SvgPicture.asset(
+                  _getAnimalIcon(animal.id),
+                  width: 32,
+                  height: 32,
+                  colorFilter: ColorFilter.mode(
+                    isSelected ? AppTheme.safeGreen : AppTheme.textSecondary,
+                    BlendMode.srcIn,
                   ),
                 ),
               ),
@@ -72,31 +75,33 @@ class AnimalCard extends StatelessWidget {
   }
 
   /// Глиф вида животного — категорийный код (датавиз-исключение DS:
-  /// Material-фауны нет, эмодзи — единственный носитель кода вида).
-  String _getAnimalEmoji(String id) {
+  /// Material-фауны нет, вид кодируется своим контурным SVG).
+  String _getAnimalIcon(String id) {
     switch (id) {
       case 'dog':
-        return '🐕';
+        return 'assets/icons/animals/animal_dog.svg';
       case 'cat':
-        return '🐈';
+        return 'assets/icons/animals/animal_cat.svg';
       case 'cattle':
-        return '🐄';
+        return 'assets/icons/animals/animal_cattle.svg';
       case 'sheep':
-        return '🐑';
+        return 'assets/icons/animals/animal_sheep.svg';
       case 'pig':
-        return '🐷';
+        return 'assets/icons/animals/animal_pig.svg';
       case 'horse':
-        return '🐴';
+        return 'assets/icons/animals/animal_horse.svg';
       case 'poultry':
-        return '🐔';
+        return 'assets/icons/animals/animal_poultry.svg';
       case 'bees':
-        return '🐝';
+        return 'assets/icons/animals/animal_bee.svg';
       case 'fur_animals':
-        return '🦊';
+        return 'assets/icons/animals/animal_fur.svg';
       case 'rabbit':
-        return '🐰';
+        return 'assets/icons/animals/animal_rabbit.svg';
+      case 'camel':
+        return 'assets/icons/animals/animal_camel.svg';
       default:
-        return '🐾';
+        return 'assets/icons/animals/animal_paw.svg';
     }
   }
 }

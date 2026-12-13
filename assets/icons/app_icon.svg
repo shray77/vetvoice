@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E08263"/>
+      <stop offset="100%" stop-color="#C86646"/>
+    </linearGradient>
+    <clipPath id="iconClip">
+      <rect width="512" height="512" rx="112"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#iconClip)">
+    <!-- Фирменный терракотовый фон -->
+    <rect width="512" height="512" fill="url(#bgGrad)"/>
+
+    <!-- Мягкий силуэт поля / холмов на горизонте -->
+    <path d="M-20 355C90 315 215 325 320 365C405 398 465 385 532 355V532H-20V355Z" fill="#EFE8DC"/>
+    <path d="M-20 398C125 368 265 405 532 375V532H-20V398Z" fill="#E3D8C6"/>
+
+    <!-- Коровка в центре -->
+    <g transform="translate(24, -12)">
+      <!-- Рога -->
+      <path d="M150 156C116 138 106 94 136 74C156 98 162 126 178 146Z" fill="#FAF9F5" stroke="#191919" stroke-width="14" stroke-linejoin="round"/>
+      <path d="M314 156C348 138 358 94 328 74C308 98 302 126 286 146Z" fill="#FAF9F5" stroke="#191919" stroke-width="14" stroke-linejoin="round"/>
+
+      <!-- Уши -->
+      <path d="M148 176L86 192C76 218 102 248 144 230Z" fill="#FAF9F5" stroke="#191919" stroke-width="14" stroke-linejoin="round"/>
+      <path d="M316 176L378 192C388 218 362 248 320 230Z" fill="#FAF9F5" stroke="#191919" stroke-width="14" stroke-linejoin="round"/>
+
+      <!-- Бирка в ухе -->
+      <rect x="92" y="220" width="34" height="44" rx="8" fill="#191919"/>
+
+      <!-- Голова -->
+      <path d="M172 146H292L318 270C322 294 308 314 290 324V356C290 386 258 402 232 402C206 402 174 386 174 356V324C156 314 142 294 146 270L172 146Z" fill="#FAF9F5" stroke="#191919" stroke-width="15" stroke-linejoin="round"/>
+
+      <!-- Аккуратное угольное пятно на лбу (выше глаза) -->
+      <path d="M174 152H228C226 176 208 194 184 194C172 194 166 188 166 178L174 152Z" fill="#191919"/>
+
+      <!-- Носогубное зеркало (тёплый терракот) -->
+      <path d="M174 302C200 288 264 288 290 302V356C290 386 258 402 232 402C206 402 174 386 174 356V302Z" fill="#D97757" stroke="#191919" stroke-width="14" stroke-linejoin="round"/>
+
+      <!-- Оба глаза тёмные, симметричные и живые -->
+      <circle cx="196" cy="230" r="14" fill="#191919"/>
+      <circle cx="192" cy="226" r="4" fill="#FAF9F5"/>
+
+      <circle cx="268" cy="230" r="14" fill="#191919"/>
+      <circle cx="264" cy="226" r="4" fill="#FAF9F5"/>
+
+      <!-- Ноздри -->
+      <circle cx="204" cy="348" r="13" fill="#191919"/>
+      <circle cx="260" cy="348" r="13" fill="#191919"/>
+    </g>
+
+    <!-- Бейдж калькулятора в правом нижнем углу -->
+    <g transform="translate(314, 304)">
+      <rect x="0" y="0" width="152" height="164" rx="34" fill="#191919" stroke="#FAF9F5" stroke-width="10"/>
+      <rect x="26" y="24" width="100" height="32" rx="8" fill="#D97757"/>
+      <rect x="26" y="72" width="42" height="30" rx="8" fill="#FAF9F5"/>
+      <rect x="84" y="72" width="42" height="30" rx="8" fill="#FAF9F5"/>
+      <rect x="26" y="114" width="42" height="30" rx="8" fill="#FAF9F5"/>
+      <rect x="84" y="114" width="42" height="30" rx="8" fill="#D97757"/>
+    </g>
+  </g>
+</svg>
