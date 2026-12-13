@@ -25,7 +25,7 @@ jobs:
       - name: Unzip (нужен subosito/flutter-action на Windows)
         run: choco install unzip -y --no-progress
 
-      - name: Setup Flutter (свежий стабильный: нужен VS 2026)
+      - name: Setup Flutter (свежий stable, нужен VS 2026)
         # CI и голдены пинятся на 3.27, но VS 2026 этот Flutter не знает
         # (генерирует «Visual Studio 16 2019» и падает). Для ПК-сборки
         # берём актуальный stable; проект совместим (sdk ^3.5.0).
