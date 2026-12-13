@@ -53,62 +53,40 @@ class MiaPlaque extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final fg = _fg(context);
     final cat = info.worstCategory;
 
     final title = info.isOutOfScope
         ? 'Вне классификации ВОЗ MIA'
         : 'ВОЗ MIA: ${cat?.label ?? ''}';
-    final subtitle = info.isOutOfScope
-        ? info.outOfScope.join('; ')
-        : info.classNamesLine;
 
+    // Task 288: компактная строка вместо крупной плашки. Подробности
+    // (классы, stewardship, источник) — по тапу в шторке.
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: () => _showDetails(context),
-        borderRadius: BorderRadius.circular(10),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          decoration: BoxDecoration(
-            color: fg.withOpacity(isDark ? 0.12 : 0.07),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: fg.withOpacity(isDark ? 0.45 : 0.35)),
-          ),
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(_icon, color: fg, size: 18),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w600,
-                        color: fg,
-                      ),
-                    ),
-                    if (subtitle.isNotEmpty) ...[
-                      const SizedBox(height: 2),
-                      Text(
-                        subtitle,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color:
-                              isDark ? DsDark.text : DsLight.text,
-                        ),
-                      ),
-                    ],
-                  ],
+              Icon(_icon, color: fg, size: 15),
+              const SizedBox(width: 5),
+              Flexible(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                    color: fg,
+                  ),
                 ),
               ),
-              const SizedBox(width: 6),
-              Icon(Icons.chevron_right, color: fg, size: 16),
+              const SizedBox(width: 2),
+              Icon(Icons.chevron_right, color: fg.withOpacity(0.7), size: 14),
             ],
           ),
         ),

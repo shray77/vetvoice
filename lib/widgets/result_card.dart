@@ -40,6 +40,10 @@ class _ResultCardState extends State<ResultCard> {
   final HistoryService _histService = HistoryService();     // 🆕
   bool _savedToHistory = false;  // 🆕
 
+  // Task 288: блок курса свёрнут по умолчанию — карточка не громоздкая,
+  // поля появляются по тапу на заголовок.
+  bool _courseOpen = false;
+
   // Task 287: «колхозный» калькулятор курса -- дни, кратность и объём
   // флакона (его вводит сам пользователь: в базе объёма упаковки нет).
   late final TextEditingController _courseDaysCtrl;
@@ -691,10 +695,11 @@ class _ResultCardState extends State<ResultCard> {
               ),
 
               // Task 287: курс и расход флаконов (объём флакона вводит врач).
+              // Task 288: свёрнуто по умолчанию, раскрывается тапом.
               if (widget.result.hasDosage && widget.result.volume > 0) ...[
                 const SizedBox(height: 4),
                 Container(
-                  padding: const EdgeInsets.all(10),
+                  padding: const EdgeInsets.fromLTRB(10, 6, 6, 6),
                   decoration: BoxDecoration(
                     color: AppTheme.backgroundGray,
                     borderRadius: BorderRadius.circular(10),
@@ -703,48 +708,84 @@ class _ResultCardState extends State<ResultCard> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Курс и флакон',
-                          style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: AppTheme.textSecondary)),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          _miniField(_courseDaysCtrl, 'дней', width: 56),
-                          const SizedBox(width: 6),
-                          Text('×',
-                              style:
-                                  TextStyle(color: AppTheme.textTertiary)),
-                          const SizedBox(width: 6),
-                          _miniField(_courseTimesCtrl, 'раз/день', width: 64),
-                          const SizedBox(width: 6),
-                          Text('×',
-                              style:
-                                  TextStyle(color: AppTheme.textTertiary)),
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: Text(widget.result.formattedVolume,
-                                style: TextStyle(
-                                    fontSize: 12,
-                                    color: AppTheme.textPrimary)),
+                      InkWell(
+                        onTap: () =>
+                            setState(() => _courseOpen = !_courseOpen),
+                        borderRadius: BorderRadius.circular(8),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Row(
+                            children: [
+                              Icon(Icons.calculate_outlined,
+                                  size: 15, color: AppTheme.textSecondary),
+                              const SizedBox(width: 6),
+                              Text('Курс и флакон',
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppTheme.textSecondary)),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  _courseSummary,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.right,
+                                  style: TextStyle(
+                                      fontSize: 11,
+                                      color: AppTheme.textTertiary),
+                                ),
+                              ),
+                              Icon(
+                                  _courseOpen
+                                      ? Icons.expand_less
+                                      : Icons.expand_more,
+                                  size: 18,
+                                  color: AppTheme.textTertiary),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          _miniField(_vialCtrl, 'флакон, мл', width: 84),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(_courseSummary,
+                      if (_courseOpen) ...[
+                        const SizedBox(height: 6),
+                        Row(
+                          children: [
+                            _miniField(_courseDaysCtrl, 'дней', width: 56),
+                            const SizedBox(width: 6),
+                            Text('×',
                                 style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500,
-                                    color: AppTheme.textPrimary)),
-                          ),
-                        ],
-                      ),
+                                    color: AppTheme.textTertiary)),
+                            const SizedBox(width: 6),
+                            _miniField(_courseTimesCtrl, 'раз/день',
+                                width: 64),
+                            const SizedBox(width: 6),
+                            Text('×',
+                                style: TextStyle(
+                                    color: AppTheme.textTertiary)),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(widget.result.formattedVolume,
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      color: AppTheme.textPrimary)),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            _miniField(_vialCtrl, 'флакон, мл', width: 84),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(_courseSummary,
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppTheme.textPrimary)),
+                            ),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
                 ),

@@ -143,6 +143,9 @@ class _DrugDropdownState extends State<DrugDropdown> {
               _showDropdown = true;
             });
           },
+          // Task 288: не прятать клавиатуру при тапе мимо поля (раньше
+          // дефолтный onTapOutside сбрасывал фокус прямо во время набора).
+          onTapOutside: (_) {},
           onTap: () {
             setState(() {
               _updateFilteredDrugs();
