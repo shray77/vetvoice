@@ -7,6 +7,7 @@ import '../theme/ds.dart';
 import 'interaction_warning.dart';
 import '../services/favorites_service.dart';  // 🆕
 import '../services/history_service.dart';    // 🆕
+import '../services/system_share.dart';
 import 'vaccine_card.dart';  // 🆕
 import 'mia_plaque.dart';
 
@@ -115,6 +116,102 @@ class _ResultCardState extends State<ResultCard> {
         ],
       ),
     );
+  }
+
+  static const ButtonStyle _actionStyle = ButtonStyle(
+    padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 8)),
+    minimumSize: WidgetStatePropertyAll(Size(0, 32)),
+    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+  );
+
+  /// Дата, с которой продукция безопасна (каренция от сегодня).
+  DateTime get _withdrawalDate =>
+      DateTime.now().add(Duration(days: widget.result.withdrawalDays));
+
+  String get _withdrawalDateText {
+    final d = _withdrawalDate;
+    return '${d.day.toString().padLeft(2, '0')}.'
+        '${d.month.toString().padLeft(2, '0')}.${d.year}';
+  }
+
+  /// Светофор риска: 0 — зелёный, до недели — оранжевый, дольше — красный.
+  Color get _withdrawalColor {
+    final days = widget.result.withdrawalDays;
+    if (days <= 0) return AppTheme.safeGreen;
+    if (days <= 7) return AppTheme.warningOrange;
+    return AppTheme.errorRed;
+  }
+
+  /// Памятка владельцу: доза, кратность, курс, запрет на продукцию.
+  String _memoText() {
+    final r = widget.result;
+    final lines = <String>[
+      'Памятка владельцу',
+      'Препарат: ${r.drugName}',
+      if (r.isFixedDose && r.fixedDoseText.isNotEmpty)
+        'Доза: ${r.fixedDoseText}'
+      else if (r.volume > 0)
+        'Доза: ${r.formattedVolume}',
+      if (r.method.isNotEmpty) 'Способ: ${r.method}',
+      if (r.frequency.isNotEmpty) 'Кратность: ${r.frequency}',
+      if (r.courseDays.isNotEmpty) 'Курс: ${r.courseDays}',
+      if (r.withdrawalDays > 0)
+        'Не использовать мясо/молоко до $_withdrawalDateText',
+      if (r.hasWithdrawalText) 'Ограничения: ${r.withdrawalText}',
+    ];
+    return lines.join('\n');
+  }
+
+  /// Стандартизированная строка для вставки в медкарту любой МИС.
+  String _cardText() {
+    final r = widget.result;
+    final now = DateTime.now();
+    final date = '${now.day.toString().padLeft(2, '0')}.'
+        '${now.month.toString().padLeft(2, '0')}.${now.year}';
+    return [
+      date,
+      if (widget.animalName != null) widget.animalName!,
+      if ((widget.weightKg ?? 0) > 0) '${widget.weightKg} кг',
+      r.drugName,
+      if (r.calcDrug != null && r.calcDrug!.inn.isNotEmpty)
+        'ДВ: ${r.calcDrug!.inn}',
+      r.isFixedDose && r.fixedDoseText.isNotEmpty
+          ? r.fixedDoseText
+          : r.formattedVolume,
+      if (r.method.isNotEmpty) r.method,
+      if (r.frequency.isNotEmpty) r.frequency,
+      if (r.withdrawalDays > 0) 'Каренция ${r.withdrawalDays} дн',
+    ].join(' | ');
+  }
+
+  Future<void> _copyCardText() async {
+    await Clipboard.setData(ClipboardData(text: _cardText()));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Скопировано для медкарты')));
+  }
+
+  Future<void> _shareMemo() async {
+    final shared = await SystemShare.shareText(_memoText());
+    if (!mounted) return;
+    if (!shared) {
+      // Канал недоступен (тест/десктоп) — хотя бы в буфер.
+      await Clipboard.setData(ClipboardData(text: _memoText()));
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Памятка скопирована')));
+    }
+  }
+
+  Future<void> _addWithdrawalToCalendar() async {
+    final ok = await SystemShare.addCalendarEvent(
+      title: 'ВетВойс: окончание каренции',
+      description: _memoText(),
+      date: _withdrawalDate,
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(ok ? 'Открыт календарь' : 'Календарь недоступен')));
   }
 
   @override
@@ -314,27 +411,36 @@ class _ResultCardState extends State<ResultCard> {
                         );
                       },
                     ),
-                  if (widget.result.withdrawalDays > 0 || widget.result.hasWithdrawalText)
+                  if (widget.result.withdrawalDays > 0 || widget.result.hasWithdrawalText) ...[
+                    // Task 285: светофор риска + точная дата выхода.
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        // Task 194: тёмная тема — оранжевый чип каренции
-                        color: isDark
-                            ? DsDark.orange.withOpacity(0.18)
-                            : Colors.orange.shade100,
+                        color: _withdrawalColor.withOpacity(0.16),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        widget.result.hasWithdrawalText
-                            ? '⏱ Каренция'
-                            : '⏱ ${widget.result.withdrawalDays} дн.',
+                        widget.result.withdrawalDays > 0
+                            ? '⏱ до ${_withdrawalDateText}'
+                            : widget.result.hasWithdrawalText
+                                ? '⏱ Каренция'
+                                : '⏱ ${widget.result.withdrawalDays} дн.',
                         style: TextStyle(
                           fontSize: 12,
-                          color: orangeFg,
-                          fontWeight: FontWeight.w500,
+                          color: _withdrawalColor,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
+                    if (widget.result.withdrawalDays > 0)
+                      IconButton(
+                        icon: Icon(Icons.event_available,
+                            size: 18, color: _withdrawalColor),
+                        tooltip: 'Напомнить в календаре',
+                        visualDensity: VisualDensity.compact,
+                        onPressed: _addWithdrawalToCalendar,
+                      ),
+                  ],
                 ],
               ),
               
@@ -442,21 +548,34 @@ class _ResultCardState extends State<ResultCard> {
                 ),
               ),
 
-              // Task 282: репорт об ошибке в данных без серверов — текст
-              // копируется в буфер, его вставляют в issue на GitHub.
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton.icon(
-                  onPressed: _reportDataError,
-                  icon: Icon(Icons.flag_outlined, size: 16, color: faint),
-                  label: Text('Ошибка в данных?',
-                      style: TextStyle(fontSize: 12, color: faint)),
-                  style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    minimumSize: const Size(0, 32),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              // Task 285: быстрые действия -- памятка владельцу, строка для
+              // медкарты и репорт об ошибке (всё без сторонних плагинов).
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 2,
+                children: [
+                  TextButton.icon(
+                    onPressed: _shareMemo,
+                    icon: Icon(Icons.share_outlined, size: 16, color: faint),
+                    label: Text('Памятка',
+                        style: TextStyle(fontSize: 12, color: faint)),
+                    style: _actionStyle,
                   ),
-                ),
+                  TextButton.icon(
+                    onPressed: _copyCardText,
+                    icon: Icon(Icons.content_copy, size: 16, color: faint),
+                    label: Text('Для карты',
+                        style: TextStyle(fontSize: 12, color: faint)),
+                    style: _actionStyle,
+                  ),
+                  TextButton.icon(
+                    onPressed: _reportDataError,
+                    icon: Icon(Icons.flag_outlined, size: 16, color: faint),
+                    label: Text('Ошибка?',
+                        style: TextStyle(fontSize: 12, color: faint)),
+                    style: _actionStyle,
+                  ),
+                ],
               ),
 
               // Метод и частота

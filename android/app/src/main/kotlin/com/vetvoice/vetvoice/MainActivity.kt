@@ -15,6 +15,7 @@ class MainActivity : FlutterActivity() {
         private const val CHANNEL = "com.vetvoice.vosk"
         private const val CHANNEL_GIGAAM = "com.vetvoice.gigaam" // 🆕 v1.20.0: офлайн STT GigaAM (Сбер)
         private const val CHANNEL_SCREEN = "com.vetvoice.vetvoice/screen" // Task 282: активный экран
+        private const val CHANNEL_SHARE = "com.vetvoice.vetvoice/share" // Task 285: памятка/календарь
         private const val PERMISSION_REQUEST_CODE = 1001
     }
 
@@ -147,6 +148,55 @@ class MainActivity : FlutterActivity() {
                 methodChannel?.invokeMethod("onMicReleased", null)
             }
         }
+
+        // Task 285: системные действия без сторонних плагинов --
+        // поделиться текстом памятки и добавить напоминание в календарь.
+        MethodChannel(engine.dartExecutor.binaryMessenger, CHANNEL_SHARE)
+            .setMethodCallHandler { call, result ->
+                try {
+                    when (call.method) {
+                        "shareText" -> {
+                            val text = call.argument<String>("text") ?: ""
+                            val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                                type = "text/plain"
+                                putExtra(android.content.Intent.EXTRA_TEXT, text)
+                            }
+                            startActivity(android.content.Intent.createChooser(intent, "Отправить памятку"))
+                            result.success(true)
+                        }
+                        "addCalendarEvent" -> {
+                            val title = call.argument<String>("title") ?: "ВетВойс"
+                            val description = call.argument<String>("description") ?: ""
+                            val startMillis = call.argument<Number>("startMillis")?.toLong()
+                            if (startMillis == null) {
+                                result.error("bad_args", "startMillis is required", null)
+                            } else {
+                                val begin = java.util.Calendar.getInstance().apply { timeInMillis = startMillis }
+                                val end = java.util.Calendar.getInstance().apply {
+                                    timeInMillis = startMillis
+                                    add(java.util.Calendar.HOUR_OF_DAY, 1)
+                                }
+                                val intent = android.content.Intent(
+                                    android.content.Intent.ACTION_INSERT,
+                                    android.provider.CalendarContract.Events.CONTENT_URI
+                                ).apply {
+                                    putExtra(android.provider.CalendarContract.Events.TITLE, title)
+                                    putExtra(android.provider.CalendarContract.Events.DESCRIPTION, description)
+                                    putExtra(android.provider.CalendarContract.EXTRA_EVENT_BEGIN_TIME, begin.timeInMillis)
+                                    putExtra(android.provider.CalendarContract.EXTRA_EVENT_END_TIME, end.timeInMillis)
+                                    putExtra(android.provider.CalendarContract.Events.ALL_DAY, false)
+                                }
+                                startActivity(intent)
+                                result.success(true)
+                            }
+                        }
+                        else -> result.notImplemented()
+                    }
+                } catch (t: Throwable) {
+                    Log.e(TAG, "Share/calendar intent failed", t)
+                    result.error("intent_failed", t.message, null)
+                }
+            }
 
         // ===== 🆕 v1.20.0: канал офлайн-STT GigaAM =====
         gigaAmService = GigaAmSttService(this)
