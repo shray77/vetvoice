@@ -6,7 +6,7 @@ import 'package:vetvoice_ai/models/drug_registry.dart';
 /// а база приложения знает «Птица». Без приведения препарат молча недоступен
 /// для вида.
 void main() {
-  CalcDrug calc(List<String> animals) => CalcDrug.fromJson(<String, dynamic>{
+  CalcDrug calc(dynamic animals) => CalcDrug.fromJson(<String, dynamic>{
         'id': 1,
         'name': 'Тест',
         'inn': 'тест',
