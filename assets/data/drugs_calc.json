@@ -1,7 +1,7 @@
 {
- "version": "7.7",
+ "version": "7.8",
  "source": "db.xlsx - converted; merged from registry + dosage_db + verified",
- "last_updated": "2026-11-27",
+ "last_updated": "2026-12-13",
  "total_drugs": 4937,
  "drugs_calc": [
   {
@@ -191389,7 +191389,7 @@
   },
   {
    "id": 3115,
-   "name": "Лупро-Микс NA",
+   "name": "Лупро-Микс",
    "inn": "лупро-микс na",
    "form": "раствор",
    "form_type": "oral",
@@ -191429,7 +191429,7 @@
   },
   {
    "id": 3116,
-   "name": "Лупро-Цид® NA",
+   "name": "Лупро-Цид®",
    "inn": "лупро-цид® na",
    "form": "жидкость",
    "form_type": "oral",
@@ -220373,7 +220373,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -220422,7 +220422,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -220468,7 +220468,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -220514,7 +220514,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -220563,7 +220563,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -220660,7 +220660,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -220709,7 +220709,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -220758,7 +220758,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -220997,7 +220997,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -221138,7 +221138,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -221187,7 +221187,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -221285,7 +221285,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -221331,7 +221331,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -221466,7 +221466,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -221515,7 +221515,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -221564,7 +221564,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -221659,7 +221659,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -221705,7 +221705,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -221751,7 +221751,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -221797,7 +221797,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -221937,7 +221937,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -222169,7 +222169,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -222458,7 +222458,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -222789,7 +222789,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -222979,7 +222979,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -223071,7 +223071,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -223117,7 +223117,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -224692,7 +224692,7 @@
    "dose_max": 0,
    "dose_unit": "fixed",
    "animals": [
-    "Птицы"
+    "Птица"
    ],
    "method": "",
    "frequency": "",
@@ -224736,12 +224736,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -224778,12 +224774,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -224820,12 +224812,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -224862,12 +224850,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -224904,12 +224888,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -224946,12 +224926,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -224988,12 +224964,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225030,12 +225002,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225072,12 +225040,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225114,12 +225078,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225156,12 +225116,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225198,12 +225154,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225240,12 +225192,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225282,12 +225230,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225324,12 +225268,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225366,12 +225306,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225408,12 +225344,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225450,12 +225382,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225492,12 +225420,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225534,12 +225458,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225576,12 +225496,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225618,12 +225534,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225660,12 +225572,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225702,12 +225610,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225744,12 +225648,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225786,12 +225686,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225828,12 +225724,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225870,12 +225762,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225912,12 +225800,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225954,12 +225838,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -225996,12 +225876,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226038,12 +225914,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226080,12 +225952,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226122,12 +225990,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226164,12 +226028,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226206,12 +226066,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226248,12 +226104,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226290,12 +226142,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226332,12 +226180,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226374,12 +226218,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226416,12 +226256,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226458,12 +226294,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226500,12 +226332,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226542,12 +226370,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226584,12 +226408,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226626,12 +226446,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226668,12 +226484,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226710,12 +226522,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226752,12 +226560,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226794,12 +226598,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226836,12 +226636,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226878,12 +226674,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226920,12 +226712,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -226962,12 +226750,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227004,12 +226788,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227046,12 +226826,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227088,12 +226864,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227130,12 +226902,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227172,12 +226940,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227214,12 +226978,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227256,12 +227016,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227298,12 +227054,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227340,12 +227092,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227382,12 +227130,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227424,12 +227168,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227466,12 +227206,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227508,12 +227244,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227550,12 +227282,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227592,12 +227320,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227634,12 +227358,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227676,12 +227396,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227718,12 +227434,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227760,12 +227472,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227802,12 +227510,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227844,12 +227548,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227886,12 +227586,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227928,12 +227624,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -227970,12 +227662,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228012,12 +227700,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228054,12 +227738,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228096,12 +227776,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228138,12 +227814,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228180,12 +227852,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228222,12 +227890,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228264,12 +227928,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228306,12 +227966,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228348,12 +228004,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228390,12 +228042,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228432,12 +228080,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228474,12 +228118,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228516,12 +228156,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228558,12 +228194,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228600,12 +228232,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228642,12 +228270,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228684,12 +228308,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228726,12 +228346,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228768,12 +228384,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228810,12 +228422,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228852,12 +228460,8 @@
    "dose_min": 0,
    "dose_max": 0,
    "dose_unit": "fixed",
-   "calculator_applicable": true,
-   "animals": [
-    [
-     ""
-    ]
-   ],
+   "calculator_applicable": false,
+   "animals": [],
    "method": "",
    "frequency": "",
    "course_days": "",
@@ -228890,7 +228494,7 @@
    "calculator_applicable": false,
    "fixed_dose": null,
    "animals": [
-    "Куры",
+    "Птица",
     "Свиньи"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
@@ -228913,7 +228517,7 @@
    "calculator_applicable": false,
    "fixed_dose": null,
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/pharmafit-vitamin-3500105/",
@@ -228935,7 +228539,7 @@
    "calculator_applicable": false,
    "fixed_dose": "0.5 мг/кг",
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/anticoccidial-amprolium-3500115/",
@@ -228979,7 +228583,7 @@
    "calculator_applicable": false,
    "fixed_dose": null,
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/gamatovit-byt-3500135/",
@@ -229001,7 +228605,7 @@
    "calculator_applicable": false,
    "fixed_dose": null,
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/coccivac-belarus-3500145/",
@@ -229023,7 +228627,7 @@
    "calculator_applicable": false,
    "fixed_dose": "1 мг/кг",
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/stravitamak-metavitamin-3500155/",
@@ -229045,7 +228649,7 @@
    "calculator_applicable": false,
    "fixed_dose": null,
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/nutimax-3500165/",
@@ -229089,7 +228693,7 @@
    "calculator_applicable": false,
    "fixed_dose": "10 мг/кг",
    "animals": [
-    "Куры",
+    "Птица",
     "Свиньи"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
@@ -229112,7 +228716,7 @@
    "calculator_applicable": false,
    "fixed_dose": null,
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/fenicol-suspension-3500195/",
@@ -229153,7 +228757,7 @@
    "calculator_applicable": false,
    "fixed_dose": "по инструкции",
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/b12-biovet-3500215/",
@@ -229191,7 +228795,7 @@
    "calculator_applicable": false,
    "fixed_dose": null,
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/dydronorm-3500235/",
@@ -229210,7 +228814,7 @@
    "calculator_applicable": false,
    "fixed_dose": "5 мг/кг",
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/antipowder-byt-3500245/",
@@ -229232,7 +228836,7 @@
    "calculator_applicable": false,
    "fixed_dose": null,
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/tsurgan-3500255/",
@@ -229251,7 +228855,7 @@
    "calculator_applicable": false,
    "fixed_dose": null,
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/bikovax-milk-3500265/",
@@ -229270,7 +228874,7 @@
    "calculator_applicable": false,
    "fixed_dose": null,
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/bychaks-3500275/",
@@ -229314,7 +228918,7 @@
    "calculator_applicable": false,
    "fixed_dose": "10 мг/кг",
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/sekтор-3500295/",
@@ -229336,7 +228940,7 @@
    "calculator_applicable": false,
    "fixed_dose": "по инструкции",
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/vitamin-e-3500305/",
@@ -229377,7 +228981,7 @@
    "calculator_applicable": false,
    "fixed_dose": null,
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/fuzidil-3500325/",
@@ -229396,7 +229000,7 @@
    "calculator_applicable": false,
    "fixed_dose": "7.5 мг/кг",
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/terraflex-3500335/",
@@ -229418,7 +229022,7 @@
    "calculator_applicable": false,
    "fixed_dose": null,
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/cytolek-3500345/",
@@ -229459,7 +229063,7 @@
    "calculator_applicable": false,
    "fixed_dose": null,
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/suprabio-3500365/",
@@ -229478,7 +229082,7 @@
    "calculator_applicable": false,
    "fixed_dose": "1 мг/кг",
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/anticocidol-3500375/",
@@ -229522,7 +229126,7 @@
    "calculator_applicable": false,
    "fixed_dose": "по инструкции",
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/gamastamin-3500395/",
@@ -229540,7 +229144,7 @@
    "calculator_applicable": false,
    "fixed_dose": null,
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/immunostabil-3500405/",
@@ -229559,7 +229163,7 @@
    "calculator_applicable": false,
    "fixed_dose": null,
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/primavit-3500415/",
@@ -229600,7 +229204,7 @@
    "calculator_applicable": false,
    "fixed_dose": "по инструкции",
    "animals": [
-    "Куры"
+    "Птица"
    ],
    "source": "Galen (https://galen.kz), open data / products.json, deep search",
    "source_url": "https://galen.kz/estradil-3500435/",
@@ -232844,7 +232448,7 @@
    "concentration_unit": "мг/мл",
    "concentration_me": 0,
    "unit": "мл",
-   "dose_per_kg": 0,
+   "dose_per_kg": 0.07,
    "dose_min": 0.04,
    "dose_max": 0.1,
    "dose_unit": "мл/кг",
@@ -232917,7 +232521,7 @@
    "concentration_unit": null,
    "concentration_me": 0,
    "unit": "мл",
-   "dose_per_kg": 0,
+   "dose_per_kg": 0.2,
    "dose_min": 0.1,
    "dose_max": 0.3,
    "dose_unit": "мл/кг",
@@ -232989,14 +232593,14 @@
    "concentration_unit": "мг/мл",
    "concentration_me": 0,
    "unit": "мл",
-   "dose_per_kg": 0,
+   "dose_per_kg": 0.075,
    "dose_min": 0.05,
    "dose_max": 0.1,
    "dose_unit": "мл/кг",
    "animals": [
     "Свиньи",
     "Лошади",
-    "Овцы",
+    "МРС",
     "Козы",
     "КРС",
     "Птица"
@@ -233100,7 +232704,7 @@
    "concentration_unit": "мг/мл",
    "concentration_me": 0,
    "unit": "мл",
-   "dose_per_kg": 0,
+   "dose_per_kg": 0.07,
    "dose_min": 0.04,
    "dose_max": 0.1,
    "dose_unit": "мл/кг",
@@ -233173,7 +232777,7 @@
    "concentration_unit": "мг/мл",
    "concentration_me": 0,
    "unit": "мл",
-   "dose_per_kg": 0,
+   "dose_per_kg": 0.3,
    "dose_min": 0.1,
    "dose_max": 0.5,
    "dose_unit": "мл/кг",
@@ -233309,7 +232913,7 @@
    "course_days": "1-5",
    "withdrawal_days": 5,
    "fixed_dose": null,
-   "calculator_applicable": true,
+   "calculator_applicable": false,
    "category": "НПВС",
    "indications": "Воспалительные заболевания опорно-двигательного аппарата, болевой синдром, гипертермия",
    "source": "Vetsnab.info official product instruction, Belarus-registered veterinary drug",
@@ -233355,9 +232959,9 @@
    "dose_max": 0.1,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "птица",
+    "КРС",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -233400,13 +233004,13 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "кошки",
-    "лошади",
-    "свиньи",
+    "КРС",
+    "Кошки",
+    "Лошади",
+    "Свиньи",
     "МРС",
-    "собаки",
-    "кролики",
+    "Собаки",
+    "Кролики",
     "утки"
    ],
    "method": [
@@ -233448,9 +233052,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "птица",
+    "КРС",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -233493,8 +233097,8 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи"
+    "КРС",
+    "Свиньи"
    ],
    "method": [
     "внутримышечно"
@@ -233535,11 +233139,11 @@
    "dose_max": 0.06,
    "dose_unit": "мг/кг",
    "animals": [
-    "кошки",
-    "лошади",
-    "овцы",
+    "Кошки",
+    "Лошади",
+    "МРС",
     "козы",
-    "собаки",
+    "Собаки",
     "утки"
    ],
    "method": [
@@ -233583,9 +233187,9 @@
    "dose_max": 2.4,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": [
@@ -233628,7 +233232,7 @@
    "dose_max": 12.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "свиньи",
+    "Свиньи",
     "утки"
    ],
    "method": [
@@ -233670,10 +233274,10 @@
    "dose_max": 50.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "кошки",
-    "лошади",
-    "свиньи",
-    "собаки"
+    "Кошки",
+    "Лошади",
+    "Свиньи",
+    "Собаки"
    ],
    "method": [
     "внутримышечно",
@@ -233717,7 +233321,7 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "птица",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -233759,9 +233363,9 @@
    "dose_max": 1.5,
    "dose_unit": "мл/кг",
    "animals": [
-    "кошки",
-    "лошади",
-    "овцы",
+    "Кошки",
+    "Лошади",
+    "МРС",
     "козы"
    ],
    "method": [
@@ -233803,8 +233407,8 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "птица",
+    "КРС",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -233847,8 +233451,8 @@
    "dose_max": 0.18,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
+    "КРС",
+    "Свиньи",
     "МРС",
     "утки"
    ],
@@ -233892,8 +233496,8 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи"
+    "КРС",
+    "Свиньи"
    ],
    "method": [
     "внутримышечно"
@@ -233934,9 +233538,9 @@
    "dose_max": 30.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "птица",
+    "КРС",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -233979,9 +233583,9 @@
    "dose_max": 80.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "птица",
+    "КРС",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -234066,8 +233670,8 @@
    "dose_max": 1.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
+    "КРС",
+    "Свиньи",
     "утки"
    ],
    "method": [
@@ -234110,12 +233714,12 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "кошки",
-    "крупный рогатый скот",
-    "лошади",
-    "свиньи",
-    "собаки",
-    "кролики"
+    "Кошки",
+    "КРС",
+    "Лошади",
+    "Свиньи",
+    "Собаки",
+    "Кролики"
    ],
    "method": [
     "внутримышечно"
@@ -234156,8 +233760,8 @@
    "dose_max": 10.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "птица",
+    "КРС",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -234199,8 +233803,8 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
+    "КРС",
+    "Свиньи",
     "МРС"
    ],
    "method": [
@@ -234242,8 +233846,8 @@
    "dose_max": 50.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "свиньи",
-    "птица",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -234286,7 +233890,7 @@
    "dose_max": 2.4,
    "dose_unit": "мг/кг",
    "animals": [
-    "птица",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -234329,8 +233933,8 @@
    "dose_max": 1.8,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
+    "КРС",
+    "Свиньи",
     "утки"
    ],
    "method": [
@@ -234416,12 +234020,12 @@
    "dose_max": 0.1,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы",
-    "собаки",
-    "кролики"
+    "Собаки",
+    "Кролики"
    ],
    "method": [
     "внутримышечно",
@@ -234464,7 +234068,7 @@
    "dose_max": 20.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "птица"
+    "Птица"
    ],
    "method": [
     "с кормом"
@@ -234505,8 +234109,8 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "птица",
+    "КРС",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -234590,9 +234194,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "птица"
+    "КРС",
+    "Свиньи",
+    "Птица"
    ],
    "method": [
     "внутрь",
@@ -234634,9 +234238,9 @@
    "dose_max": 0.07,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "птица"
+    "КРС",
+    "Свиньи",
+    "Птица"
    ],
    "method": [
     "перорально"
@@ -234677,7 +234281,7 @@
    "dose_max": 20.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "птица"
+    "Птица"
    ],
    "method": [
     "с питьевой водой"
@@ -234718,8 +234322,8 @@
    "dose_max": 10.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "птица",
+    "КРС",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -234762,7 +234366,7 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "собаки",
+    "Собаки",
     "утки"
    ],
    "method": [
@@ -234805,12 +234409,12 @@
    "dose_max": 0.1,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы",
-    "собаки",
-    "кролики",
+    "Собаки",
+    "Кролики",
     "утки"
    ],
    "method": [
@@ -234856,8 +234460,8 @@
    "dose_max": 1.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи"
+    "КРС",
+    "Свиньи"
    ],
    "method": [
     "внутримышечно"
@@ -234898,8 +234502,8 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи"
+    "КРС",
+    "Свиньи"
    ],
    "method": [
     "внутримышечно",
@@ -234983,8 +234587,8 @@
    "dose_max": 4.8,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи"
+    "КРС",
+    "Свиньи"
    ],
    "method": [
     "перорально"
@@ -235025,7 +234629,7 @@
    "dose_max": 25.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "свиньи",
+    "Свиньи",
     "утки"
    ],
    "method": [
@@ -235068,7 +234672,7 @@
    "dose_max": 20.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
+    "КРС",
     "утки"
    ],
    "method": [
@@ -235111,8 +234715,8 @@
    "dose_max": 30.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "птица",
+    "КРС",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -235156,8 +234760,8 @@
    "dose_max": 36.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "птица",
+    "КРС",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -235199,8 +234803,8 @@
    "dose_max": 50.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "свиньи",
-    "птица",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -235243,7 +234847,7 @@
    "dose_max": 1.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "свиньи",
+    "Свиньи",
     "утки"
    ],
    "method": [
@@ -235331,8 +234935,8 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "птица",
+    "КРС",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -235374,10 +234978,10 @@
    "dose_max": 0.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
+    "КРС",
+    "Свиньи",
     "козы",
-    "птица",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -235421,7 +235025,7 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "кошки",
+    "Кошки",
     "утки"
    ],
    "method": [
@@ -235464,7 +235068,7 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "собаки",
+    "Собаки",
     "утки"
    ],
    "method": [
@@ -235507,8 +235111,8 @@
    "dose_max": 300.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
+    "КРС",
+    "Свиньи",
     "утки"
    ],
    "method": [
@@ -235595,8 +235199,8 @@
    "dose_max": 1.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
+    "КРС",
+    "Свиньи",
     "утки"
    ],
    "method": [
@@ -235681,9 +235285,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "кошки",
-    "свиньи",
-    "собаки",
+    "Кошки",
+    "Свиньи",
+    "Собаки",
     "утки"
    ],
    "method": [
@@ -235770,7 +235374,7 @@
    "dose_max": 0.4,
    "dose_unit": "мл/кг",
    "animals": [
-    "птица",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -235812,12 +235416,12 @@
    "dose_max": 0.6,
    "dose_unit": "мг/кг",
    "animals": [
-    "кошки",
-    "лошади",
-    "свиньи",
-    "собаки",
-    "птица",
-    "пушные звери"
+    "Кошки",
+    "Лошади",
+    "Свиньи",
+    "Собаки",
+    "Птица",
+    "Пушные звери"
    ],
    "method": [
     "с кормом"
@@ -235858,9 +235462,9 @@
    "dose_max": 60.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "птица",
+    "КРС",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -235903,9 +235507,9 @@
    "dose_max": 200.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "птица",
+    "КРС",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -235948,8 +235552,8 @@
    "dose_max": 180.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "птица",
+    "КРС",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -235993,8 +235597,8 @@
    "dose_max": 1.8,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
+    "КРС",
+    "Свиньи",
     "утки"
    ],
    "method": [
@@ -236037,9 +235641,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "птица",
+    "КРС",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -236082,8 +235686,8 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "свиньи",
-    "птица",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -236126,9 +235730,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "птица",
+    "КРС",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -236171,9 +235775,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "кролики",
+    "КРС",
+    "Свиньи",
+    "Кролики",
     "утки"
    ],
    "method": [
@@ -236216,8 +235820,8 @@
    "dose_max": 1.8,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
+    "КРС",
+    "Свиньи",
     "утки"
    ],
    "method": [
@@ -236260,8 +235864,8 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
+    "КРС",
+    "Свиньи",
     "козы",
     "утки"
    ],
@@ -236306,7 +235910,7 @@
    "dose_max": 0.6,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот"
+    "КРС"
    ],
    "method": [
     "внутримышечно",
@@ -236348,8 +235952,8 @@
    "dose_max": 12.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "лошади",
-    "свиньи",
+    "Лошади",
+    "Свиньи",
     "утки"
    ],
    "method": [
@@ -236435,10 +236039,10 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "лошади",
-    "свиньи",
-    "собаки",
-    "кошки"
+    "Лошади",
+    "Свиньи",
+    "Собаки",
+    "Кошки"
    ],
    "method": [
     "внутримышечно",
@@ -236480,9 +236084,9 @@
    "dose_max": 200.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "птица",
+    "КРС",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -236609,7 +236213,7 @@
    "dose_max": 0.84,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
+    "КРС",
     "утки"
    ],
    "method": [
@@ -236652,8 +236256,8 @@
    "dose_max": 12.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "птица",
+    "КРС",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -236696,8 +236300,8 @@
    "dose_max": 0.084,
    "dose_unit": "мл/кг",
    "animals": [
-    "свиньи",
-    "птица"
+    "Свиньи",
+    "Птица"
    ],
    "method": [
     "с питьевой водой"
@@ -236738,9 +236342,9 @@
    "dose_max": 1.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "кошки",
+    "Кошки",
     "козы",
-    "птица"
+    "Птица"
    ],
    "method": [
     "внутримышечно",
@@ -236785,8 +236389,8 @@
    "dose_max": 25.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
+    "КРС",
+    "Свиньи",
     "утки"
    ],
    "method": [
@@ -236828,7 +236432,7 @@
    "dose_max": 0.54,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
+    "КРС",
     "утки"
    ],
    "method": [
@@ -236870,7 +236474,7 @@
    "dose_max": 5.0,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот"
+    "КРС"
    ],
    "method": [
     "внутривенно",
@@ -236955,9 +236559,9 @@
    "dose_max": 12.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "кошки",
-    "лошади",
-    "свиньи"
+    "Кошки",
+    "Лошади",
+    "Свиньи"
    ],
    "method": [
     "внутримышечно",
@@ -237001,8 +236605,8 @@
    "dose_max": 120.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "свиньи",
-    "птица"
+    "Свиньи",
+    "Птица"
    ],
    "method": [
     "с кормом"
@@ -237043,8 +236647,8 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
+    "КРС",
+    "Свиньи",
     "утки"
    ],
    "method": [
@@ -237087,12 +236691,12 @@
    "dose_max": 0.1,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы",
-    "собаки",
-    "кролики",
+    "Собаки",
+    "Кролики",
     "утки"
    ],
    "method": [
@@ -237137,8 +236741,8 @@
    "dose_max": 0.108,
    "dose_unit": "мл/кг",
    "animals": [
-    "свиньи",
-    "птица"
+    "Свиньи",
+    "Птица"
    ],
    "method": [
     "перорально"
@@ -237179,12 +236783,12 @@
    "dose_max": 0.036,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "лошади",
-    "овцы",
-    "собаки",
-    "кошки",
-    "птица",
+    "КРС",
+    "Лошади",
+    "МРС",
+    "Собаки",
+    "Кошки",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -237313,8 +236917,8 @@
    "dose_max": 1.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи"
+    "КРС",
+    "Свиньи"
    ],
    "method": [
     "внутримышечно",
@@ -237356,7 +236960,7 @@
    "dose_max": 0.048,
    "dose_unit": "мл/кг",
    "animals": [
-    "птица",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -237398,8 +237002,8 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "птица",
+    "КРС",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -237442,8 +237046,8 @@
    "dose_max": 120.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "свиньи",
-    "птица"
+    "Свиньи",
+    "Птица"
    ],
    "method": [
     "с кормом"
@@ -237484,7 +237088,7 @@
    "dose_max": 0.12,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот"
+    "КРС"
    ],
    "method": [
     "перорально"
@@ -237525,8 +237129,8 @@
    "dose_max": 1.8,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
+    "КРС",
+    "Свиньи",
     "утки"
    ],
    "method": [
@@ -237569,10 +237173,10 @@
    "dose_max": 80.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "кошки",
-    "свиньи",
-    "птица",
+    "КРС",
+    "Кошки",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -237614,8 +237218,8 @@
    "dose_max": 50.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "свиньи",
-    "птица",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -237657,8 +237261,8 @@
    "dose_max": 24.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "кошки",
+    "КРС",
+    "Кошки",
     "утки"
    ],
    "method": [
@@ -237701,12 +237305,12 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "кошки",
-    "лошади",
-    "свиньи",
-    "собаки",
-    "кролики",
+    "КРС",
+    "Кошки",
+    "Лошади",
+    "Свиньи",
+    "Собаки",
+    "Кролики",
     "утки"
    ],
    "method": [
@@ -237748,14 +237352,14 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "кошки",
-    "лошади",
-    "свиньи",
+    "КРС",
+    "Кошки",
+    "Лошади",
+    "Свиньи",
     "МРС",
-    "собаки",
-    "кролики",
-    "птица",
+    "Собаки",
+    "Кролики",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -237797,7 +237401,7 @@
    "dose_max": 4.8,
    "dose_unit": "мг/кг",
    "animals": [
-    "собаки",
+    "Собаки",
     "утки"
    ],
    "method": [
@@ -237841,7 +237445,7 @@
    "dose_max": 4.8,
    "dose_unit": "мг/кг",
    "animals": [
-    "собаки",
+    "Собаки",
     "утки"
    ],
    "method": [
@@ -237928,7 +237532,7 @@
    "dose_max": 1.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "кошки",
+    "Кошки",
     "утки"
    ],
    "method": [
@@ -238012,8 +237616,8 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "свиньи",
-    "птица",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -238056,13 +237660,12 @@
    "dose_max": 3.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "кошки",
-    "свиньи",
-    "овцы",
-    "козы",
+    "КРС",
+    "Кошки",
+    "Свиньи",
     "МРС",
-    "птица",
+    "козы",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -238105,8 +237708,8 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "свиньи",
-    "птица",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -238149,9 +237752,9 @@
    "dose_max": 15.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238191,9 +237794,9 @@
    "dose_max": 14.4,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238233,9 +237836,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238275,9 +237878,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238317,9 +237920,9 @@
    "dose_max": 12.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238359,9 +237962,9 @@
    "dose_max": 13.2,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238401,9 +238004,9 @@
    "dose_max": 10.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238443,9 +238046,9 @@
    "dose_max": 12.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238485,9 +238088,9 @@
    "dose_max": 4.8,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238527,9 +238130,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238569,9 +238172,9 @@
    "dose_max": 6.0,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238611,9 +238214,9 @@
    "dose_max": 3.6,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238653,9 +238256,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238695,9 +238298,9 @@
    "dose_max": 0.026667,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238737,9 +238340,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238779,9 +238382,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238821,9 +238424,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238863,9 +238466,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238905,9 +238508,9 @@
    "dose_max": 0.096,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238947,9 +238550,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -238989,9 +238592,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239031,9 +238634,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239073,9 +238676,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239115,9 +238718,9 @@
    "dose_max": 0.070588,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239157,9 +238760,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239199,9 +238802,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239241,9 +238844,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239283,9 +238886,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239325,9 +238928,9 @@
    "dose_max": 0.4,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239367,9 +238970,9 @@
    "dose_max": 0.018,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239409,9 +239012,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239451,9 +239054,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239493,9 +239096,9 @@
    "dose_max": 1.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239535,9 +239138,9 @@
    "dose_max": 0.16,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239577,9 +239180,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239619,9 +239222,9 @@
    "dose_max": 0.12,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239661,9 +239264,9 @@
    "dose_max": 0.05,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239703,9 +239306,9 @@
    "dose_max": 0.48,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239745,9 +239348,9 @@
    "dose_max": 6.0,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239787,9 +239390,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239829,9 +239432,9 @@
    "dose_max": 0.048,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239871,9 +239474,9 @@
    "dose_max": 0.06,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239913,9 +239516,9 @@
    "dose_max": 0.06,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239955,9 +239558,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -239997,9 +239600,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240039,9 +239642,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240081,9 +239684,9 @@
    "dose_max": 0.72,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240123,9 +239726,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240165,9 +239768,9 @@
    "dose_max": 0.25,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240207,9 +239810,9 @@
    "dose_max": 0.026667,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240249,9 +239852,9 @@
    "dose_max": 0.024,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240291,9 +239894,9 @@
    "dose_max": 120.0,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240333,9 +239936,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240375,9 +239978,9 @@
    "dose_max": 0.15,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240417,9 +240020,9 @@
    "dose_max": 0.12,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240459,9 +240062,9 @@
    "dose_max": 0.012,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240501,9 +240104,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240543,9 +240146,9 @@
    "dose_max": 0.2,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240585,9 +240188,9 @@
    "dose_max": 0.24,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240627,9 +240230,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240669,9 +240272,9 @@
    "dose_max": 0.264,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240711,9 +240314,9 @@
    "dose_max": 0.08,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240753,9 +240356,9 @@
    "dose_max": 0.18,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240795,9 +240398,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240837,9 +240440,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240879,9 +240482,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240921,9 +240524,9 @@
    "dose_max": 3.0,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -240963,9 +240566,9 @@
    "dose_max": 0.06,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241005,9 +240608,9 @@
    "dose_max": 9.0,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241047,9 +240650,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241089,9 +240692,9 @@
    "dose_max": 0.12,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241131,9 +240734,9 @@
    "dose_max": 0.048,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241173,9 +240776,9 @@
    "dose_max": 0.075,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241215,9 +240818,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241257,9 +240860,9 @@
    "dose_max": 0.016,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241299,9 +240902,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241341,9 +240944,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241383,9 +240986,9 @@
    "dose_max": 0.1,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241425,9 +241028,9 @@
    "dose_max": 0.04,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241467,9 +241070,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241509,9 +241112,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241551,9 +241154,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241593,9 +241196,9 @@
    "dose_max": 3.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241635,9 +241238,9 @@
    "dose_max": 7.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241677,9 +241280,9 @@
    "dose_max": 0.084,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241719,9 +241322,9 @@
    "dose_max": 1.44,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241761,9 +241364,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241803,9 +241406,9 @@
    "dose_max": 0.03,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241845,9 +241448,9 @@
    "dose_max": 0.3,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241887,9 +241490,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241929,9 +241532,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -241971,9 +241574,9 @@
    "dose_max": 0.072,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242013,9 +241616,9 @@
    "dose_max": 0.4,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242055,9 +241658,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242097,9 +241700,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242139,9 +241742,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242181,9 +241784,9 @@
    "dose_max": 0.00036,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242223,9 +241826,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242265,9 +241868,9 @@
    "dose_max": 24.0,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242307,9 +241910,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242349,9 +241952,9 @@
    "dose_max": 0.006,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242391,9 +241994,9 @@
    "dose_max": 7.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242433,9 +242036,9 @@
    "dose_max": 0.015,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242475,9 +242078,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242517,9 +242120,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242559,9 +242162,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242601,9 +242204,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242643,9 +242246,9 @@
    "dose_max": 1.8,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242685,9 +242288,9 @@
    "dose_max": 0.012,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242727,9 +242330,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242769,9 +242372,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242811,9 +242414,9 @@
    "dose_max": 0.075,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242853,9 +242456,9 @@
    "dose_max": 0.04,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242895,9 +242498,9 @@
    "dose_max": 0.08,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242937,9 +242540,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -242979,9 +242582,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243021,9 +242624,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243063,9 +242666,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243105,9 +242708,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243147,9 +242750,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243189,9 +242792,9 @@
    "dose_max": 0.04,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243231,9 +242834,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243273,9 +242876,9 @@
    "dose_max": 3.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243315,9 +242918,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243357,9 +242960,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243399,9 +243002,9 @@
    "dose_max": 0.06,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243441,9 +243044,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243483,9 +243086,9 @@
    "dose_max": 0.03,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243525,9 +243128,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243567,9 +243170,9 @@
    "dose_max": 0.026667,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243609,9 +243212,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243651,9 +243254,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243693,9 +243296,9 @@
    "dose_max": 0.03,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243735,9 +243338,9 @@
    "dose_max": 0.012,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243777,9 +243380,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243819,9 +243422,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243861,9 +243464,9 @@
    "dose_max": 0.15,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243903,9 +243506,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243945,9 +243548,9 @@
    "dose_max": 0.16,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -243987,9 +243590,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244029,9 +243632,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244071,9 +243674,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244113,9 +243716,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244155,9 +243758,9 @@
    "dose_max": 0.36,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244197,9 +243800,9 @@
    "dose_max": 0.012,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244239,9 +243842,9 @@
    "dose_max": 0.03,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244281,9 +243884,9 @@
    "dose_max": 0.036,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244323,9 +243926,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244365,9 +243968,9 @@
    "dose_max": 0.12,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244407,9 +244010,9 @@
    "dose_max": 0.1,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244449,9 +244052,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244491,9 +244094,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244533,9 +244136,9 @@
    "dose_max": 0.048,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244575,9 +244178,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244617,9 +244220,9 @@
    "dose_max": 6.0,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244659,9 +244262,9 @@
    "dose_max": 0.18,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244701,9 +244304,9 @@
    "dose_max": 0.0336,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244743,9 +244346,9 @@
    "dose_max": 0.012,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244785,9 +244388,9 @@
    "dose_max": 0.048,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244827,9 +244430,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244869,9 +244472,9 @@
    "dose_max": 0.36,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244911,9 +244514,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244953,9 +244556,9 @@
    "dose_max": 0.756,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -244995,9 +244598,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245037,9 +244640,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245079,9 +244682,9 @@
    "dose_max": 0.16,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245121,9 +244724,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245163,9 +244766,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245205,9 +244808,9 @@
    "dose_max": 0.08,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245247,9 +244850,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245289,9 +244892,9 @@
    "dose_max": 240.0,
    "dose_unit": "мкг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245331,9 +244934,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245373,9 +244976,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245415,9 +245018,9 @@
    "dose_max": 0.36,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245457,9 +245060,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245499,9 +245102,9 @@
    "dose_max": 0.21,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245541,9 +245144,9 @@
    "dose_max": 0.084,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245583,9 +245186,9 @@
    "dose_max": 0.00036,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245625,9 +245228,9 @@
    "dose_max": 0.16,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245667,9 +245270,9 @@
    "dose_max": 0.096,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245709,9 +245312,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245751,9 +245354,9 @@
    "dose_max": 2.4,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245793,9 +245396,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245835,9 +245438,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245877,9 +245480,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245919,9 +245522,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -245961,9 +245564,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246003,9 +245606,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246045,9 +245648,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246087,9 +245690,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246129,9 +245732,9 @@
    "dose_max": 3.0,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246171,9 +245774,9 @@
    "dose_max": 0.36,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246213,9 +245816,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246255,9 +245858,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246297,9 +245900,9 @@
    "dose_max": 0.012,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246339,9 +245942,9 @@
    "dose_max": 0.070588,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246381,9 +245984,9 @@
    "dose_max": 0.24,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246423,9 +246026,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246465,9 +246068,9 @@
    "dose_max": 0.048,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246507,9 +246110,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246549,9 +246152,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246591,9 +246194,9 @@
    "dose_max": 0.18,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246633,9 +246236,9 @@
    "dose_max": 0.03,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246675,9 +246278,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246717,9 +246320,9 @@
    "dose_max": 6.0,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246759,9 +246362,9 @@
    "dose_max": 0.04,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246801,9 +246404,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246843,9 +246446,9 @@
    "dose_max": 0.03,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246885,9 +246488,9 @@
    "dose_max": 0.12,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246927,9 +246530,9 @@
    "dose_max": 0.05,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -246969,9 +246572,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247011,9 +246614,9 @@
    "dose_max": 0.3,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247053,9 +246656,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247095,9 +246698,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247137,9 +246740,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247179,9 +246782,9 @@
    "dose_max": 20.04,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247221,9 +246824,9 @@
    "dose_max": 20.04,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247263,9 +246866,9 @@
    "dose_max": 20.04,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247305,9 +246908,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247347,9 +246950,9 @@
    "dose_max": 0.03,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247389,9 +246992,9 @@
    "dose_max": 0.012,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247431,9 +247034,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247473,9 +247076,9 @@
    "dose_max": 0.08,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247515,9 +247118,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247557,9 +247160,9 @@
    "dose_max": 0.36,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247599,9 +247202,9 @@
    "dose_max": 0.03,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247641,9 +247244,9 @@
    "dose_max": 0.16,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247683,9 +247286,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247725,9 +247328,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247767,9 +247370,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247809,9 +247412,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247851,9 +247454,9 @@
    "dose_max": 120.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247893,9 +247496,9 @@
    "dose_max": 20.04,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247935,9 +247538,9 @@
    "dose_max": 20.04,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -247977,9 +247580,9 @@
    "dose_max": 0.03,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248019,9 +247622,9 @@
    "dose_max": 0.552,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248061,9 +247664,9 @@
    "dose_max": 0.018,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248103,9 +247706,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248145,9 +247748,9 @@
    "dose_max": 0.026667,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248187,9 +247790,9 @@
    "dose_max": 0.84,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248229,9 +247832,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248271,9 +247874,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248313,9 +247916,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248355,9 +247958,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248397,9 +248000,9 @@
    "dose_max": 120.0,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248439,9 +248042,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248481,9 +248084,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248523,9 +248126,9 @@
    "dose_max": 0.036,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248565,9 +248168,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248607,9 +248210,9 @@
    "dose_max": 0.03,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248649,9 +248252,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248691,9 +248294,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248733,9 +248336,9 @@
    "dose_max": 0.36,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248775,9 +248378,9 @@
    "dose_max": 0.24,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248817,9 +248420,9 @@
    "dose_max": 0.036364,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248859,9 +248462,9 @@
    "dose_max": 0.24,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248901,9 +248504,9 @@
    "dose_max": 40.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248943,9 +248546,9 @@
    "dose_max": 12.0,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -248985,9 +248588,9 @@
    "dose_max": 0.6,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249027,9 +248630,9 @@
    "dose_max": 0.06,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249069,9 +248672,9 @@
    "dose_max": 0.6,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249111,9 +248714,9 @@
    "dose_max": 5.5,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249153,9 +248756,9 @@
    "dose_max": 0.06,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249195,9 +248798,9 @@
    "dose_max": 0.24,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249237,9 +248840,9 @@
    "dose_max": 1.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249279,9 +248882,9 @@
    "dose_max": 0.48,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249321,9 +248924,9 @@
    "dose_max": 6.0,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249363,9 +248966,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249405,9 +249008,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249447,9 +249050,9 @@
    "dose_max": 0.3,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249489,9 +249092,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249531,9 +249134,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249573,9 +249176,9 @@
    "dose_max": 5.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249615,9 +249218,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249657,9 +249260,9 @@
    "dose_max": 0.05,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249699,9 +249302,9 @@
    "dose_max": 84.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249741,9 +249344,9 @@
    "dose_max": 12.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249783,9 +249386,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249825,9 +249428,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249867,9 +249470,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249909,9 +249512,9 @@
    "dose_max": 3.6,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249951,9 +249554,9 @@
    "dose_max": 30.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -249993,9 +249596,9 @@
    "dose_max": 21.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250035,9 +249638,9 @@
    "dose_max": 8.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250077,9 +249680,9 @@
    "dose_max": 0.096,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250119,9 +249722,9 @@
    "dose_max": 6.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250161,9 +249764,9 @@
    "dose_max": 1.2,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250203,9 +249806,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250245,9 +249848,9 @@
    "dose_max": 0.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250287,9 +249890,9 @@
    "dose_max": 0.05,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250329,9 +249932,9 @@
    "dose_max": 0.036,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250371,9 +249974,9 @@
    "dose_max": 1.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250413,9 +250016,9 @@
    "dose_max": 50.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250455,9 +250058,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250497,9 +250100,9 @@
    "dose_max": 0.12,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250539,9 +250142,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250581,9 +250184,9 @@
    "dose_max": 3.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250623,9 +250226,9 @@
    "dose_max": 20.04,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250665,9 +250268,9 @@
    "dose_max": 20.04,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250707,9 +250310,9 @@
    "dose_max": 20.04,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250749,9 +250352,9 @@
    "dose_max": 5.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250791,9 +250394,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250833,9 +250436,9 @@
    "dose_max": 240.0,
    "dose_unit": "мкг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250875,9 +250478,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250917,9 +250520,9 @@
    "dose_max": 20.4,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -250959,9 +250562,9 @@
    "dose_max": 1.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251001,9 +250604,9 @@
    "dose_max": 0.84,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251043,9 +250646,9 @@
    "dose_max": 3.6,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251085,9 +250688,9 @@
    "dose_max": 60.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251127,9 +250730,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251169,9 +250772,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251211,9 +250814,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251253,9 +250856,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251295,9 +250898,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251337,9 +250940,9 @@
    "dose_max": 0.006,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251379,9 +250982,9 @@
    "dose_max": 12.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251421,9 +251024,9 @@
    "dose_max": 60.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251463,9 +251066,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251505,9 +251108,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251547,9 +251150,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251589,9 +251192,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251631,9 +251234,9 @@
    "dose_max": 0.24,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251673,9 +251276,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251715,9 +251318,9 @@
    "dose_max": 0.2,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251757,9 +251360,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251799,9 +251402,9 @@
    "dose_max": 0.3,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251841,9 +251444,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251883,9 +251486,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251925,9 +251528,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -251967,9 +251570,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252009,9 +251612,9 @@
    "dose_max": 9.6,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252051,9 +251654,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252093,9 +251696,9 @@
    "dose_max": 60.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252135,9 +251738,9 @@
    "dose_max": 0.06,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252177,9 +251780,9 @@
    "dose_max": 0.06,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252219,9 +251822,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252261,9 +251864,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252303,9 +251906,9 @@
    "dose_max": 10.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252345,9 +251948,9 @@
    "dose_max": 5.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252387,9 +251990,9 @@
    "dose_max": 0.012,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252429,9 +252032,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252471,9 +252074,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252513,9 +252116,9 @@
    "dose_max": 0.24,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252555,9 +252158,9 @@
    "dose_max": 0.006,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252597,9 +252200,9 @@
    "dose_max": 0.012,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252639,9 +252242,9 @@
    "dose_max": 3.6,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252681,9 +252284,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252723,9 +252326,9 @@
    "dose_max": 30.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252765,9 +252368,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252807,9 +252410,9 @@
    "dose_max": 0.25,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252849,9 +252452,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252891,9 +252494,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252933,9 +252536,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -252975,9 +252578,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253017,9 +252620,9 @@
    "dose_max": 120.0,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253059,9 +252662,9 @@
    "dose_max": 2.4,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253101,9 +252704,9 @@
    "dose_max": 60.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253143,9 +252746,9 @@
    "dose_max": 2.4,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253185,9 +252788,9 @@
    "dose_max": 144.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253227,9 +252830,9 @@
    "dose_max": 60.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253269,9 +252872,9 @@
    "dose_max": 48.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253311,9 +252914,9 @@
    "dose_max": 60.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253353,9 +252956,9 @@
    "dose_max": 144.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253395,9 +252998,9 @@
    "dose_max": 6.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253437,9 +253040,9 @@
    "dose_max": 2.4,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253479,9 +253082,9 @@
    "dose_max": 48.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253521,9 +253124,9 @@
    "dose_max": 6.0,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253563,9 +253166,9 @@
    "dose_max": 90.0,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253605,9 +253208,9 @@
    "dose_max": 0.006,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253647,9 +253250,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253689,9 +253292,9 @@
    "dose_max": 0.096,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253731,9 +253334,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253773,9 +253376,9 @@
    "dose_max": 0.72,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253815,9 +253418,9 @@
    "dose_max": 50.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253857,9 +253460,9 @@
    "dose_max": 0.036,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253899,9 +253502,9 @@
    "dose_max": 120.0,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253941,9 +253544,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -253983,9 +253586,9 @@
    "dose_max": 50.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254025,9 +253628,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254067,9 +253670,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254109,9 +253712,9 @@
    "dose_max": 0.6,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254151,9 +253754,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254193,9 +253796,9 @@
    "dose_max": 0.09,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254235,9 +253838,9 @@
    "dose_max": 0.006,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254277,9 +253880,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254319,9 +253922,9 @@
    "dose_max": 80.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254361,9 +253964,9 @@
    "dose_max": 50.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254403,9 +254006,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254445,9 +254048,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254487,9 +254090,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254529,9 +254132,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254571,9 +254174,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254613,9 +254216,9 @@
    "dose_max": 96.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254655,9 +254258,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254697,9 +254300,9 @@
    "dose_max": 3.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254739,9 +254342,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254781,9 +254384,9 @@
    "dose_max": 50.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254823,9 +254426,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254865,9 +254468,9 @@
    "dose_max": 9.6,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254907,9 +254510,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254949,9 +254552,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -254991,9 +254594,9 @@
    "dose_max": 0.072,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255033,9 +254636,9 @@
    "dose_max": 0.3,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255075,9 +254678,9 @@
    "dose_max": 3.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255117,9 +254720,9 @@
    "dose_max": 0.6,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255159,9 +254762,9 @@
    "dose_max": 12.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255201,9 +254804,9 @@
    "dose_max": 0.09,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255243,9 +254846,9 @@
    "dose_max": 0.012,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255285,9 +254888,9 @@
    "dose_max": 8.4,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255327,9 +254930,9 @@
    "dose_max": 0.012,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255369,9 +254972,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255411,9 +255014,9 @@
    "dose_max": 120.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255453,9 +255056,9 @@
    "dose_max": 0.012,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255495,9 +255098,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255537,9 +255140,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255579,9 +255182,9 @@
    "dose_max": 8.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255621,9 +255224,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255663,9 +255266,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255705,9 +255308,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255747,9 +255350,9 @@
    "dose_max": 0.006,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255789,9 +255392,9 @@
    "dose_max": 0.24,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255831,9 +255434,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255873,9 +255476,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255915,9 +255518,9 @@
    "dose_max": 0.18,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255957,9 +255560,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -255999,9 +255602,9 @@
    "dose_max": 50.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256041,9 +255644,9 @@
    "dose_max": 0.09,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256083,9 +255686,9 @@
    "dose_max": 0.006,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256125,9 +255728,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256167,9 +255770,9 @@
    "dose_max": 3.6,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256209,9 +255812,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256251,9 +255854,9 @@
    "dose_max": 0.09,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256293,9 +255896,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256335,9 +255938,9 @@
    "dose_max": 12.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256377,9 +255980,9 @@
    "dose_max": 0.048,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256419,9 +256022,9 @@
    "dose_max": 3.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256461,9 +256064,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256503,9 +256106,9 @@
    "dose_max": 2.4,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256545,9 +256148,9 @@
    "dose_max": 1.5,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256587,9 +256190,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256629,9 +256232,9 @@
    "dose_max": 0.03,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256671,9 +256274,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256713,9 +256316,9 @@
    "dose_max": 3.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256755,9 +256358,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256797,9 +256400,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256839,9 +256442,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256881,9 +256484,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256923,9 +256526,9 @@
    "dose_max": 4.5,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -256965,9 +256568,9 @@
    "dose_max": 0.00012,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257007,9 +256610,9 @@
    "dose_max": 3.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257049,9 +256652,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257091,9 +256694,9 @@
    "dose_max": 0.00012,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257133,9 +256736,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257175,9 +256778,9 @@
    "dose_max": 3.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257217,9 +256820,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257259,9 +256862,9 @@
    "dose_max": 0.04,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257301,9 +256904,9 @@
    "dose_max": 0.09,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257343,9 +256946,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257385,9 +256988,9 @@
    "dose_max": 0.12,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257427,9 +257030,9 @@
    "dose_max": 0.5,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257469,9 +257072,9 @@
    "dose_max": 0.12,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257511,9 +257114,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257553,9 +257156,9 @@
    "dose_max": 1.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257595,9 +257198,9 @@
    "dose_max": 1.2,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257637,9 +257240,9 @@
    "dose_max": 0.036364,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257679,9 +257282,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257721,9 +257324,9 @@
    "dose_max": 0.024,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257763,9 +257366,9 @@
    "dose_max": 0.6,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257805,9 +257408,9 @@
    "dose_max": 0.2,
    "dose_unit": "г/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257847,9 +257450,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257889,9 +257492,9 @@
    "dose_max": 0.036,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257931,9 +257534,9 @@
    "dose_max": 0.2,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -257973,9 +257576,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258015,9 +257618,9 @@
    "dose_max": 0.048,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258057,9 +257660,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258099,9 +257702,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258141,9 +257744,9 @@
    "dose_max": 0.036,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258183,9 +257786,9 @@
    "dose_max": 0.036,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258225,9 +257828,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258267,9 +257870,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258309,9 +257912,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258351,9 +257954,9 @@
    "dose_max": 6.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258393,9 +257996,9 @@
    "dose_max": 0.6,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258435,9 +258038,9 @@
    "dose_max": 0.09,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258477,9 +258080,9 @@
    "dose_max": 0.6,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258519,9 +258122,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258561,9 +258164,9 @@
    "dose_max": 6.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258603,9 +258206,9 @@
    "dose_max": 20.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258645,9 +258248,9 @@
    "dose_max": 80.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258687,9 +258290,9 @@
    "dose_max": 12.0,
    "dose_unit": "мг/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258729,9 +258332,9 @@
    "dose_max": 0.12,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258771,9 +258374,9 @@
    "dose_max": 0.18,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258813,9 +258416,9 @@
    "dose_max": 0.06,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258855,9 +258458,9 @@
    "dose_max": 0.24,
    "dose_unit": "мл/кг",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -258897,16 +258500,15 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "кошки",
-    "лошади",
-    "свиньи",
-    "овцы",
-    "козы",
+    "КРС",
+    "Кошки",
+    "Лошади",
+    "Свиньи",
     "МРС",
-    "собаки",
-    "птица",
-    "пушные звери"
+    "козы",
+    "Собаки",
+    "Птица",
+    "Пушные звери"
    ],
    "method": [
     "подкожно",
@@ -258950,8 +258552,8 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи"
+    "КРС",
+    "Свиньи"
    ],
    "method": [
     "внутримышечно"
@@ -258994,8 +258596,8 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи"
+    "КРС",
+    "Свиньи"
    ],
    "method": [
     "внутримышечно"
@@ -259038,7 +258640,7 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "свиньи",
+    "Свиньи",
     "утки"
    ],
    "method": [
@@ -259083,7 +258685,7 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "свиньи"
+    "Свиньи"
    ],
    "method": [
     "внутримышечно"
@@ -259126,12 +258728,12 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "кошки",
-    "лошади",
-    "свиньи",
-    "овцы",
-    "собаки",
-    "кролики"
+    "Кошки",
+    "Лошади",
+    "Свиньи",
+    "МРС",
+    "Собаки",
+    "Кролики"
    ],
    "method": [
     "подкожно"
@@ -259174,10 +258776,10 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "кошки",
-    "лошади",
-    "свиньи",
+    "КРС",
+    "Кошки",
+    "Лошади",
+    "Свиньи",
     "утки"
    ],
    "method": [
@@ -259221,9 +258823,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259265,9 +258867,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259309,9 +258911,9 @@
    "dose_max": 0,
    "dose_unit": "мг/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259353,9 +258955,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259397,9 +258999,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259441,9 +259043,9 @@
    "dose_max": 0,
    "dose_unit": "мл/голову",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259485,9 +259087,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259529,9 +259131,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259573,9 +259175,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259617,9 +259219,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259661,9 +259263,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259705,9 +259307,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259749,9 +259351,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259793,9 +259395,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259837,9 +259439,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259881,9 +259483,9 @@
    "dose_max": 0,
    "dose_unit": "г/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259925,9 +259527,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -259969,9 +259571,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -260013,9 +259615,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -260057,9 +259659,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -260101,9 +259703,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -260145,9 +259747,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -260189,9 +259791,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -260233,9 +259835,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -260277,9 +259879,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -260321,9 +259923,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -260365,9 +259967,9 @@
    "dose_max": 0,
    "dose_unit": "мл/животное",
    "animals": [
-    "крупный рогатый скот",
-    "свиньи",
-    "овцы",
+    "КРС",
+    "Свиньи",
+    "МРС",
     "козы"
    ],
    "method": "",
@@ -260409,9 +260011,9 @@
    "dose_max": 0,
    "dose_unit": "",
    "animals": [
-    "телята",
-    "свиньи",
-    "птица",
+    "КРС",
+    "Свиньи",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -260454,9 +260056,9 @@
    "dose_max": 0,
    "dose_unit": "",
    "animals": [
-    "свиньи",
+    "Свиньи",
     "поросята",
-    "птица",
+    "Птица",
     "утки"
    ],
    "method": [
@@ -260499,7 +260101,7 @@
    "dose_max": 0,
    "dose_unit": "",
    "animals": [
-    "телята",
+    "КРС",
     "утки"
    ],
    "method": [
