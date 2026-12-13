@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-windows:
@@ -62,3 +62,22 @@ jobs:
           name: vetvoice-windows-release
           path: build/windows/x64/runner/Release/
           retention-days: 14
+
+      - name: Publish PC release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ver = (Select-String -Path pubspec.yaml -Pattern '^version: (\d+\.\d+\.\d+)').Matches[0].Groups[1].Value
+          $tag = "v$ver-pc"
+          $zip = "vetvoice-windows-v$ver.zip"
+          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath $zip
+          gh release view $tag --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $zip --clobber --repo $env:GITHUB_REPOSITORY
+          } else {
+            gh release create $tag $zip `
+              --title "VetVoice AI v$ver (PC)" `
+              --notes "Windows companion-версия: распакуйте zip и запустите vetvoice_ai.exe." `
+              --repo $env:GITHUB_REPOSITORY
+          }
