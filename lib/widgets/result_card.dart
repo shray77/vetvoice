@@ -615,7 +615,10 @@ class _ResultCardState extends State<ResultCard> {
               // Task 194: меры предосторожности — тёмная тема (симметрично
               // побочным эффектам): раньше orange.shade50-остров + буллеты
               // без цвета (свет-на-свете в графите).
-              if (hasWarnings && !hasRiskWarnings) ...[
+              // Task 281: обычные предупреждения показываются И при наличии
+              // критических — раньше «ЗАПРЕЩЕНО!» скрывало всё остальное
+              // (1051 препарат с флагами беременности/лактации/молодняка).
+              if (hasWarnings) ...[
                 const SizedBox(height: 12),
                 Builder(builder: (context) {
                   final isDark = Theme.of(context).brightness == Brightness.dark;

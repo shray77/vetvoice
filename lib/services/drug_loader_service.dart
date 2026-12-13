@@ -333,6 +333,7 @@ class DrugLoaderService {
         debugPrint('✅ WHO MIA: слой на ${miaDrugMap.entries.length} препаратов базы');
       }
     }
+    _pruneRaws(); // Task 281: освобождаем ненужное сырьё
     return ExtendedDatabases(
       database: database,
       miaDatabase:
@@ -346,6 +347,16 @@ class DrugLoaderService {
       fluidTherapyDatabase: fluidTherapyDatabase,
       verifiedDosageDatabase: verifiedDosageDatabase,
     );
+  }
+
+  /// Task 281: после второй стадии сырьё нужно только поиску по симптомам
+  /// (drugs_calc.json). Остальные ~25 МБ текста держались в памяти всю сессию.
+  static void _pruneRaws() {
+    final raws = _lastRaws;
+    if (raws == null) return;
+    const keep = 'assets/data/drugs_calc.json';
+    final kept = raws[keep];
+    _lastRaws = kept == null ? null : {keep: kept};
   }
 
   /// Сырой JSON по assetPath: сначала из памяти (последняя загрузка),

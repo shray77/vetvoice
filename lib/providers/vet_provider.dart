@@ -137,6 +137,9 @@ class DoseResult {
     if (volume >= 100) return '${volume.toStringAsFixed(0)} $unit';
     if (volume >= 10) return '${volume.toStringAsFixed(1)} $unit';
     if (volume >= 1) return '${volume.toStringAsFixed(2)} $unit';
+    // Task 281: 0.0004 мл печаталось зелёным «0.000 мл» — показываем
+    // «<0.001», чтобы не выглядело как ноль.
+    if (volume > 0 && volume < 0.001) return '<0.001 $unit';
     return '${volume.toStringAsFixed(3)} $unit';
   }
 
@@ -1160,10 +1163,24 @@ class VetProvider {
 
       // === НОВОЕ: Проверяем взаимодействия ===
       final interactions = checkInteractions();
-      
+
+      // Task 281: таблетки/капсулы подписывались «мл» (Альбен С собаке:
+      // «10.00 мл» вместо 10 таблеток). Единица зависит от формы и от
+      // единицы концентрации, которой считали.
+      final formLower = drug.form.toLowerCase();
+      final concLower = concentrationUnit.toLowerCase();
+      final displayUnit = (formLower.contains('таблет') ||
+              formLower.contains('капсул') ||
+              formLower.contains('саше') ||
+              concLower.contains('таб'))
+          ? 'шт'
+          : (concLower.contains('/г') || concLower.contains('в 1 г'))
+              ? 'г'
+              : 'мл';
+
       return DoseResult(
         volume: volumeMl,
-        unit: 'мл',
+        unit: displayUnit,
         drugName: drug.tradeName,
         drugForm: drug.form,
         method: animalDosage.route,
@@ -1753,6 +1770,11 @@ class VetProvider {
       buffer.write('Дозировка по инструкции. ');
     }
     
+    // Task 281: критические запреты (беременность и т.п.) озвучиваются
+    // ПЕРВЫМИ и все, а не только первое обычное предупреждение.
+    if (_result.riskWarnings.isNotEmpty) {
+      buffer.write('Внимание! Запрещено! ${_result.riskWarnings.join('. ')}. ');
+    }
     if (_result.hasContraindications && _result.contraindications.isNotEmpty) {
       buffer.write('Внимание! ${_result.contraindications.first} ');
     }

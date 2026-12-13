@@ -5,6 +5,9 @@ name: CI
 on:
   push:
     branches: [main]
+    # Task 281: гейт «тег ↔ версия pubspec» живёт в этом workflow, но push
+    # тегов не запускал его вовсе. Тег v* теперь проходит все гейты.
+    tags: ['v*']
   pull_request:
     branches: [main]
 

@@ -980,7 +980,11 @@ class VoiceCommandParser {
     if (keyword.contains(' ') || keyword.contains('-')) {
       return lower.contains(keyword);
     }
-    return RegExp('(?:^|[^а-яёa-z])${RegExp.escape(keyword)}(?=\$|[^а-яёa-z])')
+    // Task 281: дефис считается частью слова, иначе «Стоп-кокцид» (название
+    // препарата) срабатывал как команда «стоп» и гасил прослушивание.
+    return RegExp('(?:^|[^а-яёa-z-])' +
+            RegExp.escape(keyword) +
+            r'(?=$|[^а-яёa-z-])')
         .hasMatch(lower);
   }
 }
@@ -1245,7 +1249,9 @@ class VoiceInputParser {
     'пропофол': ['пропофол', 'пропофол', 'диприван'],
     'тиопентал': ['тиопентал', 'тиопентал'],
     'атропин': ['атропин', 'атропина сульфат', 'атропин'],
-    'лидокаин': ['лидокаин', 'ксикаин', 'лигнокаин', 'лидокаин', 'новокаин'],
+    // Task 281: «новокаин» — это прокаин, а не лидокаин; алиас убран.
+    'лидокаин': ['лидокаин', 'ксикаин', 'лигнокаин'],
+    'прокаин': ['прокаин', 'новокаин'],
     'бупивакаин': ['бупивакаин', 'маркаин', 'бупивакаин'],
     'мидазолам': ['мидазолам', 'дормикум', 'мидазолам'],
     'диазепам': ['диазепам', 'валиум', 'реланиум', 'диазепам', 'седуксен'],
@@ -1472,7 +1478,13 @@ class VoiceInputParser {
     
     for (final entry in _animalKeywords.entries) {
       for (final alias in entry.value) {
-        if (lower.contains(alias)) {
+        // Task 281: короткие алиасы («кот») матчились внутри «который»,
+        // «которая». Для них — граница слова, длинные остаются подстрокой
+        // (нужны склонения: «коров» → «коровы»).
+        final matched = alias.length <= 3
+            ? _containsWord(lower, alias)
+            : lower.contains(alias);
+        if (matched) {
           return AnimalMatch(
             id: entry.key,
             matchedAlias: alias,
@@ -1770,11 +1782,21 @@ class VoiceInputParser {
     return false;
   }
 
-  /// Проверяет, содержит ли текст ключевые слова веса
+  /// Проверяет, содержит ли текст ключевые слова веса.
+  ///
+  /// Task 281: короткие ключи («г», «т», «кг») матчились подстрокой — «3 года»
+  /// содержало «г», «50 голов» тоже, и возраст/поголовье превращались в вес
+  /// (собака 3 года → 3 кг). Для ключей до 2 символов нужна отдельная
+  /// токен-граница.
   static bool _hasWeightKeywords(String input) {
     final lower = input.toLowerCase();
     for (final keyword in _weightKeywords) {
-      if (lower.contains(keyword)) {
+      if (keyword.length <= 2) {
+        final re = RegExp('(^|[^а-яёa-z])' +
+            RegExp.escape(keyword) +
+            r'($|[^а-яёa-z])');
+        if (re.hasMatch(lower)) return true;
+      } else if (lower.contains(keyword)) {
         return true;
       }
     }
