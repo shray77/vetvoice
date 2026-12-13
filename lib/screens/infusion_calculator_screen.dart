@@ -35,6 +35,15 @@ class _InfusionCalculatorScreenState extends State<InfusionCalculatorScreen> {
   final List<String> _concentrationUnits = ['мг/мл', 'мкг/мл', 'МЕ/мл', '%'];
   final List<int> _dropOptions = [10, 15, 20, 60];
 
+  /// Сброс всех трёх результатов разом (ноль = «не посчитано»).
+  void _resetResult() {
+    setState(() {
+      _result = 0;
+      _dropsPerMin = 0;
+      _durationHours = 0;
+    });
+  }
+
   void _calculate() {
     // Task 179: единый хелпер вместо инлайн-tryParse — «парсер не судит,
     // судят гварды» (см. decimal_input.dart). Семантика та же + трим.
@@ -47,14 +56,11 @@ class _InfusionCalculatorScreenState extends State<InfusionCalculatorScreen> {
     // цифровой клавиатуре нажимается случайно, нулевой/отрицательный
     // вес или доза — мусор, который раньше молча ехал в формулы
     // («-250 мл/ч»). Отказ = тихий ноль, как и при незаполненных полях.
+    // Task 289: концентрация проверяется только там, где она реально
+    // участвует в формуле (мл/кг/ч её не использует).
     if (weight == null || weight <= 0 ||
-        dose == null || dose <= 0 ||
-        conc == null || conc <= 0) {
-      setState(() {
-        _result = 0;
-        _dropsPerMin = 0;
-        _durationHours = 0;
-      });
+        dose == null || dose <= 0) {
+      _resetResult();
       return;
     }
 
@@ -77,10 +83,8 @@ class _InfusionCalculatorScreenState extends State<InfusionCalculatorScreen> {
         });
         return;
       case 'МЕ/кг/ч':
-        if (_concentrationUnit != 'МЕ/мл') {
-          setState(() {
-            _result = 0;
-          });
+        if (_concentrationUnit != 'МЕ/мл' || conc == null || conc <= 0) {
+          _resetResult();
           return;
         }
         final mePerHour = dose * weight;
@@ -93,6 +97,12 @@ class _InfusionCalculatorScreenState extends State<InfusionCalculatorScreen> {
               : 0;
         });
         return;
+    }
+
+    // Массовые и МЕ-ветки невозможны без концентрации раствора.
+    if (conc == null || conc <= 0) {
+      _resetResult();
+      return;
     }
 
     double concMcgMl = conc;

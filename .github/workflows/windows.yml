@@ -1,0 +1,47 @@
+name: Windows build
+
+# ПК-версия (Windows desktop). Локально нужен Flutter SDK + Visual Studio
+# с C++ workload — на машине разработчика их нет, поэтому собираем на
+# windows-latest. windows/ генерируется на раннере (flutter create),
+# в репозиторий его не коммитим.
+#
+# Запуск: вручную (workflow_dispatch) или через gh:
+#   gh workflow run "Windows build" --repo shray77/vetvoice
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter (пин как в ci.yml)
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.0'
+          channel: stable
+          cache: true
+
+      - name: Download pub deps
+        run: flutter pub get
+
+      - name: Generate Windows runner
+        # Добавляет только windows/ (+ .metadata); lib/ и тесты не трогает.
+        run: flutter create --platforms=windows --project-name vetvoice_ai .
+
+      - name: Build Windows release
+        run: flutter build windows --release
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vetvoice-windows-release
+          path: build/windows/x64/runner/Release/
+          retention-days: 14
