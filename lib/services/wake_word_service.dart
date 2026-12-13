@@ -37,6 +37,13 @@ class WakeWordService {
   // Флаг: пользователь включил wake word и ждёт когда модель загрузится
   bool _pendingStartWhenReady = false;
 
+  // Task 281: пользователь хочет слушать, но Vosk упал в ERROR — раньше
+  // wake word молча умирал до ручного переключения. Теперь 3 автоповтора
+  // с нарастающей паузой; успешный LISTENING сбрасывает счётчик.
+  bool _wantsListening = false;
+  int _errorRestarts = 0;
+  Timer? _errorRestartTimer;
+
   // v1.20.1 (VV-019): синхронный guard от параллельного старта — раньше
   // два startListening() успевали пройти проверки до await initialize()
   // и оба дёргали нативный старт → дубли сессий Vosk, конфликт за микрофон.
@@ -173,12 +180,24 @@ class WakeWordService {
         _errorMessage = null;
         _downloadedMB = 0;
         _totalMB = 0;
+        _errorRestarts = 0; // успешный старт сбрасывает счётчик повторов
         break;
       case 'ERROR':
         _isModelLoading = false;
         _errorMessage = message;
         _isListening = false;
         _pendingStartWhenReady = false;
+        // Task 281: не умираем молча, если пользователь хочет слушать.
+        _errorRestartTimer?.cancel();
+        if (_wantsListening && _errorRestarts < 3) {
+          _errorRestarts++;
+          final delay = Duration(seconds: 2 * _errorRestarts);
+          debugPrint('🎤 [Dart] Vosk ERROR — повтор через ${delay.inSeconds} с '
+              '($_errorRestarts/3)');
+          _errorRestartTimer = Timer(delay, () {
+            if (_wantsListening && !_isListening) startListening();
+          });
+        }
         break;
     }
 
@@ -269,6 +288,7 @@ class WakeWordService {
       debugPrint('🎤 [Dart] startListening уже выполняется, пропускаем');
       return;
     }
+    _wantsListening = true; // Task 281: намерение «слушать» для автоповтора
     _startInProgress = true;
     try {
       if (!_isInitialized) {
@@ -309,6 +329,10 @@ class WakeWordService {
   /// Вызывает [_onMicReleased] callback после реального освобождения микрофона.
   Future<void> stopListening() async {
     _pendingStartWhenReady = false;
+    // Task 281: явная остановка отменяет автоповторы после ERROR.
+    _wantsListening = false;
+    _errorRestarts = 0;
+    _errorRestartTimer?.cancel();
     if (!_isListening) {
       // Если не слушали — всё равно вызываем callback (микрофон свободен)
       _onMicReleased?.call();

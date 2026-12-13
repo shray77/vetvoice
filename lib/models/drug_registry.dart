@@ -50,10 +50,9 @@ class RegistryDrug {
       inn: json['inn'] as String? ?? '',
       form: json['form'] as String? ?? '',
       dosage: json['dosage'] as String? ?? '',
-      animals: (json['animals'] as List<dynamic>?)
-              ?.map((e) => e.toString())
-              .toList() ??
-          const [],
+      // Task 281: реестр иногда отдаёт вложенные списки и пустые строки
+      // (animals: [[""]]). Собираем плоский список непустых строк.
+      animals: _flattenSpecies(json['animals']),
       pharmacologicalGroup: json['pharmacological_group'] as String? ?? '',
       indications: json['indications'] as String? ?? '',
       contraindications: json['contraindications'] as String? ?? '',
@@ -102,8 +101,29 @@ class RegistryDrug {
     final n = _norm(animalName);
     return animals.any((a) {
       final x = _norm(a);
+      // «Все виды» из реестра подходит любому животному.
+      if (x == 'все виды' || x == 'все') return true;
       return x == n || x.startsWith(n) || n.startsWith(x);
     });
+  }
+
+  /// Плоский список непустых названий видов из произвольного JSON
+  /// (строка, список строк или вложенные списки).
+  static List<String> _flattenSpecies(dynamic raw) {
+    final out = <String>[];
+    void walk(dynamic value) {
+      if (value is String) {
+        final s = value.trim();
+        if (s.isNotEmpty) out.add(s);
+      } else if (value is List) {
+        for (final item in value) {
+          walk(item);
+        }
+      }
+    }
+
+    walk(raw);
+    return out;
   }
 
   /// Короткое название для отображения

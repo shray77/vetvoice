@@ -224,23 +224,35 @@ class AgeSelector extends StatelessWidget {
               
               const SizedBox(width: 12),
               
-              // Текущий возраст
-              Container(
-                constraints: const BoxConstraints(minWidth: 100),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                decoration: BoxDecoration(
-                  color: AppTheme.white,
-                  borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
-                  border: Border.all(color: AppTheme.dividerGray),
-                ),
-                child: Text(
-                  _formatAge(ageMonths),
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: AppTheme.textPrimary,
+              // Текущий возраст: тап открывает быстрый выбор (Task 283).
+              // Раньше «+1 месяц» приходилось жать до сотни раз.
+              GestureDetector(
+                onTap: () => _showAgePicker(context),
+                child: Container(
+                  constraints: const BoxConstraints(minWidth: 100),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: AppTheme.white,
+                    borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+                    border: Border.all(color: AppTheme.dividerGray),
                   ),
-                  textAlign: TextAlign.center,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        _formatAge(ageMonths),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: AppTheme.textPrimary,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(width: 6),
+                      Icon(Icons.edit_outlined,
+                          size: 14, color: AppTheme.textTertiary),
+                    ],
+                  ),
                 ),
               ),
               
@@ -256,6 +268,78 @@ class AgeSelector extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  /// Task 283: быстрый выбор возраста — пресеты и точный ввод в месяцах.
+  Future<void> _showAgePicker(BuildContext context) async {
+    final controller = TextEditingController(text: ageMonths.toString());
+    const presets = <(String, int)>[
+      ('1 мес', 1),
+      ('3 мес', 3),
+      ('6 мес', 6),
+      ('1 год', 12),
+      ('2 года', 24),
+      ('5 лет', 60),
+      ('10 лет', 120),
+      ('20 лет', 240),
+    ];
+    final picked = await showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.fromLTRB(
+            16, 0, 16, 16 + MediaQuery.of(ctx).viewInsets.bottom),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Возраст',
+                style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: AppTheme.textPrimary)),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final (label, months) in presets)
+                  ActionChip(
+                    label: Text(label),
+                    onPressed: () => Navigator.of(ctx).pop(months),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: controller,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(
+                      labelText: 'Точно, месяцев',
+                      isDense: true,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                FilledButton(
+                  onPressed: () {
+                    final value = int.tryParse(controller.text.trim());
+                    if (value != null) Navigator.of(ctx).pop(value);
+                  },
+                  child: const Text('Готово'),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+    controller.dispose();
+    if (picked != null) onAgeChanged(picked.clamp(1, 240));
   }
 
   Widget _buildCategoryButton(AgeCategory category, String label, Color color) {

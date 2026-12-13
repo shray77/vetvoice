@@ -294,7 +294,9 @@ class CalcDrug {
       doseMin: (json['dose_min'] as num?)?.toDouble() ?? (json['dose_per_kg'] as num?)?.toDouble() ?? 0,
       doseMax: (json['dose_max'] as num?)?.toDouble() ?? (json['dose_per_kg'] as num?)?.toDouble() ?? 0,
       doseUnit: json['dose_unit'] as String? ?? 'мг/кг',
-      animals: (json['animals'] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? [],
+      // Task 281: вложенные списки и пустые строки ([[""]]) больше не
+      // превращаются в мусорный вид «[]»; «Все виды» понимается ниже.
+      animals: _flattenSpecies(json['animals']),
       concentrationMe: concentrationMe,
       concentrationMeText: concentrationMeTextValue,
       method: json['method'] as String? ?? '',
@@ -327,9 +329,35 @@ class CalcDrug {
       vaccineSpecific != null ||
       category == 'Иммунобиологические';
 
-  /// Проверяет, подходит ли препарат для животного
+  /// Проверяет, подходит ли препарат для животного.
+  /// Task 281: ё→е, «Все виды» = любое животное (так это поле приходит из
+  /// реестра у 99 импортированных вакцин).
   bool isForAnimal(String animalName) {
-    return animals.any((a) => a.toLowerCase() == animalName.toLowerCase());
+    final target = animalName.toLowerCase().replaceAll('ё', 'е').trim();
+    return animals.any((a) {
+      final x = a.toLowerCase().replaceAll('ё', 'е').trim();
+      if (x == 'все виды' || x == 'все') return true;
+      return x == target;
+    });
+  }
+
+  /// Плоский список непустых названий видов из произвольного JSON
+  /// (строка, список строк или вложенные списки).
+  static List<String> _flattenSpecies(dynamic raw) {
+    final out = <String>[];
+    void walk(dynamic value) {
+      if (value is String) {
+        final s = value.trim();
+        if (s.isNotEmpty) out.add(s);
+      } else if (value is List) {
+        for (final item in value) {
+          walk(item);
+        }
+      }
+    }
+
+    walk(raw);
+    return out;
   }
 
   /// Рассчитывает дозу с учётом конкретного животного

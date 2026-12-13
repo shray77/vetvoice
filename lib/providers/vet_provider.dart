@@ -137,6 +137,9 @@ class DoseResult {
     if (volume >= 100) return '${volume.toStringAsFixed(0)} $unit';
     if (volume >= 10) return '${volume.toStringAsFixed(1)} $unit';
     if (volume >= 1) return '${volume.toStringAsFixed(2)} $unit';
+    // Task 281: 0.0004 мл печаталось зелёным «0.000 мл» — показываем
+    // «<0.001», чтобы не выглядело как ноль.
+    if (volume > 0 && volume < 0.001) return '<0.001 $unit';
     return '${volume.toStringAsFixed(3)} $unit';
   }
 
@@ -963,6 +966,12 @@ class VetProvider {
     
     final doseResult = _calculateFromRegistry(drug);
     _result = doseResult;
+    // Task 282: те же корректировки для реестрового пути.
+    final adjustments = _doseAdjustmentNotes(drug.inn);
+    if (adjustments.isNotEmpty) {
+      _result = _result.copyWith(
+          contraindications: [..._result.contraindications, ...adjustments]);
+    }
   }
 
   /// === НОВОЕ: Проверяет взаимодействия для выбранных препаратов ===
@@ -1160,10 +1169,24 @@ class VetProvider {
 
       // === НОВОЕ: Проверяем взаимодействия ===
       final interactions = checkInteractions();
-      
+
+      // Task 281: таблетки/капсулы подписывались «мл» (Альбен С собаке:
+      // «10.00 мл» вместо 10 таблеток). Единица зависит от формы и от
+      // единицы концентрации, которой считали.
+      final formLower = drug.form.toLowerCase();
+      final concLower = concentrationUnit.toLowerCase();
+      final displayUnit = (formLower.contains('таблет') ||
+              formLower.contains('капсул') ||
+              formLower.contains('саше') ||
+              concLower.contains('таб'))
+          ? 'шт'
+          : (concLower.contains('/г') || concLower.contains('в 1 г'))
+              ? 'г'
+              : 'мл';
+
       return DoseResult(
         volume: volumeMl,
-        unit: 'мл',
+        unit: displayUnit,
         drugName: drug.tradeName,
         drugForm: drug.form,
         method: animalDosage.route,
@@ -1374,6 +1397,44 @@ class VetProvider {
     return fixedDose.entries.map((e) => '${e.key}: ${e.value}').join('\n');
   }
 
+  /// Task 282: корректировки доз (беременность/лактация/возраст) как
+  /// предупреждения, а НЕ молчаливая правка числа: в базе текстовые факторы
+  /// («0.5–0.75»), а не машинные коэффициенты, и менять дозу без явного
+  /// решения врача опаснее, чем показать совет. Почки/печень/сердце требуют
+  /// лабораторных данных, которых в форме нет.
+  List<String> _doseAdjustmentNotes(String inn) {
+    final db = _doseAdjustmentDatabase;
+    if (db == null || inn.isEmpty) return const [];
+    final notes = <String>[];
+
+    if (_gender == Gender.female && _pregnancyPeriod.isPregnant) {
+      final status = db.pregnancy?.checkPregnancy(inn);
+      if (status != null) notes.add('⚖ Беременность: $status');
+    }
+    if (_gender == Gender.female &&
+        _pregnancyPeriod == PregnancyPeriod.lactating) {
+      final lactation = db.pregnancy?.lactationNotes;
+      if (lactation != null && lactation.isNotEmpty) {
+        notes.add('⚖ Лактация: ${lactation.first}');
+      }
+    }
+    final age = db.age;
+    if (age != null) {
+      final group = _ageMonths <= 2
+          ? age.neonates
+          : _ageMonths <= 6
+              ? age.pediatric
+              : _ageMonths >= 96
+                  ? age.geriatric
+                  : null;
+      if (group != null) {
+        final text = (group.doseAdjustment ?? group.description).trim();
+        if (text.isNotEmpty) notes.add('⚖ Возраст: $text');
+      }
+    }
+    return notes;
+  }
+
   void _recalculate() {
     final drug = _selectedCalcDrug;
     final animal = selectedAnimal;
@@ -1483,7 +1544,10 @@ class VetProvider {
       withdrawalDays: drug.withdrawalDays,
       withdrawalText: drug.withdrawalText,
       warning: _weightValidation?.warning ?? '',
-      contraindications: contraResult.warnings,
+      contraindications: [
+        ...contraResult.warnings,
+        ..._doseAdjustmentNotes(drug.inn),
+      ],
       riskWarnings: contraResult.riskWarnings,
       sideEffects: allSideEffects,
       hasDosage: doseCalc.hasCalculation,
@@ -1753,6 +1817,11 @@ class VetProvider {
       buffer.write('Дозировка по инструкции. ');
     }
     
+    // Task 281: критические запреты (беременность и т.п.) озвучиваются
+    // ПЕРВЫМИ и все, а не только первое обычное предупреждение.
+    if (_result.riskWarnings.isNotEmpty) {
+      buffer.write('Внимание! Запрещено! ${_result.riskWarnings.join('. ')}. ');
+    }
     if (_result.hasContraindications && _result.contraindications.isNotEmpty) {
       buffer.write('Внимание! ${_result.contraindications.first} ');
     }
