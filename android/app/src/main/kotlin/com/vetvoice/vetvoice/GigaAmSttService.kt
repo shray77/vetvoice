@@ -614,7 +614,13 @@ class GigaAmSttService(private val context: Context) {
                 }
             }
             if (best != prev && best < labels.size) {
-                sb.append(labels[best])
+                // Только осмысленные символы: буквы, цифры, пробел и
+                // десятичные разделители. Мусорные токены словаря (@, #, §)
+                // не должны попадать в распознанный текст.
+                val label = labels[best]
+                if (label.all { it.isLetterOrDigit() || it == ' ' || it == '.' || it == ',' || it == '-' || it == '/' }) {
+                    sb.append(label)
+                }
             }
             prev = best
         }

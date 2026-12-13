@@ -500,8 +500,20 @@ class SpeechService {
     }
   }
 
+  /// Task 283: убирает из распознанного текста токены без букв/цифр
+  /// («@», «#», «§») — мусор CTC-декодера GigaAM. «15.5» и «мг/кг» целы,
+  /// потому что содержат цифры/буквы.
+  static String cleanRecognizedText(String text) {
+    return text
+        .replaceAll(RegExp(r'(^|\s)[^\wа-яёА-ЯЁ\s]+(?=\s|$)'), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+  }
+
   /// Task 268: общая обработка финального текста (команда или запрос).
-  void _dispatchRecognizedText(String text) {
+  void _dispatchRecognizedText(String input) {
+    final text = cleanRecognizedText(input);
+    if (text.isEmpty) return;
     _lastRecognizedWords = text;
     final command = VoiceCommandParser.parse(text);
     if (command != null) {
