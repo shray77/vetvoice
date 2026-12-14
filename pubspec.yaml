@@ -31,6 +31,9 @@ dependencies:
   # 🆕 v1.32.0: SVG-иконки животных и бренда
   flutter_svg: ^2.0.10
 
+  # Task 293: QR-код адреса обмена телефон↔ПК по Wi-Fi (чистый Dart)
+  qr_flutter: ^4.1.0
+
   # 🆕 v1.19.0: русская локаль (календарь каренции, системные диалоги)
   flutter_localizations:
     sdk: flutter

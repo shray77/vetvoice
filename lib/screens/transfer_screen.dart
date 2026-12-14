@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 import '../services/favorites_service.dart';
 import '../services/history_service.dart';
+import '../services/lan_transfer_service.dart';
 import '../services/notes_service.dart';
 import '../services/system_share.dart';
 import '../services/transfer_service.dart';
@@ -25,9 +27,18 @@ class TransferScreen extends StatefulWidget {
 
 class _TransferScreenState extends State<TransferScreen> {
   final TextEditingController _importController = TextEditingController();
+  final TextEditingController _addressController = TextEditingController();
   String? _status;
   bool _statusIsError = false;
   bool _busy = false;
+
+  // Task 293: обмен по локальному Wi-Fi.
+  LanTransferServer? _lanServer;
+  List<LanPeer> _peers = const [];
+  bool _discovering = false;
+  bool _lanBusy = false;
+  String? _lanStatus;
+  bool _lanStatusIsError = false;
 
   @override
   void initState() {
@@ -36,11 +47,17 @@ class _TransferScreenState extends State<TransferScreen> {
     unawaited(HistoryService().init());
     unawaited(FavoritesService().init());
     unawaited(NotesService().init());
+    if (isMobilePlatform) {
+      unawaited(_discover(silent: true));
+    }
   }
 
   @override
   void dispose() {
     _importController.dispose();
+    _addressController.dispose();
+    final server = _lanServer;
+    if (server != null) unawaited(server.stop());
     super.dispose();
   }
 
@@ -49,6 +66,14 @@ class _TransferScreenState extends State<TransferScreen> {
     setState(() {
       _status = text;
       _statusIsError = error;
+    });
+  }
+
+  void _setLanStatus(String text, {bool error = false}) {
+    if (!mounted) return;
+    setState(() {
+      _lanStatus = text;
+      _lanStatusIsError = error;
     });
   }
 
@@ -95,6 +120,89 @@ class _TransferScreenState extends State<TransferScreen> {
     }
   }
 
+  // --- Task 293: обмен по локальному Wi-Fi ---
+
+  Future<void> _startServer() async {
+    setState(() => _lanBusy = true);
+    try {
+      final server = LanTransferServer();
+      await server.start();
+      if (!mounted) {
+        await server.stop();
+        return;
+      }
+      setState(() => _lanServer = server);
+      _setLanStatus('Приём включён: ${server.address}');
+    } catch (e) {
+      _setLanStatus('Не удалось включить приём: $e', error: true);
+    } finally {
+      if (mounted) setState(() => _lanBusy = false);
+    }
+  }
+
+  Future<void> _stopServer() async {
+    final server = _lanServer;
+    if (server == null) return;
+    setState(() => _lanServer = null);
+    await server.stop();
+    _setLanStatus('Приём выключен');
+  }
+
+  Future<void> _discover({bool silent = false}) async {
+    if (_discovering) return;
+    setState(() => _discovering = true);
+    try {
+      final peers = await LanDiscovery.find();
+      if (!mounted) return;
+      setState(() {
+        _peers = peers;
+        if (peers.length == 1) _addressController.text = peers.first.address;
+      });
+      if (!silent) {
+        _setLanStatus(peers.isEmpty
+            ? 'ПК в сети не найден: включите приём на ПК и проверьте, что оба устройства в одной сети Wi-Fi'
+            : 'Найдено: ${peers.map((p) => p.name).join(', ')}');
+      }
+    } catch (e) {
+      if (!silent) _setLanStatus('Поиск не удался: $e', error: true);
+    } finally {
+      if (mounted) setState(() => _discovering = false);
+    }
+  }
+
+  Future<void> _sendToPc() async {
+    setState(() => _lanBusy = true);
+    try {
+      final result = await LanTransferClient.sendTo(_addressController.text);
+      _setLanStatus(result.total == 0
+          ? 'На ПК уже есть все эти данные'
+          : 'Отправлено на ПК: $result');
+    } on FormatException catch (e) {
+      _setLanStatus(e.message, error: true);
+    } catch (e) {
+      _setLanStatus('Не удалось связаться с ПК: $e', error: true);
+    } finally {
+      if (mounted) setState(() => _lanBusy = false);
+    }
+  }
+
+  Future<void> _fetchFromPc() async {
+    setState(() => _lanBusy = true);
+    try {
+      final result =
+          await LanTransferClient.fetchFrom(_addressController.text);
+      _setLanStatus(result.total == 0
+          ? 'Новых данных с ПК нет'
+          : 'Получено с ПК: $result');
+    } on FormatException catch (e) {
+      _setLanStatus(e.message, error: true);
+    } catch (e) {
+      _setLanStatus('Не удалось связаться с ПК: $e', error: true);
+    } finally {
+      if (mounted) setState(() => _lanBusy = false);
+    }
+  }
+
   Widget _stat(String label, int value) {
     return Expanded(
       child: Column(
@@ -123,6 +231,160 @@ class _TransferScreenState extends State<TransferScreen> {
         boxShadow: AppTheme.softShadow,
       ),
       child: child,
+    );
+  }
+
+  Widget _sectionTitle(String text) {
+    return Text(text,
+        style: TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+            color: AppTheme.textPrimary));
+  }
+
+  /// Статус Wi-Fi-операций прямо в карточке обмена.
+  List<Widget> _lanStatusWidgets() {
+    final text = _lanStatus;
+    if (text == null) return const [];
+    return [
+      const SizedBox(height: 10),
+      Text(
+        text,
+        style: TextStyle(
+          fontSize: 12,
+          color: _lanStatusIsError ? AppTheme.errorRed : AppTheme.safeGreen,
+        ),
+      ),
+    ];
+  }
+
+  /// ПК: поднять приём и показать адрес с QR.
+  Widget _wifiServerCard() {
+    final address = _lanServer?.address;
+    return _card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _sectionTitle('Обмен по Wi-Fi'),
+          const SizedBox(height: 4),
+          Text(
+            address == null
+                ? 'Включите приём — телефон подключится к этому ПК по локальной сети. Без интернета и аккаунтов.'
+                : 'Отсканируйте QR телефоном (откроется страница обмена) или введите этот адрес в приложении ВетВойс на телефоне.',
+            style: TextStyle(fontSize: 12, color: AppTheme.textTertiary),
+          ),
+          const SizedBox(height: 10),
+          if (address == null)
+            FilledButton.icon(
+              onPressed: _lanBusy ? null : _startServer,
+              icon: const Icon(Icons.wifi_tethering, size: 18),
+              label: Text(_lanBusy ? 'Включаю…' : 'Включить приём'),
+            )
+          else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: AppTheme.white,
+                    borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+                  ),
+                  child: QrImageView(
+                    data: address,
+                    size: 132,
+                    backgroundColor: AppTheme.white,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SelectableText(address,
+                          style: const TextStyle(
+                              fontSize: 12, fontFamily: 'monospace')),
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        onPressed: _lanBusy ? null : _stopServer,
+                        icon: const Icon(Icons.stop_circle_outlined, size: 18),
+                        label: const Text('Выключить приём'),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ..._lanStatusWidgets(),
+        ],
+      ),
+    );
+  }
+
+  /// Телефон: найти ПК и обменяться данными.
+  Widget _wifiClientCard() {
+    return _card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _sectionTitle('Обмен по Wi-Fi'),
+          const SizedBox(height: 4),
+          Text(
+            'ПК и телефон должны быть в одной сети Wi-Fi. На ПК откройте «Передача» и включите приём.',
+            style: TextStyle(fontSize: 12, color: AppTheme.textTertiary),
+          ),
+          if (_peers.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final peer in _peers)
+                  ActionChip(
+                    avatar: const Icon(Icons.computer, size: 16),
+                    label: Text(peer.name),
+                    onPressed: () =>
+                        setState(() => _addressController.text = peer.address),
+                  ),
+              ],
+            ),
+          ],
+          const SizedBox(height: 8),
+          TextField(
+            controller: _addressController,
+            style: const TextStyle(fontSize: 12),
+            decoration: const InputDecoration(
+              labelText: 'Адрес ПК',
+              hintText: 'http://192.168.1.5:8787/?t=…',
+              border: OutlineInputBorder(),
+              isDense: true,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              TextButton.icon(
+                onPressed: _discovering ? null : _discover,
+                icon: const Icon(Icons.search, size: 18),
+                label: Text(_discovering ? 'Ищу…' : 'Найти ПК в сети'),
+              ),
+              FilledButton.icon(
+                onPressed: _lanBusy ? null : _sendToPc,
+                icon: const Icon(Icons.upload, size: 18),
+                label: const Text('Отправить на ПК'),
+              ),
+              OutlinedButton.icon(
+                onPressed: _lanBusy ? null : _fetchFromPc,
+                icon: const Icon(Icons.download, size: 18),
+                label: const Text('Забрать с ПК'),
+              ),
+            ],
+          ),
+          ..._lanStatusWidgets(),
+        ],
+      ),
     );
   }
 
@@ -162,6 +424,8 @@ class _TransferScreenState extends State<TransferScreen> {
                   ),
                 ),
               ),
+              const SizedBox(height: 16),
+              if (isDesktopPlatform) _wifiServerCard() else _wifiClientCard(),
               const SizedBox(height: 16),
               Text('Отправить на другое устройство',
                   style: TextStyle(
