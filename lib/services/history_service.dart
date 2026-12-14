@@ -264,4 +264,28 @@ class HistoryService extends ChangeNotifier {
     await _save();
     notifyListeners();
   }
+
+  /// Слияние записей при переносе с другого устройства (Task 291).
+  /// Дедуп по паре (timestamp, drugId) — повторный импорт того же файла
+  /// ничего не дублирует. Порядок: новые сверху, лимит прежний.
+  /// Возвращает число добавленных записей.
+  Future<int> mergeEntries(List<HistoryEntry> incoming) async {
+    final seen = _entries.map((e) => '${e.timestamp}:${e.drugId}').toSet();
+    var added = 0;
+    for (final e in incoming) {
+      if (seen.add('${e.timestamp}:${e.drugId}')) {
+        _entries.add(e);
+        added++;
+      }
+    }
+    if (added == 0) return 0;
+    _entries.sort((a, b) => b.timestamp.compareTo(a.timestamp));
+    if (_entries.length > _maxEntries) {
+      _entries = _entries.sublist(0, _maxEntries);
+    }
+    _dirty = true;
+    await _save();
+    notifyListeners();
+    return added;
+  }
 }

@@ -160,4 +160,24 @@ class FavoritesService extends ChangeNotifier {
     await _save();
     notifyListeners();
   }
+
+  /// Слияние избранного при переносе (Task 291): добавляет недостающие id
+  /// в конец (они старше локальных), дедуп и лимит — как обычно.
+  /// Возвращает число добавленных.
+  Future<int> mergeIds(List<int> ids) async {
+    var added = 0;
+    for (final id in ids) {
+      if (id <= 0 || _favorites.contains(id)) continue;
+      _favorites.add(id);
+      added++;
+    }
+    if (added == 0) return 0;
+    if (_favorites.length > _maxFavorites) {
+      _favorites = _favorites.sublist(0, _maxFavorites);
+    }
+    _dirty = true;
+    await _save();
+    notifyListeners();
+    return added;
+  }
 }

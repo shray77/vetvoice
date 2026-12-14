@@ -17,11 +17,14 @@
 // НЕ ТРОГАЕТСЯ: voice-пайплайн (STT/Vosk), контракты VetProvider.
 import 'package:flutter/material.dart';
 import '../utils/app_theme.dart';
+import '../utils/platform.dart';
 import '../widgets/common/haptics.dart';
 import '../widgets/common/wake_word_indicator.dart';
 import 'home_grid_screen.dart';
 import 'home_screen.dart';
 import 'more_screen.dart';
+import 'soap_notes_screen.dart';
+import 'transfer_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -51,6 +54,61 @@ class _MainShellState extends State<MainShell> {
     // подписывает shell на смену темы: зависимый элемент помечается грязным
     // и перестраивается, даже если его child-виджеты — const.
     Theme.of(context);
+    // ПК-версия: отдельный простой софт с боковой навигацией
+    // «Передача / Калькулятор / Заметки» (Task 291). Мобильный шелл
+    // (нижняя панель, wake word-индикатор) на десктопе не нужен.
+    if (isDesktopPlatform) {
+      return Scaffold(
+        backgroundColor: AppTheme.background,
+        body: SafeArea(
+          child: Row(
+            children: [
+              NavigationRail(
+                selectedIndex: _index,
+                onDestinationSelected: _goTo,
+                labelType: NavigationRailLabelType.all,
+                backgroundColor: AppTheme.white,
+                indicatorColor: AppTheme.safeGreen.withOpacity(0.15),
+                selectedIconTheme:
+                    IconThemeData(color: AppTheme.safeGreen),
+                selectedLabelTextStyle: TextStyle(
+                    color: AppTheme.safeGreen,
+                    fontWeight: FontWeight.w600),
+                destinations: const [
+                  NavigationRailDestination(
+                    icon: Icon(Icons.sync_alt),
+                    label: Text('Передача'),
+                  ),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.calculate_outlined),
+                    selectedIcon: Icon(Icons.calculate),
+                    label: Text('Калькулятор'),
+                  ),
+                  NavigationRailDestination(
+                    icon: Icon(Icons.notes_outlined),
+                    selectedIcon: Icon(Icons.notes),
+                    label: Text('Заметки'),
+                  ),
+                ],
+              ),
+              const VerticalDivider(width: 1),
+              Expanded(
+                child: IndexedStack(
+                  index: _index,
+                  children: [
+                    const TransferScreen(),
+                    // const убран сознательно: провайдер должен перестраивать
+                    // калькулятор после выбора препарата в других вкладках.
+                    HomeScreen(),
+                    const SoapNotesScreen(),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     return PopScope(
       // Системный «назад» на вкладке ≠ главной возвращает на главную,
       // а не закрывает приложение — привычное поведение таб-приложений.

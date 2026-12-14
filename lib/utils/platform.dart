@@ -8,3 +8,7 @@ bool get isMobilePlatform =>
     !kIsWeb &&
     (defaultTargetPlatform == TargetPlatform.android ||
         defaultTargetPlatform == TargetPlatform.iOS);
+
+/// Десктоп (ПК-версия): отдельный простой софт с вкладками
+/// «Передача / Калькулятор / Заметки» (Task 291).
+bool get isDesktopPlatform => !isMobilePlatform;

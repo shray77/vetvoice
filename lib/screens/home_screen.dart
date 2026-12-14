@@ -1624,7 +1624,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                     childAspectRatio: 1.0,
                   )
                 : const SliverGridDelegateWithMaxCrossAxisExtent(
-                    maxCrossAxisExtent: 140,
+                    maxCrossAxisExtent: 120,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
                     childAspectRatio: 1.0,

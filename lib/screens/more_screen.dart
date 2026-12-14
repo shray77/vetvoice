@@ -22,6 +22,7 @@ import 'favorites_screen.dart';
 import 'history_screen.dart';
 import 'interactions_checker_screen.dart';
 import 'settings_screen.dart';
+import 'transfer_screen.dart';
 import 'unofficial_protocols_screen.dart';
 import '../theme/ds.dart';
 
@@ -231,6 +232,14 @@ class _MoreScreenState extends State<MoreScreen> {
             title: 'История расчётов',
             subtitle: 'Последние подборы доз',
             onTap: () => _push(const HistoryScreen()),
+          ),
+          // Task 291: обмен с ПК-версией (история, избранное, SOAP-заметки).
+          _row(
+            icon: Icons.sync_alt,
+            color: AppTheme.safeGreen,
+            title: 'Передача на ПК',
+            subtitle: 'История, избранное, заметки',
+            onTap: () => _push(const TransferScreen()),
           ),
           _row(
             icon: Icons.medical_services_outlined,
