@@ -136,8 +136,8 @@ class LanTransferServer {
         response.statusCode = HttpStatus.notFound;
       }
     } catch (e) {
-      response.statusCode = HttpStatus.internalServerError;
       try {
+        response.statusCode = HttpStatus.internalServerError;
         response.write('$e');
       } catch (_) {}
     } finally {
@@ -410,10 +410,11 @@ class LanDiscovery {
             LanPeer(name: parts[1], address: parts.sublist(2).join('|'));
         peers[peer.address] = peer;
       });
-      Timer(timeout, () {
+      final timer = Timer(timeout, () {
         if (!done.isCompleted) done.complete();
       });
       await done.future;
+      timer.cancel();
       await subscription.cancel();
     } finally {
       socket.close();

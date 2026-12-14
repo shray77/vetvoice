@@ -18,6 +18,9 @@ void main() {
   late HttpClient client;
 
   setUp(() async {
+    // flutter_test по умолчанию подменяет HttpClient заглушкой (400 на всё):
+    // для проверки настоящего HTTP-сервера на loopback возвращаем реальный.
+    HttpOverrides.global = null;
     SharedPreferences.setMockInitialValues({});
     await HistoryService().init();
     await FavoritesService().init();
