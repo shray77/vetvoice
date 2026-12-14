@@ -1,6 +1,6 @@
 {
  "version": "1.0",
- "db_version": "7.7",
+ "db_version": "8.0-canon",
  "source": "WHO List of Medically Important Antimicrobials, 2024",
  "generated_by": "scripts/mia_gate.py",
  "drugs": {
