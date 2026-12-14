@@ -227,6 +227,29 @@ class CalcDrug {
       });
     }
 
+    // Task 292 (миграция на канон): species_doses канона — тот же смысл,
+    // что animal_specific, но в другой схеме. Дополняем недостающие виды,
+    // не перетирая уже разобранные (animal_specific считается главным).
+    if (json['species_doses'] is List) {
+      for (final raw in json['species_doses'] as List<dynamic>) {
+        if (raw is! Map<String, dynamic>) continue;
+        final species = raw['species'] as String?;
+        if (species == null || species.isEmpty || animalSpecific.containsKey(species)) {
+          continue;
+        }
+        final value = (raw['dose_value'] as num?)?.toDouble() ?? 0;
+        final min = (raw['dose_min'] as num?)?.toDouble() ?? value;
+        final max = (raw['dose_max'] as num?)?.toDouble() ?? value;
+        if (value <= 0 && min <= 0 && max <= 0) continue;
+        animalSpecific[species] = AnimalSpecificDose(
+          dosePerKg: value,
+          doseMin: min,
+          doseMax: max,
+          doseUnit: raw['dose_unit'] as String? ?? 'мг/кг',
+        );
+      }
+    }
+
     // ⚠ Фикс S-1 (Task 183): concentration в xlsx-конверте бывает СТРОКОЙ
     // («5 МЕ, 10 МЕ», «6 000 000 МЕ; 12 000 000 МЕ», «10 г», «#####»).
     // Жёсткий каст `as num?` кидал TypeError, per-item catch в
