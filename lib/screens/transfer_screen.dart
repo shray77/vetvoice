@@ -95,14 +95,32 @@ class _TransferScreenState extends State<TransferScreen> {
     );
   }
 
-  /// Task 294: история расчётов в CSV для Excel (BOM + ';').
-  Future<void> _copyCsv() async {
+  /// Task 299: история расчётов в настоящий CSV-файл для Excel/1С/таблиц.
+  /// Windows -- «Документы\VetVoice», Android -- системный диалог сохранения.
+  /// Копию в буфер по-прежнему можно взять в «Просмотре» (вкладка CSV).
+  Future<void> _saveCsvFile() async {
     final csv = TransferService.exportHistoryCsv();
-    await Clipboard.setData(ClipboardData(text: csv));
     final rows = HistoryService().history.length;
-    _setStatus(rows == 0
-        ? 'История пуста — скопирован только заголовок CSV'
-        : 'CSV скопирован ($rows записей) — вставьте в Excel');
+    final now = DateTime.now();
+    String two(int v) => v.toString().padLeft(2, '0');
+    final name = 'vetvoice-history-${now.year}-${two(now.month)}-${two(now.day)}'
+        '_${two(now.hour)}-${two(now.minute)}.csv';
+    try {
+      final path = await FileExchange.saveText(
+        content: csv,
+        suggestedName: name,
+        mime: 'text/csv',
+      );
+      if (path == null) {
+        _setStatus('Сохранение отменено');
+      } else {
+        _setStatus(rows == 0
+            ? 'CSV с заголовком сохранён: $path'
+            : 'CSV сохранён ($rows записей): $path');
+      }
+    } catch (e) {
+      _setStatus('Не удалось сохранить CSV: $e', error: true);
+    }
   }
 
   /// Task 295: сохранить перенос в файл (Android — SAF, ПК — Документы).
@@ -503,9 +521,9 @@ class _TransferScreenState extends State<TransferScreen> {
                     label: const Text('Скопировать данные'),
                   ),
                   OutlinedButton.icon(
-                    onPressed: _copyCsv,
+                    onPressed: _saveCsvFile,
                     icon: const Icon(Icons.table_chart_outlined, size: 18),
-                    label: const Text('История в CSV'),
+                    label: const Text('CSV в файл'),
                   ),
                   OutlinedButton.icon(
                     onPressed: _showPreview,
