@@ -22,28 +22,6 @@ cur = {r["id"]: r for r in cur_doc["drugs_calc"]}
 
 CONC_UNIT = {"mg_per_ml": "мг/мл", "iu_per_ml": "МЕ/мл", "iu_per_g": "МЕ/г"}
 
-# Канон чистит словарь видов (Птицы/Куры → Птица); ключи v7.7-слоя
-# (fixed_dose, animal_specific) обязаны следовать за animals, иначе
-# доза по виду не найдётся и валидатор ругнётся на fixed-dose-key.
-SPECIES_ALIASES = {
-    "птицы": "Птица",
-    "птица": "Птица",
-    "куры": "Птица",
-    "курицы": "Птица",
-    "пчелы": "Пчёлы",
-}
-
-
-def remap_species_keys(mapping):
-    if not isinstance(mapping, dict):
-        return mapping
-    out = {}
-    for key, val in mapping.items():
-        canon_key = SPECIES_ALIASES.get(str(key).strip().lower().replace("ё", "е"), key)
-        if canon_key == key or canon_key not in out:
-            out[canon_key] = val
-    return out
-
 
 def num(x):
     """Число из значения базы (там встречаются строки вида '5-10')."""
@@ -87,10 +65,6 @@ for cid, c in cur.items():
         r["form"] = k["form"]
     if k.get("species"):
         r["animals"] = k["species"]
-    if isinstance(r.get("fixed_dose"), dict):
-        r["fixed_dose"] = remap_species_keys(r["fixed_dose"])
-    if isinstance(r.get("animal_specific"), dict):
-        r["animal_specific"] = remap_species_keys(r["animal_specific"])
 
     dose_kind = k.get("dose_kind")
     if dose_kind == "fixed":
@@ -122,12 +96,6 @@ for cid, c in cur.items():
                 stats["conc_me_filled"] += 1
             else:
                 stats["conc_me_skipped"] += 1
-        elif k.get("concentration_kind") == "percent":
-            # Проценты не мг/мл: числовое поле concentration их не держит
-            # (валидатор S-1), уезжают в canon_* рядом.
-            r["canon_concentration"] = conc
-            r["canon_concentration_unit"] = "%"
-            stats["conc_conflict"] += 1
         elif old <= 0:
             # У нас концентрации не было — канон её честно нашёл: берём.
             r["concentration"] = conc
