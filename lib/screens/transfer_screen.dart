@@ -15,10 +15,11 @@ import '../utils/app_theme.dart';
 import '../utils/platform.dart';
 import '../widgets/common/app_scaffold.dart';
 
-/// Передача данных между телефоном и ПК (Task 291).
+/// Передача данных между телефоном и ПК (Task 291/293/295).
 ///
-/// Никаких аккаунтов и сети: экспорт в JSON-текст (буфер/системное меню),
-/// импорт вставкой текста. Импорт только сливает, ничего не удаляет.
+/// Без аккаунтов и облака: JSON через буфер/системное меню, обмен по
+/// локальному Wi-Fi (QR + токен) и файл через USB. Импорт только сливает
+/// данные, ничего не удаляет.
 class TransferScreen extends StatefulWidget {
   const TransferScreen({super.key});
 
@@ -84,6 +85,14 @@ class _TransferScreenState extends State<TransferScreen> {
     final text = TransferService.exportJson();
     await Clipboard.setData(ClipboardData(text: text));
     _setStatus('Скопировано (${text.length} символов) — вставьте на другом устройстве');
+  }
+
+  /// Task 296: посмотреть, что именно уйдёт при экспорте.
+  Future<void> _showPreview() async {
+    await showDialog<void>(
+      context: context,
+      builder: (_) => const _ExportPreviewDialog(),
+    );
   }
 
   /// Task 294: история расчётов в CSV для Excel (BOM + ';').
@@ -499,6 +508,11 @@ class _TransferScreenState extends State<TransferScreen> {
                     label: const Text('История в CSV'),
                   ),
                   OutlinedButton.icon(
+                    onPressed: _showPreview,
+                    icon: const Icon(Icons.visibility_outlined, size: 18),
+                    label: const Text('Просмотр'),
+                  ),
+                  OutlinedButton.icon(
                     onPressed: _saveJsonFile,
                     icon: const Icon(Icons.save_alt, size: 18),
                     label: const Text('JSON в файл'),
@@ -604,6 +618,112 @@ class _TransferScreenState extends State<TransferScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Просмотр экспорта перед отправкой (Task 296): что именно уйдёт --
+/// JSON-перенос или CSV-история, с копированием видимой вкладки.
+class _ExportPreviewDialog extends StatefulWidget {
+  const _ExportPreviewDialog();
+
+  @override
+  State<_ExportPreviewDialog> createState() => _ExportPreviewDialogState();
+}
+
+class _ExportPreviewDialogState extends State<_ExportPreviewDialog>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabs = TabController(length: 2, vsync: this);
+  late final String _json = TransferService.exportJson();
+  late final String _csv = TransferService.exportHistoryCsv();
+
+  @override
+  void dispose() {
+    _tabs.dispose();
+    super.dispose();
+  }
+
+  String get _current => _tabs.index == 0 ? _json : _csv;
+
+  Future<void> _copy() async {
+    await Clipboard.setData(ClipboardData(text: _current));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Скопировано'),
+        duration: Duration(seconds: 2),
+      ),
+    );
+  }
+
+  Widget _textPane(String text) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: AppTheme.backgroundGray,
+        borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+      ),
+      child: SingleChildScrollView(
+        child: SelectableText(
+          text,
+          style: const TextStyle(fontSize: 11, fontFamily: 'monospace'),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Row(
+        children: [
+          const Icon(Icons.visibility_outlined, size: 20),
+          const SizedBox(width: 8),
+          const Expanded(child: Text('Что экспортируется')),
+          IconButton(
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.close),
+          ),
+        ],
+      ),
+      contentPadding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      content: SizedBox(
+        width: 640,
+        height: 460,
+        child: Column(
+          children: [
+            TabBar(
+              controller: _tabs,
+              tabs: const [
+                Tab(text: 'JSON (перенос)'),
+                Tab(text: 'CSV (история)'),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Expanded(
+              child: TabBarView(
+                controller: _tabs,
+                children: [
+                  _textPane(_json),
+                  _textPane(_csv),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton.icon(
+          onPressed: _copy,
+          icon: const Icon(Icons.copy, size: 18),
+          label: const Text('Копировать'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Закрыть'),
+        ),
+      ],
     );
   }
 }
