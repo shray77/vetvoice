@@ -1116,9 +1116,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             // «история так и не заработала».
             animalName: _vetProvider.selectedAnimal?.name,
             weightKg: _vetProvider.weight,
-            // Task 294: источник и дата базы прямо в карточке.
+            // Task 294: источник базы прямо в карточке.
             dbVersion: _vetProvider.calcDatabase?.version,
-            dbUpdatedAt: _vetProvider.calcDatabase?.lastUpdated,
           ),
           
           const SizedBox(height: 24),
@@ -1948,6 +1947,18 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Column(
       children: [
+        // Task 297: последняя распознанная фраза -- над микрофоном, чтобы
+        // было видно, что именно услышал движок, до расчёта.
+        if (_speechService.lastRecognizedWords.isNotEmpty) ...[
+          Text(
+            _speechService.lastRecognizedWords,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 13, color: AppTheme.textSecondary),
+          ),
+          const SizedBox(height: 8),
+        ],
         Center(
           child: Stack(
             alignment: Alignment.center,
