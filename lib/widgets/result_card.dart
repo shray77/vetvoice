@@ -1170,7 +1170,7 @@ class _ResultCardState extends State<ResultCard> {
         if (widget.dbVersion != null) ...[
           const SizedBox(height: 10),
           Text(
-            'База v${widget.dbVersion}'
+            'База v${widget.dbVersion} · обновления раз в квартал'
             ' · справочная доза, решение принимает врач',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 11, color: faint),

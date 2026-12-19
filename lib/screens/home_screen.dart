@@ -85,6 +85,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   // continuation дёргал setState/анимации на мёртвом State.
   Timer? _autoSpeakTimer;   // автоозвучка результата после голосового ввода
   Timer? _scrollToResultTimer; // автоскролл к карточке результата
+  final GlobalKey _voiceHintKey = GlobalKey(); // Task 298: плавный скролл к подсказке
   
   // Анимация для hands-free индикатора
   late AnimationController _handsFreeController;
@@ -214,7 +215,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     // Страховка: если STT так и не пришлёт конец сессии, не залипаем навсегда.
     _wakeSessionTimer?.cancel();
     _wakeSessionTimer = Timer(const Duration(seconds: 25), () {
+      // Страховка: сессия считается законченной, Vosk поднимаем обратно --
+      // иначе wake-режим молча умирал до ручного тапа.
       _wakeWordSessionActive = false;
+      _restartWakeWordIfNeeded();
     });
 
     debugPrint('🎯 Wake word detected!');
@@ -285,7 +289,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         await _speechService.stopListening();
         if (!mounted) return;
       }
-      _wakeWordEnabled = !_wakeWordEnabled;
+      // Task 298: решаем по фактическому состоянию Vosk, а не по кэшу UI --
+      // после wake-сессии кэш мог разойтись с реальностью, и первый тап
+      // «включал» мёртвый режим (второй тап оживлял).
+      _wakeWordEnabled = !_wakeWordService.isListening;
       _wasWakeWordManuallyEnabled = _wakeWordEnabled; // Запоминаем ручное включение
       
       if (_wakeWordEnabled) {
@@ -738,6 +745,24 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
     setState(() {});
 
+    // Task 298: в режиме «без рук» плавно подводим экран к подсказке
+    // распознанного, чтобы было видно, что вводится. В ручном режиме не
+    // трогаем: врач сам читает и правит поля, автоскролл только мешает.
+    // Если уже есть результат -- его карточку покажет _scrollToResult ниже.
+    if (_handsFreeMode && !_vetProvider.result.hasResult) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !_handsFreeMode) return;
+        final hintContext = _voiceHintKey.currentContext;
+        if (hintContext == null) return;
+        Scrollable.ensureVisible(
+          hintContext,
+          duration: const Duration(milliseconds: 450),
+          curve: Curves.easeInOutCubic,
+          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        );
+      });
+    }
+
     // Task 280: после голосового расчёта прокручиваем к карточке результата,
     // чтобы её не пришлось искать вручную.
     if (somethingChanged && _vetProvider.result.hasResult) {
@@ -765,6 +790,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   /// Перезапускает wake word (Vosk) если пользователь ранее его включил
   /// Вызывается после завершения STT сессии
   void _restartWakeWordIfNeeded() {
+    if (!mounted) return;
     // Task 279: пока идёт wake-сессия команды, Vosk не перезапускаем.
     if (_wakeWordSessionActive) return;
     if (!_wasWakeWordManuallyEnabled) return;
@@ -796,13 +822,18 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       
       debugPrint('🔄 Restarting Vosk wake word after STT session');
       _wakeWordService.startListening().then((_) {
-        if (mounted) {
-          setState(() {
-            _wakeWordEnabled = true;
-            _wakeWordAnimationController.repeat();
-          });
-          _syncKeepAwake();
-        }
+        if (!mounted) return;
+        // Task 298: гонка -- пока Vosk стартовал, могла начаться новая
+        // wake-сессия (слово уже поймали) или пользователь выключил режим.
+        // Раньше здесь безусловно ставилось «включено», UI расходился с
+        // реальностью (Vosk остановлен), и режим оживал только со второго
+        // тапа. Теперь состояние UI выставляем, только если оно актуально.
+        if (_wakeWordSessionActive || !_wasWakeWordManuallyEnabled) return;
+        setState(() {
+          _wakeWordEnabled = true;
+          _wakeWordAnimationController.repeat();
+        });
+        _syncKeepAwake();
       });
     });
   }
@@ -2089,6 +2120,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   Widget _buildVoiceHint() {
     return Container(
+      key: _voiceHintKey,
       width: double.infinity,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(

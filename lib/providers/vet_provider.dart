@@ -800,11 +800,12 @@ class VetProvider {
 
       // v1.16.4: «Версия базы» в настройках вечно показывала «Загрузка...» —
       // ThemeService.setDatabaseInfo не вызывался НИГДЕ (мёртвый фиче-код).
-      // Заполняем сразу после ядра: version/last_updated лежат в самом JSON.
+      // Заполняем сразу после ядра. Task 298: дату актуализации не показываем
+      // (убрана и из карточки) — обновления выходят раз в квартал с релизом,
+      // а устаревшая дата только вызывала вопросы.
       final db = _calcDatabase;
       if (db != null) {
         final buf = StringBuffer('v${db.version} · ${db.drugs.length} препаратов');
-        if (db.lastUpdated.isNotEmpty) buf.write(' · обновлено ${db.lastUpdated}');
         buf.write(' · в комплекте'); // v1.20.1: assets-only, сетевого апдейта нет
         unawaited(ThemeService().setDatabaseInfo(buf.toString()));
       }

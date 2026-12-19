@@ -9,7 +9,6 @@
 //   - SharedPreferences для сохранения выбранной темы
 
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import '../utils/app_theme.dart';
 import '../providers/vet_provider.dart';
 import '../services/theme_service.dart';
@@ -32,11 +31,6 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   final ThemeService _themeService = ThemeService();
 
-  /// B7 (аудит 26.11.2026): реальный timestamp последней локальной
-  /// проверки базы в SharedPreferences (была константа «сегодня»).
-  static const String _lastDbCheckKey = 'vetvoice_last_db_check';
-  DateTime? _lastDbCheck;
-
   @override
   void initState() {
     super.initState();
@@ -44,32 +38,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     // v1.17.0: живой статус Vosk переехал в VoiceStatusBar — компонент
     // сам подписан на все стримы (onStateChanged/onDownloadProgress/onError/
     // onListeningStateChanged) и сам перерисовывается.
-    _loadLastDbCheck();
   }
 
-  Future<void> _loadLastDbCheck() async {
-    final prefs = await SharedPreferences.getInstance();
-    final ms = prefs.getInt(_lastDbCheckKey);
-    if (ms == null || !mounted) return;
-    setState(() =>
-        _lastDbCheck = DateTime.fromMillisecondsSinceEpoch(ms));
-  }
-
-  String _formatDbCheckDate(DateTime d) {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final thatDay = DateTime(d.year, d.month, d.day);
-    String two(int v) => v.toString().padLeft(2, '0');
-    if (thatDay == today) {
-      return 'сегодня, ${two(d.hour)}:${two(d.minute)}';
-    }
-    return '${two(d.day)}.${two(d.month)}.${d.year}';
-  }
-
-  /// B7: реальная ЛОКАЛЬНАЯ проверка — приложение офлайн, сетевой проверки
-  /// нет (и не выдумываем). Считаем фактические базы из провайдера тем же
-  /// путём, которым их стартуют экраны (provider.initialize()), показываем
-  /// числа и запоминаем время проверки.
+  /// Task 298: реальная ЛОКАЛЬНАЯ проверка — приложение офлайн, сетевой
+  /// проверки нет (и не выдумываем). Считаем фактические базы из провайдера
+  /// тем же путём, которым их стартуют экраны (provider.initialize()),
+  /// показываем числа. Дату проверки не показываем: обновления выходят раз
+  /// в квартал вместе с релизом, а «последняя проверка неделю назад» только
+  /// вызывала вопросы.
   Future<void> _checkDatabaseUpdate() async {
     final vetProvider = VetProvider();
     await vetProvider.initialize();
@@ -81,11 +57,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final drugs = vetProvider.totalDrugs;
     final protocols = vetProvider.treatmentProtocolsCount;
     final interactions = vetProvider.interactionsCount;
-    final now = DateTime.now();
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(_lastDbCheckKey, now.millisecondsSinceEpoch);
     if (!mounted) return;
-    setState(() => _lastDbCheck = now);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -211,11 +183,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListTile(
             leading: const Icon(Icons.refresh),
             title: const Text('Проверить обновления базы'),
-            // B7: реальная дата последней проверки (SharedPreferences),
-            // а не константа «сегодня».
-            subtitle: Text(_lastDbCheck == null
-                ? 'База в комплекте — обновления приходят с релизом'
-                : 'Последняя проверка: ${_formatDbCheckDate(_lastDbCheck!)}'),
+            subtitle: const Text(
+                'Обновления выходят раз в квартал — в комплекте с релизом'),
             onTap: _checkDatabaseUpdate,
           ),
           ListTile(
