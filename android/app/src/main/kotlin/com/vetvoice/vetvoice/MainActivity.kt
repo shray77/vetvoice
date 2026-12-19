@@ -17,6 +17,9 @@ class MainActivity : FlutterActivity() {
         private const val CHANNEL_SCREEN = "com.vetvoice.vetvoice/screen" // Task 282: активный экран
         private const val CHANNEL_SHARE = "com.vetvoice.vetvoice/share" // Task 285: памятка/календарь
         private const val CHANNEL_REMINDERS = "com.vetvoice.vetvoice/reminders" // Task 286: локальные пуши
+        private const val CHANNEL_FILES = "com.vetvoice.vetvoice/files" // Task 295: файловый обмен
+        private const val REQUEST_OPEN_FILE = 2001
+        private const val REQUEST_SAVE_FILE = 2002
         private const val NOTIFICATION_PERMISSION_REQUEST_CODE = 1002
         private const val PERMISSION_REQUEST_CODE = 1001
     }
@@ -27,6 +30,9 @@ class MainActivity : FlutterActivity() {
     private var gigaAmChannel: MethodChannel? = null
     private var pendingStartAfterPermission = false
     private var pendingGigaAmStartAfterPermission = false
+    // Task 295: отложенный ответ Flutter на системный выбор файла (SAF).
+    private var pendingFileResult: MethodChannel.Result? = null
+    private var pendingSaveContent: String? = null
 
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         super.onCreate(savedInstanceState)
@@ -268,6 +274,38 @@ class MainActivity : FlutterActivity() {
                 }
             }
 
+        // Task 295: файловый обмен без сторонних плагинов -- системный выбор
+        // файла (SAF): сохранить текст в выбранный файл и прочитать текст из
+        // выбранного файла. Никаких разрешений на хранилище не нужно.
+        MethodChannel(engine.dartExecutor.binaryMessenger, CHANNEL_FILES)
+            .setMethodCallHandler { call, result ->
+                if (pendingFileResult != null) {
+                    result.error("busy", "Другой выбор файла уже открыт", null)
+                    return@setMethodCallHandler
+                }
+                when (call.method) {
+                    "openText" -> {
+                        pendingFileResult = result
+                        val intent = android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT).apply {
+                            addCategory(android.content.Intent.CATEGORY_OPENABLE)
+                            type = "*/*"
+                        }
+                        startActivityForResult(intent, REQUEST_OPEN_FILE)
+                    }
+                    "saveText" -> {
+                        pendingFileResult = result
+                        pendingSaveContent = call.argument<String>("content") ?: ""
+                        val intent = android.content.Intent(android.content.Intent.ACTION_CREATE_DOCUMENT).apply {
+                            addCategory(android.content.Intent.CATEGORY_OPENABLE)
+                            type = call.argument<String>("mime") ?: "text/plain"
+                            putExtra(android.content.Intent.EXTRA_TITLE, call.argument<String>("name") ?: "vetvoice.txt")
+                        }
+                        startActivityForResult(intent, REQUEST_SAVE_FILE)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+
         // ===== 🆕 v1.20.0: канал офлайн-STT GigaAM =====
         gigaAmService = GigaAmSttService(this)
         gigaAmChannel = MethodChannel(engine.dartExecutor.binaryMessenger, CHANNEL_GIGAAM)
@@ -350,6 +388,34 @@ class MainActivity : FlutterActivity() {
                     gigaAmChannel?.invokeMethod("onGigaAmError", "Разрешение на запись микрофона не получено")
                 }
             }
+        }
+    }
+
+    // Task 295: результат системного выбора файла (SAF) -> отложенный ответ.
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQUEST_OPEN_FILE && requestCode != REQUEST_SAVE_FILE) return
+        val result = pendingFileResult ?: return
+        pendingFileResult = null
+        val uri = data?.data
+        if (resultCode != android.app.Activity.RESULT_OK || uri == null) {
+            pendingSaveContent = null
+            result.success(null) // отмена -- не ошибка
+            return
+        }
+        try {
+            if (requestCode == REQUEST_OPEN_FILE) {
+                val text = contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                result.success(text)
+            } else {
+                contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(pendingSaveContent ?: "") }
+                result.success(uri.toString())
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "File exchange failed", t)
+            result.error("file_failed", t.message, null)
+        } finally {
+            pendingSaveContent = null
         }
     }
 

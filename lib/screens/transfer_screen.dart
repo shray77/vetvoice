@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../services/favorites_service.dart';
+import '../services/file_exchange.dart';
 import '../services/history_service.dart';
 import '../services/lan_transfer_service.dart';
 import '../services/notes_service.dart';
@@ -28,6 +29,7 @@ class TransferScreen extends StatefulWidget {
 class _TransferScreenState extends State<TransferScreen> {
   final TextEditingController _importController = TextEditingController();
   final TextEditingController _addressController = TextEditingController();
+  final TextEditingController _filePathController = TextEditingController();
   String? _status;
   bool _statusIsError = false;
   bool _busy = false;
@@ -56,6 +58,7 @@ class _TransferScreenState extends State<TransferScreen> {
   void dispose() {
     _importController.dispose();
     _addressController.dispose();
+    _filePathController.dispose();
     final server = _lanServer;
     if (server != null) unawaited(server.stop());
     super.dispose();
@@ -91,6 +94,39 @@ class _TransferScreenState extends State<TransferScreen> {
     _setStatus(rows == 0
         ? 'История пуста — скопирован только заголовок CSV'
         : 'CSV скопирован ($rows записей) — вставьте в Excel');
+  }
+
+  /// Task 295: сохранить перенос в файл (Android — SAF, ПК — Документы).
+  Future<void> _saveJsonFile() async {
+    try {
+      final path = await FileExchange.saveText(
+        content: TransferService.exportJson(),
+        suggestedName: 'vetvoice-transfer.json',
+        mime: 'application/json',
+      );
+      if (path == null) {
+        _setStatus('Сохранение отменено');
+      } else {
+        _setStatus('Сохранено: $path');
+      }
+    } catch (e) {
+      _setStatus('Не удалось сохранить файл: $e', error: true);
+    }
+  }
+
+  /// Task 295: загрузить перенос из файла в поле импорта.
+  Future<void> _loadFile() async {
+    try {
+      final text = await FileExchange.loadText(_filePathController.text);
+      if (text == null) {
+        _setStatus('Файл не выбран', error: true);
+        return;
+      }
+      setState(() => _importController.text = text);
+      _setStatus('Файл загружен в поле импорта — нажмите «Импортировать»');
+    } catch (e) {
+      _setStatus('Не удалось прочитать файл: $e', error: true);
+    }
   }
 
   Future<void> _share() async {
@@ -462,6 +498,11 @@ class _TransferScreenState extends State<TransferScreen> {
                     icon: const Icon(Icons.table_chart_outlined, size: 18),
                     label: const Text('История в CSV'),
                   ),
+                  OutlinedButton.icon(
+                    onPressed: _saveJsonFile,
+                    icon: const Icon(Icons.save_alt, size: 18),
+                    label: const Text('JSON в файл'),
+                  ),
                   if (isMobilePlatform)
                     OutlinedButton.icon(
                       onPressed: _share,
@@ -508,6 +549,27 @@ class _TransferScreenState extends State<TransferScreen> {
                     label: Text(_busy ? 'Импорт…' : 'Импортировать'),
                   ),
                 ],
+              ),
+              if (isDesktopPlatform) ...[
+                const SizedBox(height: 8),
+                TextField(
+                  controller: _filePathController,
+                  style: const TextStyle(fontSize: 12),
+                  decoration: const InputDecoration(
+                    labelText: 'Путь к файлу',
+                    hintText:
+                        r'C:\Users\...\Documents\VetVoice\vetvoice-transfer.json',
+                    border: OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: _loadFile,
+                icon: const Icon(Icons.folder_open, size: 18),
+                label: Text(
+                    isDesktopPlatform ? 'Загрузить из файла' : 'Выбрать файл'),
               ),
               if (_status != null) ...[
                 const SizedBox(height: 12),
