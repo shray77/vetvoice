@@ -83,6 +83,16 @@ class _TransferScreenState extends State<TransferScreen> {
     _setStatus('Скопировано (${text.length} символов) — вставьте на другом устройстве');
   }
 
+  /// Task 294: история расчётов в CSV для Excel (BOM + ';').
+  Future<void> _copyCsv() async {
+    final csv = TransferService.exportHistoryCsv();
+    await Clipboard.setData(ClipboardData(text: csv));
+    final rows = HistoryService().history.length;
+    _setStatus(rows == 0
+        ? 'История пуста — скопирован только заголовок CSV'
+        : 'CSV скопирован ($rows записей) — вставьте в Excel');
+  }
+
   Future<void> _share() async {
     final text = TransferService.exportJson(pretty: false);
     final ok = await SystemShare.shareText(text);
@@ -446,6 +456,11 @@ class _TransferScreenState extends State<TransferScreen> {
                     onPressed: _copy,
                     icon: const Icon(Icons.copy, size: 18),
                     label: const Text('Скопировать данные'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: _copyCsv,
+                    icon: const Icon(Icons.table_chart_outlined, size: 18),
+                    label: const Text('История в CSV'),
                   ),
                   if (isMobilePlatform)
                     OutlinedButton.icon(

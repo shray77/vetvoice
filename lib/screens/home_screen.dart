@@ -1116,6 +1116,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             // «история так и не заработала».
             animalName: _vetProvider.selectedAnimal?.name,
             weightKg: _vetProvider.weight,
+            // Task 294: источник и дата базы прямо в карточке.
+            dbVersion: _vetProvider.calcDatabase?.version,
+            dbUpdatedAt: _vetProvider.calcDatabase?.lastUpdated,
           ),
           
           const SizedBox(height: 24),

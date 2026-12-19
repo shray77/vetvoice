@@ -94,4 +94,47 @@ class TransferService {
       notes: addedNotes,
     );
   }
+
+  /// История расчётов в CSV для Excel/таблиц (Task 294).
+  /// Excel ждёт UTF-8 BOM и ';' как разделитель — иначе кириллица
+  /// превращается в кракозябры, а всё слипается в одну колонку.
+  static String exportHistoryCsv() {
+    final buffer = StringBuffer('\uFEFF');
+    buffer.writeln(
+        'Дата;Препарат;МНН;Животное;Вес кг;Доза мг/кг;Объём мл;Единица;Способ;Кратность');
+    for (final e in HistoryService().history) {
+      buffer.writeln([
+        e.formattedTime,
+        e.drugName,
+        e.inn,
+        e.animal,
+        _csvNumber(e.weightKg),
+        _csvNumber(e.dosePerKg),
+        _csvNumber(e.volumeMl),
+        e.unit,
+        e.method,
+        e.frequency,
+      ].map(csvCell).join(';'));
+    }
+    return buffer.toString();
+  }
+
+  /// Ячейка CSV: ';', кавычки и переводы строк экранируются по RFC 4180.
+  static String csvCell(String value) {
+    if (value.contains(';') ||
+        value.contains('"') ||
+        value.contains('\n') ||
+        value.contains('\r')) {
+      return '"${value.replaceAll('"', '""')}"';
+    }
+    return value;
+  }
+
+  static String _csvNumber(double value) {
+    if (value == value.roundToDouble()) return value.toStringAsFixed(0);
+    return value
+        .toStringAsFixed(3)
+        .replaceFirst(RegExp(r'0+$'), '')
+        .replaceFirst(RegExp(r'\.$'), '');
+  }
 }

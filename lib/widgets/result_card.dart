@@ -19,6 +19,9 @@ class ResultCard extends StatefulWidget {
   final Function(double)? onDoseChanged;
   final String? animalName;       // 🆕 для истории
   final double? weightKg;         // 🆕 для истории
+  // Task 294: версия и дата базы -- подпись источника в карточке.
+  final String? dbVersion;
+  final String? dbUpdatedAt;
 
   const ResultCard({
     super.key,
@@ -27,6 +30,8 @@ class ResultCard extends StatefulWidget {
     this.onDoseChanged,
     this.animalName,
     this.weightKg,
+    this.dbVersion,
+    this.dbUpdatedAt,
   });
 
   @override
@@ -1161,8 +1166,28 @@ class _ResultCardState extends State<ResultCard> {
                 ),
               ),
             ),
+
+        // Task 294: источник расчёта и разграничение
+        // «справочная подсказка» / «медицинская рекомендация».
+        if (widget.dbVersion != null) ...[
+          const SizedBox(height: 10),
+          Text(
+            'База v${widget.dbVersion}${_dbDate(widget.dbUpdatedAt)}'
+            ' · справочная доза, решение принимает врач',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 11, color: faint),
+          ),
+        ],
       ],
     );
+  }
+
+  /// '2026-11-27' -> ' от 27.11.2026'; пусто/другое -> как есть.
+  static String _dbDate(String? raw) {
+    if (raw == null || raw.isEmpty) return '';
+    final parts = raw.split('-');
+    if (parts.length != 3) return ' от $raw';
+    return ' от ${parts[2]}.${parts[1]}.${parts[0]}';
   }
 
   Widget _buildInfo() {
